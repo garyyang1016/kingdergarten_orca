@@ -59,8 +59,16 @@ export function AdminAccountsClassesPage() {
 
   // Guardian binding modal (PUT /admin/students/{id}/guardians)
   const [guardianStudent, setGuardianStudent] = useState<StudentSummary | null>(null);
-  const [selectedGuardianIds, setSelectedGuardianIds] = useState<string[]>([]);
-  const [guardianRel, setGuardianRel] = useState('mother');
+  const [selectedGuardians, setSelectedGuardians] = useState<
+    Array<{
+      user_id: string;
+      display_name?: string;
+      email?: string;
+      relationship: string;
+      is_primary_pickup?: boolean;
+      can_sign_contact_book?: boolean;
+    }>
+  >([]);
   const [savingGuardians, setSavingGuardians] = useState(false);
 
   const load = useCallback(async (signal?: AbortSignal) => {
@@ -116,7 +124,7 @@ export function AdminAccountsClassesPage() {
         student_ids: invStudentIds,
         expires_in_hours: 72,
       });
-      setInvResultToken(res.token || '（已透過通知介面寄發）');
+      setInvResultToken(res.invitation_token || '（已透過通知介面寄發）');
       toast.success('家長邀請連結已建立（72 小時有效）');
       void load();
     } catch (err) {
@@ -156,8 +164,41 @@ export function AdminAccountsClassesPage() {
 
   const openGuardianModal = (st: StudentSummary) => {
     setGuardianStudent(st);
-    setSelectedGuardianIds((st.guardians ?? []).map((g) => g.user_id));
-    setGuardianRel('mother');
+    setSelectedGuardians(
+      (st.guardians ?? []).map((g) => ({
+        user_id: g.user_id,
+        display_name: g.display_name || g.full_name,
+        email: g.email,
+        relationship: g.relationship || 'guardian',
+        is_primary_pickup: g.is_primary_pickup,
+        can_sign_contact_book: g.can_sign_contact_book ?? true,
+      })),
+    );
+  };
+
+  const toggleGuardianUser = (user: { id: string; full_name: string; email: string }) => {
+    setSelectedGuardians((prev) => {
+      if (prev.some((g) => g.user_id === user.id)) {
+        return prev.filter((g) => g.user_id !== user.id);
+      }
+      return [
+        ...prev,
+        {
+          user_id: user.id,
+          display_name: user.full_name,
+          email: user.email,
+          relationship: 'guardian',
+          is_primary_pickup: prev.length === 0,
+          can_sign_contact_book: true,
+        },
+      ];
+    });
+  };
+
+  const updateGuardianRelationship = (userId: string, relationship: string) => {
+    setSelectedGuardians((prev) =>
+      prev.map((g) => (g.user_id === userId ? { ...g, relationship } : g)),
+    );
   };
 
   const handleSaveGuardians = async () => {
@@ -166,11 +207,11 @@ export function AdminAccountsClassesPage() {
     try {
       await adminApi.setStudentGuardians(
         guardianStudent.id,
-        selectedGuardianIds.map((userId, idx) => ({
-          user_id: userId,
-          relationship: guardianRel,
-          is_primary_pickup: idx === 0,
-          can_sign_contact_book: true,
+        selectedGuardians.map((g, idx) => ({
+          user_id: g.user_id,
+          relationship: g.relationship,
+          is_primary_pickup: g.is_primary_pickup ?? idx === 0,
+          can_sign_contact_book: g.can_sign_contact_book ?? true,
         })),
       );
       toast.success('已更新幼生監護人關聯');
@@ -293,7 +334,7 @@ export function AdminAccountsClassesPage() {
                   <div className="row-wrap">
                     {(cls.teachers ?? []).map((te) => (
                       <Badge key={te.id} tone={te.is_lead ? 'success' : 'neutral'}>
-                        {te.display_name}{te.is_lead ? '（主導師）' : ''}
+                        {te.name || te.display_name}{te.is_lead ? '（主導師）' : ''}
                       </Badge>
                     ))}
                   </div>
@@ -324,7 +365,9 @@ export function AdminAccountsClassesPage() {
                         <td>{st.classroom_name || '—'}</td>
                         <td>
                           {st.guardians?.length
-                            ? st.guardians.map((g) => g.full_name || g.relationship).join('、')
+                            ? st.guardians
+                                .map((g) => `${g.display_name || g.full_name || g.email || g.user_id}（${g.relationship}）`)
+                                .join('、')
                             : '尚未設定'}
                         </td>
                         <td>
@@ -505,33 +548,73 @@ export function AdminAccountsClassesPage() {
         }
       >
         <div className="stack-4">
-          <FieldWrapper id="g-rel" label="預設稱謂關係">
-            <SelectInput id="g-rel" value={guardianRel} onChange={(e) => setGuardianRel(e.target.value)}>
-              <option value="mother">媽媽 (mother)</option>
-              <option value="father">爸爸 (father)</option>
-              <option value="grandfather">祖父 (grandfather)</option>
-              <option value="grandmother">祖母 (grandmother)</option>
-              <option value="guardian">監護人 (guardian)</option>
-            </SelectInput>
-          </FieldWrapper>
           <div className="stack-2">
-            <span className="field__label">選擇綁定的家長帳號（N:M 可複選）</span>
+            <span className="field__label">已選擇的監護人（各自保留／編輯稱謂關係）</span>
+            {selectedGuardians.length === 0 ? (
+              <p className="text-muted" style={{ fontSize: 12.5 }}>尚未選擇任何監護人。</p>
+            ) : (
+              <div className="stack-2">
+                {selectedGuardians.map((g) => (
+                  <div
+                    key={g.user_id}
+                    className="row-between"
+                    style={{
+                      padding: '8px 10px',
+                      borderRadius: 10,
+                      border: '1px solid var(--color-border)',
+                      background: 'var(--color-bg)',
+                      gap: 10,
+                    }}
+                  >
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div style={{ fontWeight: 600, fontSize: 13.5 }} className="truncate">
+                        {g.display_name || g.email || g.user_id}
+                      </div>
+                      {g.email ? (
+                        <div className="text-muted mono truncate" style={{ fontSize: 11.5 }}>{g.email}</div>
+                      ) : null}
+                    </div>
+                    <SelectInput
+                      aria-label={`${g.display_name || g.user_id} 的稱謂關係`}
+                      style={{ width: 150 }}
+                      value={g.relationship}
+                      onChange={(e) => updateGuardianRelationship(g.user_id, e.target.value)}
+                    >
+                      <option value="mother">媽媽 (mother)</option>
+                      <option value="father">爸爸 (father)</option>
+                      <option value="grandfather">祖父 (grandfather)</option>
+                      <option value="grandmother">祖母 (grandmother)</option>
+                      <option value="guardian">監護人 (guardian)</option>
+                    </SelectInput>
+                    <Button
+                      variant="danger"
+                      size="sm"
+                      onClick={() =>
+                        setSelectedGuardians((prev) => prev.filter((item) => item.user_id !== g.user_id))
+                      }
+                    >
+                      移除
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="stack-2">
+            <span className="field__label">加入或切換家長帳號（N:M 可複選）</span>
             {parentUsers.length === 0 ? (
               <p className="text-muted" style={{ fontSize: 12.5 }}>目前尚無家長帳號可供勾選。</p>
             ) : (
               <div className="chip-bar">
                 {parentUsers.map((pu) => {
-                  const selected = selectedGuardianIds.includes(pu.id);
+                  const selected = selectedGuardians.some((g) => g.user_id === pu.id);
                   return (
                     <button
                       key={pu.id}
                       type="button"
                       className={`chip${selected ? ' is-active' : ''}`}
-                      onClick={() =>
-                        setSelectedGuardianIds((prev) =>
-                          prev.includes(pu.id) ? prev.filter((x) => x !== pu.id) : [...prev, pu.id],
-                        )
-                      }
+                      onClick={() => toggleGuardianUser(pu)}
                     >
                       {pu.full_name}（{pu.email}）
                     </button>

@@ -6,6 +6,7 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
+  min-height: var(--touch-target);
 }
 
 .brand__icon {
@@ -161,6 +162,7 @@
   .btn,
   .btn--sm {
     min-height: var(--touch-target);
+    min-width: var(--touch-target);
   }
 }
 
@@ -369,21 +371,71 @@
 /* Checkbox */
 .checkbox-row {
   display: inline-flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   cursor: pointer;
-  min-height: 36px;
+  min-height: var(--touch-target);
   font-size: var(--text-sm);
   color: var(--color-text);
 }
 
 .checkbox-row input[type='checkbox'] {
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
   accent-color: var(--color-primary);
   flex-shrink: 0;
   cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .checkbox-row {
+    gap: 4px;
+  }
+
+  .checkbox-row input[type='checkbox'] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    margin-left: -10px;
+    position: relative;
+    background: transparent;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .checkbox-row input[type='checkbox']::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1.5px solid var(--color-border-strong);
+    background: var(--color-surface);
+    transition: background-color var(--duration-fast), border-color var(--duration-fast);
+  }
+
+  .checkbox-row input[type='checkbox']:checked::before {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  .checkbox-row input[type='checkbox']:checked::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 10px;
+    border-right: 2.2px solid #ffffff;
+    border-bottom: 2.2px solid #ffffff;
+    transform: translateY(-1px) rotate(45deg);
+  }
+
+  .checkbox-row input[type='checkbox']:disabled::before {
+    background: var(--color-surface-soft);
+    border-color: var(--color-border);
+  }
 }
 
 /* Toggle Switch */
@@ -393,6 +445,14 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .switch {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    justify-content: center;
+  }
 }
 
 .switch__track {

@@ -22,7 +22,7 @@ export function SignedMediaImage({ assetId, alt, mimeType, caption }: SignedMedi
       .getSignedUrl(assetId, controller.signal)
       .then((res) => {
         if (!controller.signal.aborted) {
-          setUrl(res.url);
+          setUrl(res.signed_url);
         }
       })
       .catch((err) => {

@@ -29,21 +29,56 @@ export function getRoleHomePath(role: UserRole): string {
   }
 }
 
+const SESSION_HINT_KEY = 'sfk_session_hint';
+
+function hasSessionHint(): boolean {
+  try {
+    return window.localStorage.getItem(SESSION_HINT_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function setSessionHint(): void {
+  try {
+    window.localStorage.setItem(SESSION_HINT_KEY, '1');
+  } catch {
+    // Ignore storage errors (e.g., restricted browsing context)
+  }
+}
+
+function clearSessionHint(): void {
+  try {
+    window.localStorage.removeItem(SESSION_HINT_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserSummary | null>(null);
   const [status, setStatus] = useState<AuthStatus>('loading');
   const [apiOffline, setApiOffline] = useState(false);
 
   const bootstrap = useCallback(async () => {
+    if (!hasSessionHint()) {
+      setUser(null);
+      setApiOffline(false);
+      setStatus('unauthenticated');
+      return;
+    }
+
     setStatus('loading');
     try {
       const tokenRes = await authApi.refresh();
       if (!tokenRes?.access_token) {
+        clearSessionHint();
         setUser(null);
         setApiOffline(false);
         setStatus('unauthenticated');
         return;
       }
+      setSessionHint();
       setApiOffline(false);
       // Enrich user profile with classrooms / bound students from /auth/me
       try {
@@ -54,8 +89,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       setStatus('authenticated');
     } catch (err) {
+      const isOffline = err instanceof ApiError && err.isOffline;
+      if (!isOffline) {
+        clearSessionHint();
+      }
       setUser(null);
-      setApiOffline(err instanceof ApiError && err.isOffline);
+      setApiOffline(isOffline);
       setStatus('unauthenticated');
     }
   }, []);
@@ -66,6 +105,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setOnAuthExpired(() => {
+      clearSessionHint();
       setUser(null);
       setStatus('unauthenticated');
     });
@@ -74,6 +114,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(async (email: string, password: string): Promise<UserSummary> => {
     const res = await authApi.login(email, password);
+    setSessionHint();
     setApiOffline(false);
     let profile: UserSummary = res.user;
     try {
@@ -92,6 +133,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {
       // Always clear client session even if offline
     } finally {
+      clearSessionHint();
       setAccessToken(null);
       setUser(null);
       setStatus('unauthenticated');
@@ -101,6 +143,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const refreshProfile = useCallback(async (): Promise<UserSummary | null> => {
     try {
       const me = await authApi.me();
+      setSessionHint();
       setUser(me);
       setStatus('authenticated');
       setApiOffline(false);
@@ -115,6 +158,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const applyAuthenticatedUser = useCallback((nextUser: UserSummary, token: string) => {
     setAccessToken(token);
+    setSessionHint();
     setUser(nextUser);
     setApiOffline(false);
     setStatus('authenticated');

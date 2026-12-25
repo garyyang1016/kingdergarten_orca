@@ -19,6 +19,7 @@ import { contactBookApi, isAbortError } from '../../api';
 import { ApiError } from '../../types/api';
 import type { ContactBookEntry, MediaAsset, StudentSummary } from '../../types/entities';
 import { addDays, formatDateWithWeekday, getTodayISO, parseISODate, toISODate } from '../../utils/date';
+import { mergeDefined } from '../../utils/format';
 import { ChatThreadPanel } from './ChatThreadPanel';
 
 const MOOD_PRESETS = ['開心活躍', '專注探索', '食慾佳', '略顯疲倦', '需要安撫'];
@@ -177,9 +178,13 @@ export function TeacherContactBookPage() {
     setSaving(true);
     try {
       const saved = await contactBookApi.upsertEntry(buildPayload());
-      setCurrentEntry(saved);
+      let merged: ContactBookEntry = saved;
+      setCurrentEntry((prev) => {
+        merged = prev ? mergeDefined(prev, saved) : saved;
+        return merged;
+      });
       toast.success('聯絡簿草稿已儲存');
-      return saved;
+      return merged;
     } catch (err) {
       toast.error('儲存失敗', err instanceof Error ? err.message : '請稍後再試');
       return null;
@@ -194,7 +199,14 @@ export function TeacherContactBookPage() {
       const saved = await handleSaveDraft();
       if (!saved?.id) return;
       const published = await contactBookApi.publishEntry(saved.id);
-      setCurrentEntry(published);
+      setCurrentEntry((prev) => (prev ? mergeDefined(prev, published) : mergeDefined(saved, published)));
+      // Re-fetch authoritative entry so server-computed fields stay in sync
+      try {
+        const refreshed = await contactBookApi.getEntry(selectedStudentId, entryDate);
+        if (refreshed) populateForm(refreshed);
+      } catch {
+        // Keep merged state if re-fetch fails transiently
+      }
       toast.success('已發布並推播通知！', '家長將立即收到 WebSocket 即時更新。');
     } catch (err) {
       toast.error('發布失敗', err instanceof Error ? err.message : '請稍後再試');

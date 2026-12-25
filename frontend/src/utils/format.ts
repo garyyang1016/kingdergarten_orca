@@ -33,3 +33,15 @@ export function getInitial(name?: string | null): string {
   const trimmed = name.trim();
   return trimmed.slice(-1) || '?';
 }
+
+/** Merges a sparse mutation response onto an existing record without wiping fields to `undefined`. */
+export function mergeDefined<T extends object>(prev: T, patch: Partial<T>): T {
+  const next = { ...prev };
+  for (const key of Object.keys(patch) as Array<keyof T>) {
+    const val = patch[key];
+    if (val !== undefined) {
+      next[key] = val as T[keyof T];
+    }
+  }
+  return next;
+}

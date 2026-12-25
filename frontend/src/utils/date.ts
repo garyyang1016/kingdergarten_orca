@@ -117,6 +117,45 @@ export function extractLocalDate(ts: string): string {
   return `${y}-${m}-${day}`;
 }
 
+/**
+ * Converts an ISO-8601 / RFC 3339 timestamp (UTC `Z` or any explicit offset like `+08:00`)
+ * into an Asia/Taipei (`+08:00`) `YYYY-MM-DDTHH:mm` value for `<input type="datetime-local">`.
+ */
+export function isoToTaipeiDatetimeLocal(ts?: string | null): string {
+  if (!ts) return '';
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(ts)) return ts;
+  const d = new Date(ts);
+  if (Number.isNaN(d.getTime())) return '';
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TAIPEI_TZ,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(d);
+  const y = parts.find((p) => p.type === 'year')?.value ?? '';
+  const m = parts.find((p) => p.type === 'month')?.value ?? '';
+  const day = parts.find((p) => p.type === 'day')?.value ?? '';
+  const rawHour = parts.find((p) => p.type === 'hour')?.value ?? '00';
+  const hour = rawHour === '24' ? '00' : rawHour;
+  const min = parts.find((p) => p.type === 'minute')?.value ?? '00';
+  return `${y}-${m}-${day}T${hour}:${min}`;
+}
+
+/**
+ * Converts an Asia/Taipei `<input type="datetime-local">` value (`YYYY-MM-DDTHH:mm`)
+ * into an explicit RFC 3339 timestamp with `+08:00` offset (zero drift on round-trip).
+ */
+export function taipeiDatetimeLocalToIso(localValue: string): string {
+  const trimmed = localValue.trim();
+  if (!trimmed) return '';
+  if (/(Z|[+-]\d{2}:\d{2})$/.test(trimmed)) return trimmed;
+  const normalized = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(trimmed) ? `${trimmed}:00` : trimmed;
+  return `${normalized}+08:00`;
+}
+
 export function calcNapMinutes(start?: string | null, end?: string | null): number | null {
   if (!start || !end) return null;
   const [sh, sm] = start.slice(0, 5).split(':').map(Number);
