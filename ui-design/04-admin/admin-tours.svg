@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1120" viewBox="0 0 1440 1120" role="img" aria-label="後台預約參觀管理">
+  <title>後台預約參觀管理</title>
+  <desc>固定參觀場次名額管理、預約審核表格與通知紀錄側欄</desc>
+
+  <defs>
+    <filter id="shadow-xs" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#2F3530" flood-opacity="0.06"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#2F3530" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadow-md" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#2F3530" flood-opacity="0.10"/>
+    </filter>
+    <filter id="shadow-lg" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="26" flood-color="#2F3530" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="grad-sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B8972"/>
+      <stop offset="100%" stop-color="#365848"/>
+    </linearGradient>
+    <linearGradient id="grad-sage-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF5F1"/>
+      <stop offset="100%" stop-color="#E1ECE6"/>
+    </linearGradient>
+    <linearGradient id="grad-warm-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="55%" stop-color="#F7F1E5"/>
+      <stop offset="100%" stop-color="#EDF4EE"/>
+    </linearGradient>
+    <linearGradient id="grad-apricot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0AA62"/>
+      <stop offset="100%" stop-color="#DC8638"/>
+    </linearGradient>
+    <linearGradient id="grad-honey-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E8"/>
+      <stop offset="100%" stop-color="#FAEDC2"/>
+    </linearGradient>
+    <linearGradient id="grad-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7EBF3"/>
+      <stop offset="65%" stop-color="#ECF4E9"/>
+      <stop offset="100%" stop-color="#E5F0DC"/>
+    </linearGradient>
+    <linearGradient id="grad-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0E1C8"/>
+      <stop offset="100%" stop-color="#E1C9A6"/>
+    </linearGradient>
+    <linearGradient id="grad-doc-banner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#365848"/>
+      <stop offset="65%" stop-color="#4F7A65"/>
+      <stop offset="100%" stop-color="#5D8770"/>
+    </linearGradient>
+    <pattern id="pat-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D4C9B8" opacity="0.55"/>
+    </pattern>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7A65"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#656F67"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B86E29"/>
+    </marker>
+    <marker id="arr-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A7FA5"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85E4B"/>
+    </marker>
+    <marker id="arr-success" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3D8B68"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+    .mono { font-family: Consolas, 'Cascadia Mono', 'SFMono-Regular', monospace; }
+  </style>
+  <rect x="0" y="0" width="1440" height="1120" fill="#FBF8F3"/>
+  <g class="sans">
+<rect x="0" y="0" width="236" height="1120" fill="#365848"/>
+<g transform="translate(24,22) scale(0.900)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#E7F0EB" stroke="#D4E4DA" stroke-width="1"/>
+      <g transform="translate(20,18)">
+        <ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="0" cy="9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="-9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="-6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 -6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="-6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 -6.3 6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 6.3 6.3)" opacity="0.88"/>
+        <circle cx="0" cy="0" r="5.5" fill="#365848"/>
+        <circle cx="-1.6" cy="-1.5" r="1.4" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+      <path d="M20 27 L20 35" stroke="#4F7A65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
+      <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
+    </g>
+<text x="70" y="38" font-size="16" fill="#FFFFFF" font-weight="700">向日葵森林</text>
+<text x="70" y="54" font-size="10.5" fill="#BBD0C4">園務後台管理系統</text>
+<line x1="20" y1="78" x2="216" y2="78" stroke="#537866" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(32,109) scale(0.792)" fill="none" stroke="#C6D8CD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></g>
+<text x="62" y="124" font-size="13.5" fill="#DCE8E1" font-weight="500">總覽儀表板</text>
+<g transform="translate(32,157) scale(0.792)" fill="none" stroke="#C6D8CD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8 7.5h7M8 11h5"/></g>
+<text x="62" y="172" font-size="13.5" fill="#DCE8E1" font-weight="500">內容維護管理</text>
+<g transform="translate(32,205) scale(0.792)" fill="none" stroke="#C6D8CD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M19 6a8 8 0 0 1 0 12"/></g>
+<text x="62" y="220" font-size="13.5" fill="#DCE8E1" font-weight="500">公告與行事曆</text>
+<rect x="16" y="242" width="204" height="42" rx="10" fill="#4F7A65"/>
+<rect x="16" y="250" width="4" height="26" rx="2" fill="#F2C96B"/>
+<g transform="translate(32,253) scale(0.792)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M12 7v10" stroke-dasharray="2 2"/></g>
+<text x="62" y="268" font-size="13.5" fill="#FFFFFF" font-weight="700">預約參觀管理</text>
+<g transform="translate(32,301) scale(0.792)" fill="none" stroke="#C6D8CD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.5 5 5.3"/></g>
+<text x="62" y="316" font-size="13.5" fill="#DCE8E1" font-weight="500">帳號班級與幼生</text>
+<g transform="translate(32,349) scale(0.792)" fill="none" stroke="#C6D8CD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4V16H6.5A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 8.5h8M8 12h5"/></g>
+<text x="62" y="364" font-size="13.5" fill="#DCE8E1" font-weight="500">聯絡簿稽核監控</text>
+<g transform="translate(32,397) scale(0.792)" fill="none" stroke="#C6D8CD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.8-2.5h6.4L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13.5" r="3.5"/></g>
+<text x="62" y="412" font-size="13.5" fill="#DCE8E1" font-weight="500">媒體與附件庫</text>
+<g transform="translate(32,445) scale(0.792)" fill="none" stroke="#C6D8CD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M9 12.2l2 2 4-4.2"/></g>
+<text x="62" y="460" font-size="13.5" fill="#DCE8E1" font-weight="500">系統稽核日誌</text>
+<rect x="18" y="1014" width="200" height="84" rx="12" fill="#2B483B"/>
+<text x="34" y="1040" font-size="11.5" fill="#A8DFBF" font-weight="600">系統狀態：正常運作</text>
+<text x="34" y="1060" font-size="11" fill="#DCE8E1">WebSocket 在線：18 人</text>
+<text x="34" y="1079" font-size="10.5" fill="#BBD0C4" class="mono">PostgreSQL 16 · v1.0</text>
+<rect x="236" y="0" width="1204" height="72" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1"/>
+<text x="268" y="34" font-size="19" fill="#2F3530" font-weight="700">預約參觀管理</text>
+<text x="268" y="54" font-size="11.5" fill="#656F67">控管固定參觀場次名額上限，並審核家長申請、狀態轉換與通知發送紀錄</text>
+<rect x="870" y="17" width="250" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="882" y="40.5" font-size="13" fill="#8A948C">搜尋幼生、公告、查詢碼…</text>
+<g transform="translate(1092,28) scale(0.667)" fill="none" stroke="#656F67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></g>
+<rect x="1138" y="18" width="36" height="36" rx="18" fill="#F4EFE6"/>
+<g transform="translate(1146,26) scale(0.833)" fill="none" stroke="#2F3530" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 1 1 12 0c0 4 1.5 6 2 7H4c.5-1 2-3 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/></g>
+<circle cx="1168" cy="23" r="8" fill="#C85E4B"/>
+<text x="1168" y="27" font-size="9.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<rect x="1188" y="21" width="140.3" height="30" rx="15" fill="#E7F0EB"/>
+<text x="1200" y="40.0" font-size="11.5" fill="#365848" font-weight="600">周明慧 · 園長 (admin)</text>
+<g transform="translate(1396,36) scale(0.679)">
+      <clipPath id="av-0-1396-36"><circle cx="0" cy="0" r="28"/></clipPath>
+      <circle cx="0" cy="0" r="28" fill="#E7F0EB"/>
+      <g clip-path="url(#av-0-1396-36)">
+        <path d="M-20,30 Q-18,12 0,12 Q18,12 20,30 Z" fill="#4F7A65"/>
+        <path d="M-6,12 Q0,18 6,12" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+        <circle cx="0" cy="-21" r="8" fill="#46382E"/><circle cx="0" cy="-8" r="14" fill="#46382E"/>
+        <rect x="-4.5" y="7" width="9" height="8" rx="3" fill="#F6D5BE"/>
+        <circle cx="0" cy="-3" r="12.5" fill="#F6D5BE"/>
+        <circle cx="-12.5" cy="-1.5" r="2.2" fill="#F6D5BE"/>
+        <circle cx="12.5" cy="-1.5" r="2.2" fill="#F6D5BE"/>
+        <path d="M-13,-7 Q-6,-18 13,-7 Q8,-15 0,-15 Q-8,-15 -13,-7z" fill="#46382E"/>
+        <circle cx="-5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="-8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <circle cx="8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <path d="M-3.5,3.5 Q0,6.6 3.5,3.5" fill="none" stroke="#2F3530" stroke-width="1.4" stroke-linecap="round"/>
+        
+      </g>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<rect x="268" y="96" width="1136" height="304" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<text x="292" y="132" font-size="17" fill="#365848" font-weight="700">固定參觀場次與名額管理（tour_slots）</text>
+<rect x="1228" y="108" width="154" height="36" rx="18" fill="#4F7A65" filter="url(#shadow-xs)"/>
+<g transform="translate(1256.1,118.8) scale(0.604)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
+<text x="1276.6" y="130.5" font-size="12.5" fill="#FFFFFF" font-weight="600">新增參觀場次</text>
+<rect x="290" y="162" width="260" height="206" rx="14" fill="#FBF8F3" stroke="#4F7A65" stroke-width="1.8"/>
+<text x="308" y="194" font-size="14.5" fill="#2F3530" font-weight="700">2026-12-30（三）</text>
+<text x="308" y="218" font-size="12" fill="#656F67">時段：10:00 – 11:00</text>
+<text x="308" y="250" font-size="12" fill="#365848" font-weight="700" class="mono">已確認＋待審：5 / 8 組</text>
+<rect x="308" y="264" width="224" height="10" rx="5" fill="#EFE8DB"/>
+<rect x="308" y="264" width="140" height="10" rx="5" fill="#4F7A65"/>
+<text x="308" y="300" font-size="11.5" fill="#656F67" font-weight="600">開放預約中</text>
+<rect x="492" y="286" width="40" height="22" rx="11" fill="#4F7A65"/>
+<circle cx="520" cy="297" r="8.5" fill="#FFFFFF"/>
+<line x1="306" y1="322" x2="534" y2="322" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<text x="308" y="348" font-size="10.5" fill="#4F7A65">已關聯行事曆</text>
+<text x="532" y="348" font-size="11" fill="#B86E29" font-weight="700" text-anchor="end">調整上限</text>
+<rect x="567" y="162" width="260" height="206" rx="14" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="585" y="194" font-size="14.5" fill="#2F3530" font-weight="700">2027-01-02（六）</text>
+<text x="585" y="218" font-size="12" fill="#656F67">時段：09:30 – 10:30</text>
+<text x="585" y="250" font-size="12" fill="#365848" font-weight="700" class="mono">已確認＋待審：2 / 8 組</text>
+<rect x="585" y="264" width="224" height="10" rx="5" fill="#EFE8DB"/>
+<rect x="585" y="264" width="56" height="10" rx="5" fill="#4F7A65"/>
+<text x="585" y="300" font-size="11.5" fill="#656F67" font-weight="600">開放預約中</text>
+<rect x="769" y="286" width="40" height="22" rx="11" fill="#4F7A65"/>
+<circle cx="797" cy="297" r="8.5" fill="#FFFFFF"/>
+<line x1="583" y1="322" x2="811" y2="322" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<text x="585" y="348" font-size="10.5" fill="#4F7A65">已關聯行事曆</text>
+<text x="809" y="348" font-size="11" fill="#B86E29" font-weight="700" text-anchor="end">調整上限</text>
+<rect x="844" y="162" width="260" height="206" rx="14" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="862" y="194" font-size="14.5" fill="#2F3530" font-weight="700">2027-01-06（三）</text>
+<text x="862" y="218" font-size="12" fill="#656F67">時段：14:00 – 15:00</text>
+<text x="862" y="250" font-size="12" fill="#365848" font-weight="700" class="mono">已確認＋待審：7 / 8 組</text>
+<rect x="862" y="264" width="224" height="10" rx="5" fill="#EFE8DB"/>
+<rect x="862" y="264" width="196" height="10" rx="5" fill="#D6902E"/>
+<text x="862" y="300" font-size="11.5" fill="#656F67" font-weight="600">即將額滿</text>
+<rect x="1046" y="286" width="40" height="22" rx="11" fill="#4F7A65"/>
+<circle cx="1074" cy="297" r="8.5" fill="#FFFFFF"/>
+<line x1="860" y1="322" x2="1088" y2="322" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<text x="862" y="348" font-size="10.5" fill="#4F7A65">已關聯行事曆</text>
+<text x="1086" y="348" font-size="11" fill="#B86E29" font-weight="700" text-anchor="end">調整上限</text>
+<rect x="1121" y="162" width="260" height="206" rx="14" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="1139" y="194" font-size="14.5" fill="#2F3530" font-weight="700">2027-01-09（六）</text>
+<text x="1139" y="218" font-size="12" fill="#656F67">時段：10:00 – 11:00</text>
+<text x="1139" y="250" font-size="12" fill="#365848" font-weight="700" class="mono">已確認＋待審：8 / 8 組</text>
+<rect x="1139" y="264" width="224" height="10" rx="5" fill="#EFE8DB"/>
+<rect x="1139" y="264" width="224" height="10" rx="5" fill="#C85E4B"/>
+<text x="1139" y="300" font-size="11.5" fill="#C85E4B" font-weight="600">已額滿／關閉</text>
+<rect x="1323" y="286" width="40" height="22" rx="11" fill="#D2C7B5"/>
+<circle cx="1335" cy="297" r="8.5" fill="#FFFFFF"/>
+<line x1="1137" y1="322" x2="1365" y2="322" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<text x="1139" y="348" font-size="10.5" fill="#4F7A65">已關聯行事曆</text>
+<text x="1363" y="348" font-size="11" fill="#B86E29" font-weight="700" text-anchor="end">調整上限</text>
+<rect x="268" y="424" width="748" height="660" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<text x="292" y="460" font-size="17" fill="#365848" font-weight="700">預約申請審核清單（tour_bookings）</text>
+<rect x="290" y="480" width="64.0" height="30" rx="15" fill="#F4EFE6"/>
+<text x="322.0" y="500" font-size="11.5" fill="#656F67" font-weight="500" text-anchor="middle">全部 24</text>
+<rect x="362.0" y="480" width="69.4" height="30" rx="15" fill="#4F7A65"/>
+<text x="396.7" y="500" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">待確認 7</text>
+<rect x="439.4" y="480" width="75.9" height="30" rx="15" fill="#F4EFE6"/>
+<text x="477.4" y="500" font-size="11.5" fill="#656F67" font-weight="500" text-anchor="middle">已確認 12</text>
+<rect x="523.3" y="480" width="69.4" height="30" rx="15" fill="#F4EFE6"/>
+<text x="558.0" y="500" font-size="11.5" fill="#656F67" font-weight="500" text-anchor="middle">已完成 3</text>
+<rect x="600.7" y="480" width="99.6" height="30" rx="15" fill="#F4EFE6"/>
+<text x="650.5" y="500" font-size="11.5" fill="#656F67" font-weight="500" text-anchor="middle">取消/未報到 2</text>
+<rect x="290" y="524" width="704" height="38" rx="10" fill="#E7F0EB"/>
+<rect x="304" y="535" width="16" height="16" rx="4" fill="#4F7A65"/>
+<path d="M 307.5 543.3 L 310.7 546.8 L 316.5 539.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="330" y="548" font-size="12" fill="#365848" font-weight="700">已選取 1 筆：批次操作</text>
+<rect x="690" y="529" width="86" height="28" rx="8" fill="#4F7A65" filter="url(#shadow-xs)"/>
+<text x="733" y="547.1" font-size="11.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">批次確認</text>
+<rect x="784" y="529" width="92" height="28" rx="8" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="830" y="547.1" font-size="11.5" fill="#2F3530" font-weight="600" text-anchor="middle">標記完成</text>
+<rect x="884" y="529" width="96" height="28" rx="8" fill="#F9E8E5"/>
+<text x="932" y="547.1" font-size="11.5" fill="#C85E4B" font-weight="600" text-anchor="middle">批次取消</text>
+<rect x="290" y="578" width="704" height="66" rx="12" fill="#E7F0EB" stroke="#4F7A65" stroke-width="1.8"/>
+<rect x="304" y="603" width="16" height="16" rx="4" fill="#4F7A65"/>
+<path d="M 307.5 611.3 L 310.7 614.8 L 316.5 607.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="332" y="606" font-size="12" fill="#365848" font-weight="700" class="mono">SF-2026-84K2</text>
+<text x="332" y="626" font-size="12.5" fill="#2F3530" font-weight="600">陳安琪 / 林小禾</text>
+<text x="546" y="616" font-size="12" fill="#656F67" class="mono">12/30 10:00</text>
+<text x="670" y="616" font-size="12" fill="#2F3530">2大1小</text>
+<rect x="742" y="600" width="52.4" height="22" rx="11" fill="#FCF1DF"/>
+<text x="752" y="614.7" font-size="10.5" fill="#D6902E" font-weight="600">待確認</text>
+<rect x="840" y="597" width="64" height="28" rx="8" fill="#4F7A65" filter="url(#shadow-xs)"/>
+<text x="872" y="615.0" font-size="11" fill="#FFFFFF" font-weight="600" text-anchor="middle">確認</text>
+<rect x="912" y="597" width="66" height="28" rx="8" fill="#E7F0EB"/>
+<text x="945" y="615.0" font-size="11" fill="#365848" font-weight="600" text-anchor="middle">檢視</text>
+<rect x="290" y="656" width="704" height="66" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="304" y="681" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.4"/>
+<text x="332" y="684" font-size="12" fill="#365848" font-weight="700" class="mono">SF-2026-87M5</text>
+<text x="332" y="704" font-size="12.5" fill="#2F3530" font-weight="600">王明傑 / 王小宇</text>
+<text x="546" y="694" font-size="12" fill="#656F67" class="mono">12/30 10:00</text>
+<text x="670" y="694" font-size="12" fill="#2F3530">2大1小</text>
+<rect x="742" y="678" width="52.4" height="22" rx="11" fill="#FCF1DF"/>
+<text x="752" y="692.7" font-size="10.5" fill="#D6902E" font-weight="600">待確認</text>
+<rect x="840" y="675" width="64" height="28" rx="8" fill="#4F7A65" filter="url(#shadow-xs)"/>
+<text x="872" y="693.0" font-size="11" fill="#FFFFFF" font-weight="600" text-anchor="middle">確認</text>
+<rect x="912" y="675" width="66" height="28" rx="8" fill="#E7F0EB"/>
+<text x="945" y="693.0" font-size="11" fill="#365848" font-weight="600" text-anchor="middle">檢視</text>
+<rect x="290" y="734" width="704" height="66" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="304" y="759" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.4"/>
+<text x="332" y="762" font-size="12" fill="#365848" font-weight="700" class="mono">SF-2026-81B4</text>
+<text x="332" y="782" font-size="12.5" fill="#2F3530" font-weight="600">林志強 / 林小棠</text>
+<text x="546" y="772" font-size="12" fill="#656F67" class="mono">12/30 10:00</text>
+<text x="670" y="772" font-size="12" fill="#2F3530">1大1小</text>
+<rect x="742" y="756" width="52.4" height="22" rx="11" fill="#E5F3EC"/>
+<text x="752" y="770.7" font-size="10.5" fill="#3D8B68" font-weight="600">已確認</text>
+<rect x="840" y="753" width="64" height="28" rx="8" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="872" y="771.0" font-size="11" fill="#2F3530" font-weight="600" text-anchor="middle">確認</text>
+<rect x="912" y="753" width="66" height="28" rx="8" fill="#E7F0EB"/>
+<text x="945" y="771.0" font-size="11" fill="#365848" font-weight="600" text-anchor="middle">檢視</text>
+<rect x="290" y="812" width="704" height="66" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="304" y="837" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.4"/>
+<text x="332" y="840" font-size="12" fill="#365848" font-weight="700" class="mono">SF-2026-79A2</text>
+<text x="332" y="860" font-size="12.5" fill="#2F3530" font-weight="600">張佳寧 / 張小恩</text>
+<text x="546" y="850" font-size="12" fill="#656F67" class="mono">12/23 10:00</text>
+<text x="670" y="850" font-size="12" fill="#2F3530">2大1小</text>
+<rect x="742" y="834" width="52.4" height="22" rx="11" fill="#E7F0EB"/>
+<text x="752" y="848.7" font-size="10.5" fill="#365848" font-weight="600">已完成</text>
+<rect x="840" y="831" width="64" height="28" rx="8" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="872" y="849.0" font-size="11" fill="#2F3530" font-weight="600" text-anchor="middle">確認</text>
+<rect x="912" y="831" width="66" height="28" rx="8" fill="#E7F0EB"/>
+<text x="945" y="849.0" font-size="11" fill="#365848" font-weight="600" text-anchor="middle">檢視</text>
+<rect x="290" y="890" width="704" height="66" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="304" y="915" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.4"/>
+<text x="332" y="918" font-size="12" fill="#365848" font-weight="700" class="mono">SF-2026-77C9</text>
+<text x="332" y="938" font-size="12.5" fill="#2F3530" font-weight="600">李宏達 / 李小澤</text>
+<text x="546" y="928" font-size="12" fill="#656F67" class="mono">12/23 10:00</text>
+<text x="670" y="928" font-size="12" fill="#2F3530">2大1小</text>
+<rect x="742" y="912" width="52.4" height="22" rx="11" fill="#F9E8E5"/>
+<text x="752" y="926.7" font-size="10.5" fill="#C85E4B" font-weight="600">未報到</text>
+<rect x="840" y="909" width="64" height="28" rx="8" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="872" y="927.0" font-size="11" fill="#2F3530" font-weight="600" text-anchor="middle">確認</text>
+<rect x="912" y="909" width="66" height="28" rx="8" fill="#E7F0EB"/>
+<text x="945" y="927.0" font-size="11" fill="#365848" font-weight="600" text-anchor="middle">檢視</text>
+<rect x="290" y="968" width="704" height="66" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="304" y="993" width="16" height="16" rx="4" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.4"/>
+<text x="332" y="996" font-size="12" fill="#365848" font-weight="700" class="mono">SF-2026-75D1</text>
+<text x="332" y="1016" font-size="12.5" fill="#2F3530" font-weight="600">周雅雯 / 周小茉</text>
+<text x="546" y="1006" font-size="12" fill="#656F67" class="mono">12/18 14:00</text>
+<text x="670" y="1006" font-size="12" fill="#2F3530">1大1小</text>
+<rect x="742" y="990" width="52.4" height="22" rx="11" fill="#EFE8DB"/>
+<text x="752" y="1004.7" font-size="10.5" fill="#656F67" font-weight="600">已取消</text>
+<rect x="840" y="987" width="64" height="28" rx="8" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="872" y="1005.0" font-size="11" fill="#2F3530" font-weight="600" text-anchor="middle">確認</text>
+<rect x="912" y="987" width="66" height="28" rx="8" fill="#E7F0EB"/>
+<text x="945" y="1005.0" font-size="11" fill="#365848" font-weight="600" text-anchor="middle">檢視</text>
+<rect x="1038" y="424" width="366" height="660" rx="18" fill="#FFFFFF" stroke="#D4E4DA" stroke-width="1.6" filter="url(#shadow-md)"/>
+<rect x="1038" y="424" width="366" height="52" rx="18" fill="#E7F0EB"/>
+<rect x="1038" y="456" width="366" height="20" fill="#E7F0EB"/>
+<text x="1060" y="457" font-size="14.5" fill="#365848" font-weight="700" class="mono">預約詳情 · SF-2026-84K2</text>
+<rect x="1060" y="496" width="118.4" height="24" rx="12" fill="#FCF1DF"/>
+<circle cx="1073" cy="508" r="3.2" fill="#D6902E"/>
+<text x="1080" y="511.9" font-size="11" fill="#D6902E" font-weight="600">待確認 · pending</text>
+<text x="1060" y="548" font-size="18" fill="#2F3530" font-weight="700">陳安琪 家庭（2 大 1 小）</text>
+<text x="1060" y="578" font-size="12.5" fill="#656F67">手機：0912-345-678</text>
+<text x="1060" y="602" font-size="12.5" fill="#656F67">Email：anqi.chen@example.com</text>
+<text x="1060" y="626" font-size="12.5" fill="#656F67">幼兒：林小禾（2023-05-12 · 小班）</text>
+<text x="1060" y="650" font-size="12.5" fill="#656F67">場次：2026-12-30（三）10:00–11:00</text>
+<text x="1060" y="674" font-size="12.5" fill="#656F67">預計入園：116 學年度春季</text>
+<rect x="1060" y="704" width="322" height="62" rx="12" fill="#F4EFE6"/>
+<text x="1072" y="727" font-size="11" fill="#365848" font-weight="700">家長備註：</text>
+<text x="1072" y="748" font-size="11.5" fill="#2F3530">想了解蒙特梭利操作時間與過敏餐點調整。</text>
+<text x="1060" y="796" font-size="13" fill="#2F3530" font-weight="700">審核操作（狀態機轉換）</text>
+<rect x="1060" y="808" width="156" height="38" rx="19" fill="#4F7A65" filter="url(#shadow-xs)"/>
+<g transform="translate(1100.7,819.5) scale(0.625)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+<text x="1121.7" y="831.7" font-size="13" fill="#FFFFFF" font-weight="600">確認預約</text>
+<rect x="1226" y="808" width="156" height="38" rx="19" fill="#F9E8E5"/>
+<text x="1304" y="831.7" font-size="13" fill="#C85E4B" font-weight="600" text-anchor="middle">取消預約</text>
+<rect x="1060" y="856" width="156" height="34" rx="17" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="1138" y="877.3" font-size="12" fill="#2F3530" font-weight="600" text-anchor="middle">標記已完成</text>
+<rect x="1226" y="856" width="156" height="34" rx="17" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="1304" y="877.3" font-size="12" fill="#2F3530" font-weight="600" text-anchor="middle">標記未報到</text>
+<line x1="1060" y1="910" x2="1382" y2="910" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<text x="1060" y="938" font-size="13" fill="#365848" font-weight="700">通知發送紀錄（NotificationAdapter）</text>
+<rect x="1060" y="956" width="322" height="42" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="1072" y="975" font-size="10.5" fill="#365848" font-weight="700" class="mono">12/25 14:12 · Email Mock · 已記錄</text>
+<text x="1072" y="991" font-size="11" fill="#656F67">預約申請受理與查詢碼寄送</text>
+<rect x="1060" y="1008" width="322" height="42" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="1072" y="1027" font-size="10.5" fill="#365848" font-weight="700" class="mono">12/25 14:12 · 站內通知 · 已送達</text>
+<text x="1072" y="1043" font-size="11" fill="#656F67">通知園長待審核預約 +1</text>
+  </g>
+</svg>

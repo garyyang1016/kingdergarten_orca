@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1220" viewBox="0 0 1440 1220" role="img" aria-label="全站資訊架構與核心使用流程">
+  <title>全站資訊架構與核心使用流程</title>
+  <desc>Sitemap 與預約參觀、聯絡簿、公告行事曆連動三大流程圖</desc>
+
+  <defs>
+    <filter id="shadow-xs" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#2F3530" flood-opacity="0.06"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#2F3530" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadow-md" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#2F3530" flood-opacity="0.10"/>
+    </filter>
+    <filter id="shadow-lg" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="26" flood-color="#2F3530" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="grad-sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B8972"/>
+      <stop offset="100%" stop-color="#365848"/>
+    </linearGradient>
+    <linearGradient id="grad-sage-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF5F1"/>
+      <stop offset="100%" stop-color="#E1ECE6"/>
+    </linearGradient>
+    <linearGradient id="grad-warm-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="55%" stop-color="#F7F1E5"/>
+      <stop offset="100%" stop-color="#EDF4EE"/>
+    </linearGradient>
+    <linearGradient id="grad-apricot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0AA62"/>
+      <stop offset="100%" stop-color="#DC8638"/>
+    </linearGradient>
+    <linearGradient id="grad-honey-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E8"/>
+      <stop offset="100%" stop-color="#FAEDC2"/>
+    </linearGradient>
+    <linearGradient id="grad-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7EBF3"/>
+      <stop offset="65%" stop-color="#ECF4E9"/>
+      <stop offset="100%" stop-color="#E5F0DC"/>
+    </linearGradient>
+    <linearGradient id="grad-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0E1C8"/>
+      <stop offset="100%" stop-color="#E1C9A6"/>
+    </linearGradient>
+    <linearGradient id="grad-doc-banner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#365848"/>
+      <stop offset="65%" stop-color="#4F7A65"/>
+      <stop offset="100%" stop-color="#5D8770"/>
+    </linearGradient>
+    <pattern id="pat-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D4C9B8" opacity="0.55"/>
+    </pattern>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7A65"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#656F67"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B86E29"/>
+    </marker>
+    <marker id="arr-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A7FA5"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85E4B"/>
+    </marker>
+    <marker id="arr-success" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3D8B68"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+    .mono { font-family: Consolas, 'Cascadia Mono', 'SFMono-Regular', monospace; }
+  </style>
+  <rect x="0" y="0" width="1440" height="1220" fill="#FBF8F3"/>
+  <g class="sans">
+<rect x="0" y="0" width="1440" height="104" fill="url(#grad-doc-banner)"/>
+<circle cx="1330" cy="14" r="96" fill="#FFFFFF" opacity="0.05"/>
+<circle cx="1400" cy="88" r="62" fill="#F2C96B" opacity="0.14"/>
+<g transform="translate(40,30) scale(1.100)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#E7F0EB" stroke="#D4E4DA" stroke-width="1"/>
+      <g transform="translate(20,18)">
+        <ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="0" cy="9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="-9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="-6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 -6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="-6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 -6.3 6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 6.3 6.3)" opacity="0.88"/>
+        <circle cx="0" cy="0" r="5.5" fill="#365848"/>
+        <circle cx="-1.6" cy="-1.5" r="1.4" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+      <path d="M20 27 L20 35" stroke="#4F7A65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
+      <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
+    </g>
+<text x="100" y="44" font-size="24" fill="#FFFFFF" font-weight="700">資訊架構與核心使用流程 Sitemap &amp; User Flows</text>
+<text x="100" y="72" font-size="13.5" fill="#DCE8E1">涵蓋公開官網、聯絡簿雙端（家長／老師）、園務後台管理系統之完整導覽與三大關鍵流程</text>
+<rect x="1296.2" y="38" width="103.8" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1308.2" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">Phase 1 · v1.0</text>
+<rect x="1193.1" y="38" width="93.1" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1205.1" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">4 種角色分流</text>
+<rect x="1090.0" y="38" width="93.1" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1102.0" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">8 大核心模組</text>
+<text x="48" y="146" font-size="18" fill="#365848" font-weight="700">01 全站資訊架構 Sitemap（依角色存取區域分組）</text>
+<rect x="570" y="166" width="300" height="50" rx="14" fill="#365848" filter="url(#shadow-sm)"/>
+<text x="720" y="196" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">向日葵森林幼兒園 Web 平台</text>
+<line x1="720" y1="216" x2="720" y2="240" stroke="#D2C7B5" stroke-width="2" stroke-linecap="round"/>
+<line x1="240" y1="240" x2="1200" y2="240" stroke="#D2C7B5" stroke-width="2" stroke-linecap="round"/>
+<line x1="240" y1="240" x2="240" y2="260" stroke="#D2C7B5" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-muted)"/>
+<line x1="720" y1="240" x2="720" y2="260" stroke="#D2C7B5" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-muted)"/>
+<line x1="1200" y1="240" x2="1200" y2="260" stroke="#D2C7B5" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-muted)"/>
+<rect x="48" y="264" width="520" height="326" rx="16" fill="#FFFFFF" stroke="#D4E4DA" stroke-width="1.5" filter="url(#shadow-sm)"/>
+<rect x="48" y="264" width="520" height="44" rx="16" fill="#E7F0EB"/>
+<rect x="48" y="290" width="520" height="18" fill="#E7F0EB"/>
+<text x="70" y="292" font-size="13.5" fill="#365848" font-weight="700">公開官網 Public Web（guest 未登入可瀏覽）</text>
+<rect x="66" y="324" width="236" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="80" y="345" font-size="11.8" fill="#365848" font-weight="700">首頁 /</text>
+<text x="80" y="363" font-size="10.5" fill="#656F67">Hero、快速入口、置頂公告、活動預覽</text>
+<rect x="312" y="324" width="236" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="326" y="345" font-size="11.8" fill="#365848" font-weight="700">教學方針 /philosophy</text>
+<text x="326" y="363" font-size="10.5" fill="#656F67">理念、五大領域、每日作息</text>
+<rect x="66" y="386" width="236" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="80" y="407" font-size="11.8" fill="#365848" font-weight="700">師資介紹 /teachers</text>
+<text x="80" y="425" font-size="10.5" fill="#656F67">班級篩選、經歷、專長 Drawer</text>
+<rect x="312" y="386" width="236" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="326" y="407" font-size="11.8" fill="#365848" font-weight="700">環境資源 /facilities</text>
+<text x="326" y="425" font-size="10.5" fill="#656F67">分區設施、教具、安全檢驗徽章</text>
+<rect x="66" y="448" width="236" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="80" y="469" font-size="11.8" fill="#365848" font-weight="700">公告系統 /announcements</text>
+<text x="80" y="487" font-size="10.5" fill="#656F67">分類/置頂/搜尋、詳情與行事曆連結</text>
+<rect x="312" y="448" width="236" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="326" y="469" font-size="11.8" fill="#365848" font-weight="700">行事曆 /calendar</text>
+<text x="326" y="487" font-size="10.5" fill="#656F67">月/週/清單檢視、關聯公告/場次</text>
+<rect x="66" y="510" width="484" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="80" y="531" font-size="11.8" fill="#365848" font-weight="700">預約參觀 /tour-booking</text>
+<text x="80" y="549" font-size="10.5" fill="#656F67">固定場次剩餘名額、查詢碼追蹤</text>
+<rect x="590" y="264" width="340" height="326" rx="16" fill="#FFFFFF" stroke="#E69A50" stroke-width="1.2" filter="url(#shadow-sm)"/>
+<rect x="590" y="264" width="340" height="44" rx="16" fill="#FDF1E3"/>
+<rect x="590" y="290" width="340" height="18" fill="#FDF1E3"/>
+<text x="612" y="292" font-size="13.5" fill="#B86E29" font-weight="700">聯絡簿系統（parent / teacher）</text>
+<rect x="608" y="324" width="304" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="622" y="345" font-size="11.8" fill="#B86E29" font-weight="700">統一登入 /login</text>
+<text x="622" y="363" font-size="10.5" fill="#656F67">角色引導、邀請碼啟用帳號、忘記密碼</text>
+<rect x="608" y="386" width="304" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="622" y="407" font-size="11.8" fill="#B86E29" font-weight="700">家長端 /contact/parent</text>
+<text x="622" y="425" font-size="10.5" fill="#656F67">多寶貝切換、作息/體溫/餐食、確認簽名</text>
+<rect x="608" y="448" width="304" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="622" y="469" font-size="11.8" fill="#B86E29" font-weight="700">老師端 /contact/teacher</text>
+<text x="622" y="487" font-size="10.5" fill="#656F67">班級幼生清單、草稿/發布、批次提醒</text>
+<rect x="608" y="510" width="304" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="622" y="531" font-size="11.8" fill="#B86E29" font-weight="700">即時對話 &amp; 通知（WS）</text>
+<text x="622" y="549" font-size="10.5" fill="#656F67">雙向氣泡、輸入中、已讀回條、私密附件</text>
+<rect x="952" y="264" width="440" height="326" rx="16" fill="#FFFFFF" stroke="#4A7FA5" stroke-width="1.2" filter="url(#shadow-sm)"/>
+<rect x="952" y="264" width="440" height="44" rx="16" fill="#E6F0F7"/>
+<rect x="952" y="290" width="440" height="18" fill="#E6F0F7"/>
+<text x="974" y="292" font-size="13.5" fill="#4A7FA5" font-weight="700">後台管理系統 Admin（admin 園長）</text>
+<rect x="970" y="324" width="198" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="982" y="345" font-size="11.3" fill="#4A7FA5" font-weight="700">總覽儀表板 /admin</text>
+<text x="982" y="363" font-size="10" fill="#656F67">KPI、待審預約、班級發布率</text>
+<rect x="1178" y="324" width="198" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="1190" y="345" font-size="11.3" fill="#4A7FA5" font-weight="700">內容維護 /admin/content</text>
+<text x="1190" y="363" font-size="10" fill="#656F67">教學方針 / 師資 / 環境上下架</text>
+<rect x="970" y="386" width="198" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="982" y="407" font-size="11.3" fill="#4A7FA5" font-weight="700">公告管理 /admin/announcements</text>
+<text x="982" y="425" font-size="10" fill="#656F67">分類、置頂、排程發布</text>
+<rect x="1178" y="386" width="198" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="1190" y="407" font-size="11.3" fill="#4A7FA5" font-weight="700">行事曆 /admin/calendar</text>
+<text x="1190" y="425" font-size="10" fill="#656F67">事件維護與雙向連結公告/場次</text>
+<rect x="970" y="448" width="198" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="982" y="469" font-size="11.3" fill="#4A7FA5" font-weight="700">參觀審核 /admin/tours</text>
+<text x="982" y="487" font-size="10" fill="#656F67">場次名額、審核狀態、通知紀錄</text>
+<rect x="1178" y="448" width="198" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="1190" y="469" font-size="11.3" fill="#4A7FA5" font-weight="700">帳號班級 /admin/accounts</text>
+<text x="1190" y="487" font-size="10" fill="#656F67">邀請家長、師生/監護人多對多</text>
+<rect x="970" y="510" width="406" height="50" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="982" y="531" font-size="11.3" fill="#4A7FA5" font-weight="700">聯絡簿稽核與系統日誌</text>
+<text x="982" y="549" font-size="10" fill="#656F67">唯讀監控與操作 audit_logs</text>
+<text x="48" y="636" font-size="18" fill="#365848" font-weight="700">02 三大核心業務流程 Key User Flows</text>
+<rect x="48" y="658" width="1344" height="152" rx="16" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<rect x="72" y="676" width="119.2" height="24" rx="12" fill="#FDF1E3"/>
+<text x="82" y="691.9" font-size="11" fill="#B86E29" font-weight="600">FLOW A · 預約參觀</text>
+<text x="203.2" y="693" font-size="14.5" fill="#2F3530" font-weight="700">流程 A：訪客預約參觀 → 後台審核 → 通知與到園報到</text>
+<rect x="72" y="714" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="84" y="736" font-size="10.5" fill="#B86E29" font-weight="700" class="mono">STEP 1</text>
+<text x="84" y="756" font-size="12.5" fill="#2F3530" font-weight="700">瀏覽固定參觀場次</text>
+<text x="84" y="775" font-size="10.5" fill="#656F67">檢視剩餘名額 (如 3/8)</text>
+<line x1="263.7" y1="752" x2="289.7" y2="752" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="293.7" y="714" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="305.7" y="736" font-size="10.5" fill="#B86E29" font-weight="700" class="mono">STEP 2</text>
+<text x="305.7" y="756" font-size="12.5" fill="#2F3530" font-weight="700">填表並送出預約</text>
+<text x="305.7" y="775" font-size="10.5" fill="#656F67">DB 事務鎖定名額避免超賣</text>
+<line x1="485.3" y1="752" x2="511.3" y2="752" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="515.3" y="714" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="527.3" y="736" font-size="10.5" fill="#B86E29" font-weight="700" class="mono">STEP 3</text>
+<text x="527.3" y="756" font-size="12.5" fill="#2F3530" font-weight="700">取得專屬查詢碼</text>
+<text x="527.3" y="775" font-size="10.5" fill="#656F67">如 SF-2026-84K2 可隨時查</text>
+<line x1="707" y1="752" x2="733" y2="752" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="737" y="714" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="749" y="736" font-size="10.5" fill="#B86E29" font-weight="700" class="mono">STEP 4</text>
+<text x="749" y="756" font-size="12.5" fill="#2F3530" font-weight="700">後台審核確認</text>
+<text x="749" y="775" font-size="10.5" fill="#656F67">待確認 → 已確認 / 取消</text>
+<line x1="928.7" y1="752" x2="954.7" y2="752" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="958.7" y="714" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="970.7" y="736" font-size="10.5" fill="#B86E29" font-weight="700" class="mono">STEP 5</text>
+<text x="970.7" y="756" font-size="12.5" fill="#2F3530" font-weight="700">發送通知並紀錄</text>
+<text x="970.7" y="775" font-size="10.5" fill="#656F67">站內＋Email 抽象介面</text>
+<line x1="1150.3" y1="752" x2="1176.3" y2="752" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="1180.3" y="714" width="187.7" height="76" rx="12" fill="#E7F0EB" stroke="#4F7A65" stroke-width="1.2"/>
+<text x="1192.3" y="736" font-size="10.5" fill="#B86E29" font-weight="700" class="mono">STEP 6</text>
+<text x="1192.3" y="756" font-size="12.5" fill="#2F3530" font-weight="700">參觀完成/未報到</text>
+<text x="1192.3" y="775" font-size="10.5" fill="#656F67">更新狀態並留稽核紀錄</text>
+<rect x="48" y="828" width="1344" height="152" rx="16" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<rect x="72" y="846" width="107.9" height="24" rx="12" fill="#E7F0EB"/>
+<text x="82" y="861.9" font-size="11" fill="#365848" font-weight="600">FLOW B · 聯絡簿</text>
+<text x="191.9" y="863" font-size="14.5" fill="#2F3530" font-weight="700">流程 B：後台邀請家長啟用 → 聯絡簿每日發布 → WS 雙向即時互動</text>
+<rect x="72" y="884" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="84" y="906" font-size="10.5" fill="#365848" font-weight="700" class="mono">STEP 1</text>
+<text x="84" y="926" font-size="12.5" fill="#2F3530" font-weight="700">園長建家長邀請</text>
+<text x="84" y="945" font-size="10.5" fill="#656F67">綁定幼生 N:M 並發 Token</text>
+<line x1="263.7" y1="922" x2="289.7" y2="922" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="293.7" y="884" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="305.7" y="906" font-size="10.5" fill="#365848" font-weight="700" class="mono">STEP 2</text>
+<text x="305.7" y="926" font-size="12.5" fill="#2F3530" font-weight="700">家長啟用帳號</text>
+<text x="305.7" y="945" font-size="10.5" fill="#656F67">設密碼（禁匿名註冊）</text>
+<line x1="485.3" y1="922" x2="511.3" y2="922" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="515.3" y="884" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="527.3" y="906" font-size="10.5" fill="#365848" font-weight="700" class="mono">STEP 3</text>
+<text x="527.3" y="926" font-size="12.5" fill="#2F3530" font-weight="700">老師填寫作息紀錄</text>
+<text x="527.3" y="945" font-size="10.5" fill="#656F67">飲食/午睡/體溫/私密照</text>
+<line x1="707" y1="922" x2="733" y2="922" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="737" y="884" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="749" y="906" font-size="10.5" fill="#365848" font-weight="700" class="mono">STEP 4</text>
+<text x="749" y="926" font-size="12.5" fill="#2F3530" font-weight="700">發布觸發通知</text>
+<text x="749" y="945" font-size="10.5" fill="#656F67">WS entry.published 推播</text>
+<line x1="928.7" y1="922" x2="954.7" y2="922" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="958.7" y="884" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="970.7" y="906" font-size="10.5" fill="#365848" font-weight="700" class="mono">STEP 5</text>
+<text x="970.7" y="926" font-size="12.5" fill="#2F3530" font-weight="700">家長簽名＋對話</text>
+<text x="970.7" y="945" font-size="10.5" fill="#656F67">即時氣泡與 typing 狀態</text>
+<line x1="1150.3" y1="922" x2="1176.3" y2="922" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="1180.3" y="884" width="187.7" height="76" rx="12" fill="#E7F0EB" stroke="#4F7A65" stroke-width="1.2"/>
+<text x="1192.3" y="906" font-size="10.5" fill="#365848" font-weight="700" class="mono">STEP 6</text>
+<text x="1192.3" y="926" font-size="12.5" fill="#2F3530" font-weight="700">已讀回條同步</text>
+<text x="1192.3" y="945" font-size="10.5" fill="#656F67">read.updated 雙勾回傳</text>
+<rect x="48" y="998" width="1344" height="152" rx="16" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<rect x="72" y="1016" width="119.2" height="24" rx="12" fill="#E6F0F7"/>
+<text x="82" y="1031.8" font-size="11" fill="#4A7FA5" font-weight="600">FLOW C · 內容連動</text>
+<text x="203.2" y="1033" font-size="14.5" fill="#2F3530" font-weight="700">流程 C：後台發布公告 → 連動行事曆事件 → 前台雙向跳轉與參觀報名</text>
+<rect x="72" y="1054" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="84" y="1076" font-size="10.5" fill="#4A7FA5" font-weight="700" class="mono">STEP 1</text>
+<text x="84" y="1096" font-size="12.5" fill="#2F3530" font-weight="700">建立公告草稿</text>
+<text x="84" y="1115" font-size="10.5" fill="#656F67">選分類、置頂、排程時間</text>
+<line x1="263.7" y1="1092" x2="289.7" y2="1092" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="293.7" y="1054" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="305.7" y="1076" font-size="10.5" fill="#4A7FA5" font-weight="700" class="mono">STEP 2</text>
+<text x="305.7" y="1096" font-size="12.5" fill="#2F3530" font-weight="700">建立/綁定行事曆</text>
+<text x="305.7" y="1115" font-size="10.5" fill="#656F67">設 calendar_event_id</text>
+<line x1="485.3" y1="1092" x2="511.3" y2="1092" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="515.3" y="1054" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="527.3" y="1076" font-size="10.5" fill="#4A7FA5" font-weight="700" class="mono">STEP 3</text>
+<text x="527.3" y="1096" font-size="12.5" fill="#2F3530" font-weight="700">連動參觀場次</text>
+<text x="527.3" y="1115" font-size="10.5" fill="#656F67">若活動為參觀日綁 slot</text>
+<line x1="707" y1="1092" x2="733" y2="1092" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="737" y="1054" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="749" y="1076" font-size="10.5" fill="#4A7FA5" font-weight="700" class="mono">STEP 4</text>
+<text x="749" y="1096" font-size="12.5" fill="#2F3530" font-weight="700">發布並上架前台</text>
+<text x="749" y="1115" font-size="10.5" fill="#656F67">首頁置頂＋公告牆曝光</text>
+<line x1="928.7" y1="1092" x2="954.7" y2="1092" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="958.7" y="1054" width="187.7" height="76" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="970.7" y="1076" font-size="10.5" fill="#4A7FA5" font-weight="700" class="mono">STEP 5</text>
+<text x="970.7" y="1096" font-size="12.5" fill="#2F3530" font-weight="700">月曆檢視與詳情</text>
+<text x="970.7" y="1115" font-size="10.5" fill="#656F67">點選日期開事件 Drawer</text>
+<line x1="1150.3" y1="1092" x2="1176.3" y2="1092" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="1180.3" y="1054" width="187.7" height="76" rx="12" fill="#E7F0EB" stroke="#4F7A65" stroke-width="1.2"/>
+<text x="1192.3" y="1076" font-size="10.5" fill="#4A7FA5" font-weight="700" class="mono">STEP 6</text>
+<text x="1192.3" y="1096" font-size="12.5" fill="#2F3530" font-weight="700">一鍵跳轉報名</text>
+<text x="1192.3" y="1115" font-size="10.5" fill="#656F67">連至公告或預約參觀表單</text>
+<text x="48" y="1188" font-size="11.5" fill="#656F67">向日葵森林幼兒園 · 角色邊界：訪客僅可讀公開內容與查詢自身預約碼；家長僅能存取已關聯幼生；老師僅能維護所屬班級；園長具全站管理權。</text>
+<text x="1392" y="1188" font-size="11" fill="#8A948C" text-anchor="end" class="mono">01-design-system/sitemap-and-flows.svg · 1440×1220</text>
+  </g>
+</svg>

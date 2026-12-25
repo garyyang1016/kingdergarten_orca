@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1560" viewBox="0 0 1440 1560" role="img" aria-label="環境及資源介紹頁">
+  <title>環境及資源介紹頁</title>
+  <desc>分區環境展示、平面導覽簡圖與安全衛生檢驗徽章</desc>
+
+  <defs>
+    <filter id="shadow-xs" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#2F3530" flood-opacity="0.06"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#2F3530" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadow-md" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#2F3530" flood-opacity="0.10"/>
+    </filter>
+    <filter id="shadow-lg" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="26" flood-color="#2F3530" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="grad-sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B8972"/>
+      <stop offset="100%" stop-color="#365848"/>
+    </linearGradient>
+    <linearGradient id="grad-sage-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF5F1"/>
+      <stop offset="100%" stop-color="#E1ECE6"/>
+    </linearGradient>
+    <linearGradient id="grad-warm-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="55%" stop-color="#F7F1E5"/>
+      <stop offset="100%" stop-color="#EDF4EE"/>
+    </linearGradient>
+    <linearGradient id="grad-apricot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0AA62"/>
+      <stop offset="100%" stop-color="#DC8638"/>
+    </linearGradient>
+    <linearGradient id="grad-honey-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E8"/>
+      <stop offset="100%" stop-color="#FAEDC2"/>
+    </linearGradient>
+    <linearGradient id="grad-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7EBF3"/>
+      <stop offset="65%" stop-color="#ECF4E9"/>
+      <stop offset="100%" stop-color="#E5F0DC"/>
+    </linearGradient>
+    <linearGradient id="grad-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0E1C8"/>
+      <stop offset="100%" stop-color="#E1C9A6"/>
+    </linearGradient>
+    <linearGradient id="grad-doc-banner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#365848"/>
+      <stop offset="65%" stop-color="#4F7A65"/>
+      <stop offset="100%" stop-color="#5D8770"/>
+    </linearGradient>
+    <pattern id="pat-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D4C9B8" opacity="0.55"/>
+    </pattern>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7A65"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#656F67"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B86E29"/>
+    </marker>
+    <marker id="arr-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A7FA5"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85E4B"/>
+    </marker>
+    <marker id="arr-success" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3D8B68"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+    .mono { font-family: Consolas, 'Cascadia Mono', 'SFMono-Regular', monospace; }
+  </style>
+  <rect x="0" y="0" width="1440" height="1560" fill="#FBF8F3"/>
+  <g class="sans">
+<rect x="0" y="0" width="1440" height="78" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1"/>
+<line x1="0" y1="78" x2="1440" y2="78" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(80,19) scale(1.000)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#E7F0EB" stroke="#D4E4DA" stroke-width="1"/>
+      <g transform="translate(20,18)">
+        <ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="0" cy="9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="-9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="-6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 -6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="-6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 -6.3 6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 6.3 6.3)" opacity="0.88"/>
+        <circle cx="0" cy="0" r="5.5" fill="#365848"/>
+        <circle cx="-1.6" cy="-1.5" r="1.4" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+      <path d="M20 27 L20 35" stroke="#4F7A65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
+      <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
+    </g>
+<text x="132" y="37" font-size="18" fill="#365848" font-weight="700">向日葵森林幼兒園</text>
+<text x="132" y="55" font-size="9.5" fill="#656F67" letter-spacing="0.8">SUNLIT FOREST KINDERGARTEN</text>
+<text x="510.8" y="44" font-size="14" fill="#2F3530" font-weight="500" text-anchor="middle">教學方針</text>
+<text x="606.5" y="44" font-size="14" fill="#2F3530" font-weight="500" text-anchor="middle">師資介紹</text>
+<rect x="659.4" y="21" width="85.7" height="36" rx="18" fill="#E7F0EB"/>
+<text x="702.2" y="44" font-size="14" fill="#365848" font-weight="700" text-anchor="middle">環境資源</text>
+<text x="797.9" y="44" font-size="14" fill="#2F3530" font-weight="500" text-anchor="middle">公告消息</text>
+<text x="886.4" y="44" font-size="14" fill="#2F3530" font-weight="500" text-anchor="middle">行事曆</text>
+<text x="974.8" y="44" font-size="14" fill="#2F3530" font-weight="500" text-anchor="middle">預約參觀</text>
+<rect x="1160" y="19" width="114" height="40" rx="20" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<g transform="translate(1173.0,31.5) scale(0.625)" fill="none" stroke="#2F3530" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+<text x="1194.0" y="43.7" font-size="13" fill="#2F3530" font-weight="600">聯絡簿登入</text>
+<rect x="1284" y="19" width="76" height="40" rx="20" fill="#4F7A65" filter="url(#shadow-xs)"/>
+<text x="1322" y="43.7" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">預約</text>
+<rect x="0" y="78" width="1440" height="146" fill="url(#grad-sage-soft)"/>
+<text x="80" y="146" font-size="32" fill="#365848" font-weight="700">環境及資源介紹</text>
+<text x="80" y="182" font-size="14.5" fill="#656F67">以自然採光、原木無毒建材與分齡安全動線設計，為孩子打造第二個安心溫暖的家。</text>
+<rect x="80" y="248" width="105.6" height="38" rx="19" fill="#4F7A65"/>
+<text x="132.8" y="272" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">全部分區 (6)</text>
+<rect x="195.6" y="248" width="85.6" height="38" rx="19" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1"/>
+<text x="238.4" y="272" font-size="13" fill="#2F3530" font-weight="600" text-anchor="middle">室內教室</text>
+<rect x="291.1" y="248" width="125.7" height="38" rx="19" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1"/>
+<text x="354.0" y="272" font-size="13" fill="#2F3530" font-weight="600" text-anchor="middle">戶外自然遊戲場</text>
+<rect x="426.9" y="248" width="99.0" height="38" rx="19" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1"/>
+<text x="476.3" y="272" font-size="13" fill="#2F3530" font-weight="600" text-anchor="middle">繪本閱覽室</text>
+<rect x="535.8" y="248" width="112.3" height="38" rx="19" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1"/>
+<text x="592.0" y="272" font-size="13" fill="#2F3530" font-weight="600" text-anchor="middle">主題教具資源</text>
+<rect x="658.2" y="248" width="125.7" height="38" rx="19" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1"/>
+<text x="721.0" y="272" font-size="13" fill="#2F3530" font-weight="600" text-anchor="middle">安全與衛生設施</text>
+<rect x="80" y="314" width="410" height="326" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<g transform="translate(94,328)">
+      <clipPath id="fac-classroom-94-328"><rect x="0" y="0" width="382" height="178" rx="14"/></clipPath>
+      <g clip-path="url(#fac-classroom-94-328)"><g transform="scale(1.0611,0.9368)">
+          <rect x="0" y="0" width="360" height="190" fill="#FAF4E8"/>
+          <rect x="0" y="138" width="360" height="52" fill="#E8D8BC"/>
+          <rect x="34" y="24" width="120" height="82" rx="10" fill="#DCEAF2" stroke="#D2C2A8" stroke-width="4"/>
+          <line x1="94" y1="24" x2="94" y2="106" stroke="#FFFFFF" stroke-width="3"/>
+          <circle cx="122" cy="48" r="14" fill="#F2C96B" opacity="0.85"/>
+          <rect x="190" y="54" width="136" height="84" rx="6" fill="#EBD8BA" stroke="#D2B892" stroke-width="2"/>
+          <line x1="190" y1="82" x2="326" y2="82" stroke="#D2B892" stroke-width="2.5"/>
+          <line x1="190" y1="110" x2="326" y2="110" stroke="#D2B892" stroke-width="2.5"/>
+          <rect x="206" y="64" width="22" height="18" rx="3" fill="#E69A50"/>
+          <rect x="234" y="66" width="20" height="16" rx="3" fill="#4F7A65"/>
+          <circle cx="286" cy="70" r="10" fill="#F2C96B"/>
+          <rect x="210" y="90" width="44" height="20" rx="3" fill="#4A7FA5" opacity="0.8"/>
+          <rect x="268" y="94" width="42" height="16" rx="4" fill="#A9C9AA"/>
+          <rect x="48" y="122" width="110" height="16" rx="6" fill="#DFBE92"/>
+          <rect x="60" y="138" width="10" height="28" fill="#C9A272"/>
+          <rect x="136" y="138" width="10" height="28" fill="#C9A272"/>
+          <circle cx="42" cy="112" r="12" fill="#4F7A65"/>
+          <rect x="34" y="122" width="16" height="18" rx="3" fill="#D98A54"/>
+        </g></g>
+      <rect x="0" y="0" width="382" height="178" rx="14" fill="none" stroke="#E5DDD0" stroke-width="1"/>
+    </g>
+<rect x="102" y="520" width="63.3" height="22" rx="11" fill="#E7F0EB"/>
+<text x="112" y="534.7" font-size="10.5" fill="#365848" font-weight="600">室內教室</text>
+<text x="468" y="535" font-size="11" fill="#656F67" text-anchor="end">每班約 32 坪</text>
+<text x="102" y="568" font-size="17" fill="#2F3530" font-weight="700">向陽木質教室</text>
+<text x="102" y="592" font-size="12" fill="#656F67">低矮圓角松木教具櫃、南北向大片採光窗與 </text>
+<text x="102" y="611" font-size="12" fill="#656F67">HEPA 空氣清淨系統。</text>
+<rect x="515" y="314" width="410" height="326" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<g transform="translate(529,328)">
+      <clipPath id="fac-playground-529-328"><rect x="0" y="0" width="382" height="178" rx="14"/></clipPath>
+      <g clip-path="url(#fac-playground-529-328)"><g transform="scale(1.0611,0.9368)">
+          <rect x="0" y="0" width="360" height="190" fill="url(#grad-sky)"/>
+          <circle cx="300" cy="42" r="24" fill="#F2C96B"/>
+          <path d="M0,126 Q100,92 210,124 Q300,100 360,122 L360,190 L0,190 Z" fill="#A3C79E"/>
+          <path d="M0,152 Q180,132 360,154 L360,190 L0,190 Z" fill="#82AE85"/>
+          <rect x="74" y="76" width="12" height="74" rx="4" fill="#B5895A"/>
+          <rect x="150" y="76" width="12" height="74" rx="4" fill="#B5895A"/>
+          <rect x="68" y="98" width="100" height="12" rx="4" fill="#C99E6E"/>
+          <polygon points="62,80 118,44 174,80" fill="#E69A50"/>
+          <path d="M162,106 Q208,108 232,158 L216,158 Q198,122 162,118 Z" fill="#F2C96B"/>
+          <circle cx="288" cy="110" r="28" fill="#5D8B6F"/>
+          <rect x="283" y="126" width="10" height="32" rx="3" fill="#8C6B4E"/>
+          <rect x="242" y="150" width="84" height="22" rx="11" fill="#F0E1C6"/>
+          <circle cx="48" cy="120" r="20" fill="#709D7E"/>
+        </g></g>
+      <rect x="0" y="0" width="382" height="178" rx="14" fill="none" stroke="#E5DDD0" stroke-width="1"/>
+    </g>
+<rect x="537" y="520" width="63.3" height="22" rx="11" fill="#E7F0EB"/>
+<text x="547" y="534.7" font-size="10.5" fill="#365848" font-weight="600">戶外場域</text>
+<text x="903" y="535" font-size="11" fill="#656F67" text-anchor="end">戶外 120 坪</text>
+<text x="537" y="568" font-size="17" fill="#2F3530" font-weight="700">森林自然遊戲場</text>
+<text x="537" y="592" font-size="12" fill="#656F67">通過 CNS 檢驗的木質滑梯、平衡獨木橋</text>
+<text x="537" y="611" font-size="12" fill="#656F67">、遮陽沙坑與緩坡草坪。</text>
+<rect x="950" y="314" width="410" height="326" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<g transform="translate(964,328)">
+      <clipPath id="fac-library-964-328"><rect x="0" y="0" width="382" height="178" rx="14"/></clipPath>
+      <g clip-path="url(#fac-library-964-328)"><g transform="scale(1.0611,0.9368)">
+          <rect x="0" y="0" width="360" height="190" fill="#F7F0E3"/>
+          <rect x="0" y="142" width="360" height="48" fill="#E3D2B6"/>
+          <rect x="30" y="28" width="180" height="114" rx="8" fill="#E8D2AE" stroke="#CCA978" stroke-width="3"/>
+          <line x1="30" y1="68" x2="210" y2="68" stroke="#CCA978" stroke-width="3"/>
+          <line x1="30" y1="106" x2="210" y2="106" stroke="#CCA978" stroke-width="3"/>
+          <rect x="46" y="40" width="14" height="28" rx="2" fill="#4F7A65"/>
+          <rect x="64" y="44" width="12" height="24" rx="2" fill="#E69A50"/>
+          <rect x="80" y="38" width="16" height="30" rx="2" fill="#F2C96B"/>
+          <rect x="104" y="44" width="14" height="24" rx="2" fill="#4A7FA5"/>
+          <rect x="122" y="40" width="14" height="28" rx="2" fill="#C85E4B" opacity="0.8"/>
+          <rect x="48" y="78" width="16" height="28" rx="2" fill="#7E6796" opacity="0.85"/>
+          <rect x="68" y="82" width="14" height="24" rx="2" fill="#4F7A65" opacity="0.75"/>
+          <rect x="86" y="76" width="12" height="30" rx="2" fill="#F2C96B"/>
+          <rect x="148" y="80" width="44" height="26" rx="3" fill="#E7F0EB" stroke="#4F7A65"/>
+          <rect x="48" y="114" width="48" height="28" rx="3" fill="#FDF1E3" stroke="#E69A50"/>
+          <rect x="116" y="116" width="60" height="26" rx="3" fill="#FFFDF8" stroke="#D2C7B5"/>
+          <ellipse cx="282" cy="148" rx="48" ry="20" fill="#A9C9AA"/>
+          <rect x="242" y="106" width="38" height="34" rx="14" fill="#E69A50" opacity="0.85"/>
+          <rect x="284" y="112" width="34" height="28" rx="12" fill="#F2C96B"/>
+          <circle cx="290" cy="48" r="18" fill="#FCEAB5"/>
+          <line x1="290" y1="0" x2="290" y2="30" stroke="#D2C7B5" stroke-width="2"/>
+        </g></g>
+      <rect x="0" y="0" width="382" height="178" rx="14" fill="none" stroke="#E5DDD0" stroke-width="1"/>
+    </g>
+<rect x="972" y="520" width="63.3" height="22" rx="11" fill="#E7F0EB"/>
+<text x="982" y="534.7" font-size="10.5" fill="#365848" font-weight="600">繪本空間</text>
+<text x="1338" y="535" font-size="11" fill="#656F67" text-anchor="end">館藏 1,800+ 冊</text>
+<text x="972" y="568" font-size="17" fill="#2F3530" font-weight="700">陽光繪本閱覽室</text>
+<text x="972" y="592" font-size="12" fill="#656F67">精選超過 1,800 本中英文繪本、軟墊</text>
+<text x="972" y="611" font-size="12" fill="#656F67">閱讀角落與親子共讀階梯。</text>
+<rect x="80" y="664" width="410" height="326" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<g transform="translate(94,678)">
+      <clipPath id="fac-montessori-94-678"><rect x="0" y="0" width="382" height="178" rx="14"/></clipPath>
+      <g clip-path="url(#fac-montessori-94-678)"><g transform="scale(1.0611,0.9368)">
+          <rect x="0" y="0" width="360" height="190" fill="#FBF6EC"/>
+          <rect x="0" y="142" width="360" height="48" fill="#E8D8BE"/>
+          <rect x="40" y="122" width="280" height="24" rx="6" fill="#D9B98B"/>
+          <rect x="58" y="102" width="22" height="20" rx="3" fill="#C85E4B" opacity="0.8"/>
+          <rect x="61" y="86" width="16" height="16" rx="3" fill="#E69A50"/>
+          <rect x="64" y="73" width="10" height="13" rx="2" fill="#F2C96B"/>
+          <circle cx="132" cy="108" r="14" fill="#4F7A65"/>
+          <circle cx="158" cy="112" r="10" fill="#4A7FA5"/>
+          <rect x="196" y="76" width="108" height="46" rx="6" fill="#FFFDF8" stroke="#D2C7B5" stroke-width="2"/>
+          <circle cx="218" cy="92" r="7" fill="#F2C96B"/>
+          <circle cx="238" cy="92" r="7" fill="#F2C96B"/>
+          <circle cx="258" cy="92" r="7" fill="#E69A50"/>
+          <circle cx="278" cy="92" r="7" fill="#4F7A65"/>
+          <circle cx="218" cy="109" r="7" fill="#4A7FA5"/>
+          <circle cx="238" cy="109" r="7" fill="#4F7A65"/>
+          <circle cx="258" cy="109" r="7" fill="#F2C96B"/>
+          <circle cx="278" cy="109" r="7" fill="#E69A50"/>
+          <rect x="78" y="28" width="204" height="32" rx="16" fill="#E7F0EB"/>
+          <text x="180" y="49" font-size="13" fill="#365848" text-anchor="middle" font-weight="600">木質教具 · 感官與邏輯操作</text>
+        </g></g>
+      <rect x="0" y="0" width="382" height="178" rx="14" fill="none" stroke="#E5DDD0" stroke-width="1"/>
+    </g>
+<rect x="102" y="870" width="63.3" height="22" rx="11" fill="#E7F0EB"/>
+<text x="112" y="884.7" font-size="10.5" fill="#365848" font-weight="600">教具資源</text>
+<text x="468" y="885" font-size="11" fill="#656F67" text-anchor="end">120+ 套教具</text>
+<text x="102" y="918" font-size="17" fill="#2F3530" font-weight="700">蒙特梭利教具庫</text>
+<text x="102" y="942" font-size="12" fill="#656F67">完整配置感官、日常生活、數學與語文木質操</text>
+<text x="102" y="961" font-size="12" fill="#656F67">作教具，定期消毒輪替。</text>
+<rect x="515" y="664" width="410" height="326" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<g transform="translate(529,678)">
+      <clipPath id="fac-garden-529-678"><rect x="0" y="0" width="382" height="178" rx="14"/></clipPath>
+      <g clip-path="url(#fac-garden-529-678)"><g transform="scale(1.0611,0.9368)">
+          <rect x="0" y="0" width="360" height="190" fill="url(#grad-sky)"/>
+          <path d="M0,126 Q140,98 360,128 L360,190 L0,190 Z" fill="#9AC099"/>
+          <rect x="52" y="130" width="110" height="32" rx="6" fill="#B5895A"/>
+          <rect x="58" y="124" width="98" height="10" rx="4" fill="#6F533A"/>
+          <g fill="#4F7A65">
+            <ellipse cx="78" cy="116" rx="8" ry="12"/><ellipse cx="106" cy="114" rx="9" ry="14"/><ellipse cx="134" cy="118" rx="8" ry="11"/>
+          </g>
+          <rect x="198" y="130" width="110" height="32" rx="6" fill="#B5895A"/>
+          <rect x="204" y="124" width="98" height="10" rx="4" fill="#6F533A"/>
+          <g>
+            <line x1="226" y1="124" x2="226" y2="86" stroke="#365848" stroke-width="4"/>
+            <circle cx="226" cy="78" r="14" fill="#F2C96B"/><circle cx="226" cy="78" r="6" fill="#365848"/>
+            <line x1="274" y1="124" x2="274" y2="94" stroke="#365848" stroke-width="4"/>
+            <circle cx="274" cy="88" r="12" fill="#E69A50"/><circle cx="274" cy="88" r="5" fill="#365848"/>
+          </g>
+        </g></g>
+      <rect x="0" y="0" width="382" height="178" rx="14" fill="none" stroke="#E5DDD0" stroke-width="1"/>
+    </g>
+<rect x="537" y="870" width="63.3" height="22" rx="11" fill="#E7F0EB"/>
+<text x="547" y="884.7" font-size="10.5" fill="#365848" font-weight="600">自然資源</text>
+<text x="903" y="885" font-size="11" fill="#656F67" text-anchor="end">全園共用</text>
+<text x="537" y="918" font-size="17" fill="#2F3530" font-weight="700">四季食農小菜園</text>
+<text x="537" y="942" font-size="12" fill="#656F67">分班認養高架木箱菜圃，種植香草、蔬菜與向</text>
+<text x="537" y="961" font-size="12" fill="#656F67">日葵，觀察生長紀錄。</text>
+<rect x="950" y="664" width="410" height="326" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<g transform="translate(964,678)">
+      <clipPath id="fac-safety-964-678"><rect x="0" y="0" width="382" height="178" rx="14"/></clipPath>
+      <g clip-path="url(#fac-safety-964-678)"><g transform="scale(1.0611,0.9368)">
+          <rect x="0" y="0" width="360" height="190" fill="#EDF4F0"/>
+          <rect x="0" y="142" width="360" height="48" fill="#D4E4DA"/>
+          <circle cx="110" cy="90" r="46" fill="#FFFFFF" stroke="#D4E4DA" stroke-width="3"/>
+          <g transform="translate(84,64) scale(2.167)" fill="none" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M9 12.2l2 2 4-4.2"/></g>
+          <rect x="184" y="46" width="136" height="34" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+          <circle cx="204" cy="63" r="6" fill="#3D8B68"/>
+          <rect x="218" y="57" width="84" height="12" rx="6" fill="#E7F0EB"/>
+          <rect x="184" y="90" width="136" height="34" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+          <circle cx="204" cy="107" r="6" fill="#4A7FA5"/>
+          <rect x="218" y="101" width="70" height="12" rx="6" fill="#E6F0F7"/>
+          <rect x="184" y="134" width="136" height="34" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+          <circle cx="204" cy="151" r="6" fill="#E69A50"/>
+          <rect x="218" y="145" width="90" height="12" rx="6" fill="#FDF1E3"/>
+        </g></g>
+      <rect x="0" y="0" width="382" height="178" rx="14" fill="none" stroke="#E5DDD0" stroke-width="1"/>
+    </g>
+<rect x="972" y="870" width="63.3" height="22" rx="11" fill="#E7F0EB"/>
+<text x="982" y="884.7" font-size="10.5" fill="#365848" font-weight="600">安全衛生</text>
+<text x="1338" y="885" font-size="11" fill="#656F67" text-anchor="end">每季稽核認證</text>
+<text x="972" y="918" font-size="17" fill="#2F3530" font-weight="700">安全與衛生設施</text>
+<text x="972" y="942" font-size="12" fill="#656F67">全園門禁刷卡、防夾門條、防撞護角、獨立飲</text>
+<text x="972" y="961" font-size="12" fill="#656F67">水濾淨與餐點留樣室。</text>
+<rect x="80" y="1020" width="810" height="320" rx="20" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<text x="108" y="1054" font-size="17" fill="#365848" font-weight="700">園區空間平面導覽簡圖（示意）</text>
+<text x="862" y="1054" font-size="12" fill="#656F67" text-anchor="end">1F 戶外遊戲與教學區</text>
+<rect x="108" y="1076" width="240" height="120" rx="12" fill="#E7F0EB" stroke="#4F7A65" stroke-width="1.4"/>
+<text x="228" y="1132" font-size="13.5" fill="#2F3530" font-weight="700" text-anchor="middle">戶外森林遊戲場</text>
+<text x="228" y="1154" font-size="11" fill="#656F67" text-anchor="middle">沙坑 · 草坡 · 滑梯</text>
+<rect x="364" y="1076" width="180" height="120" rx="12" fill="#FCF5DF" stroke="#A87718" stroke-width="1.4"/>
+<text x="454" y="1132" font-size="13.5" fill="#2F3530" font-weight="700" text-anchor="middle">四季小菜園</text>
+<text x="454" y="1154" font-size="11" fill="#656F67" text-anchor="middle">分班種植觀察區</text>
+<rect x="560" y="1076" width="302" height="120" rx="12" fill="#FDF1E3" stroke="#B86E29" stroke-width="1.4"/>
+<text x="711" y="1132" font-size="13.5" fill="#2F3530" font-weight="700" text-anchor="middle">繪本閱覽室 / 親職講堂</text>
+<text x="711" y="1154" font-size="11" fill="#656F67" text-anchor="middle">1,800+ 冊 · 親子活動</text>
+<rect x="108" y="1212" width="174" height="100" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.4"/>
+<text x="195" y="1258" font-size="13.5" fill="#2F3530" font-weight="700" text-anchor="middle">向日葵班（大）</text>
+<text x="195" y="1280" font-size="11" fill="#656F67" text-anchor="middle">32 坪</text>
+<rect x="296" y="1212" width="174" height="100" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.4"/>
+<text x="383" y="1258" font-size="13.5" fill="#2F3530" font-weight="700" text-anchor="middle">橡樹果班（中）</text>
+<text x="383" y="1280" font-size="11" fill="#656F67" text-anchor="middle">30 坪</text>
+<rect x="484" y="1212" width="174" height="100" rx="12" fill="#F4EFE6" stroke="#D2C7B5" stroke-width="1.4"/>
+<text x="571" y="1258" font-size="13.5" fill="#2F3530" font-weight="700" text-anchor="middle">小雲朵班（小）</text>
+<text x="571" y="1280" font-size="11" fill="#656F67" text-anchor="middle">28 坪</text>
+<rect x="672" y="1212" width="190" height="100" rx="12" fill="#E6F0F7" stroke="#4A7FA5" stroke-width="1.4"/>
+<text x="767" y="1258" font-size="13.5" fill="#2F3530" font-weight="700" text-anchor="middle">嫩芽班＋保健室</text>
+<text x="767" y="1280" font-size="11" fill="#656F67" text-anchor="middle">獨立照護動線</text>
+<rect x="918" y="1020" width="442" height="320" rx="20" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<text x="946" y="1054" font-size="17" fill="#365848" font-weight="700">安全與衛生檢驗徽章</text>
+<rect x="946" y="1078" width="386" height="50" rx="12" fill="#E5F3EC" stroke="#E5DDD0" stroke-width="1"/>
+<circle cx="972" cy="1103" r="14" fill="#FFFFFF"/>
+<g transform="translate(963,1094) scale(0.750)" fill="none" stroke="#3D8B68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M9 12.2l2 2 4-4.2"/></g>
+<text x="998" y="1100" font-size="12.5" fill="#2F3530" font-weight="700">CNS 12642 遊具檢驗合格</text>
+<text x="998" y="1118" font-size="11" fill="#656F67">2026-10 第三方複檢通過</text>
+<rect x="946" y="1140" width="386" height="50" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<circle cx="972" cy="1165" r="14" fill="#FFFFFF"/>
+<g transform="translate(963,1156) scale(0.750)" fill="none" stroke="#3D8B68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M9 12.2l2 2 4-4.2"/></g>
+<text x="998" y="1162" font-size="12.5" fill="#2F3530" font-weight="700">消防安全設備年度申報</text>
+<text x="998" y="1180" font-size="11" fill="#656F67">每半年演練與設備點檢</text>
+<rect x="946" y="1202" width="386" height="50" rx="12" fill="#E5F3EC" stroke="#E5DDD0" stroke-width="1"/>
+<circle cx="972" cy="1227" r="14" fill="#FFFFFF"/>
+<g transform="translate(963,1218) scale(0.750)" fill="none" stroke="#3D8B68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M9 12.2l2 2 4-4.2"/></g>
+<text x="998" y="1224" font-size="12.5" fill="#2F3530" font-weight="700">廚房食材履歷與 48H 留樣</text>
+<text x="998" y="1242" font-size="11" fill="#656F67">HACCP 精神把關每日午餐</text>
+<rect x="946" y="1264" width="386" height="50" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<circle cx="972" cy="1289" r="14" fill="#FFFFFF"/>
+<g transform="translate(963,1280) scale(0.750)" fill="none" stroke="#3D8B68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M9 12.2l2 2 4-4.2"/></g>
+<text x="998" y="1286" font-size="12.5" fill="#2F3530" font-weight="700">教室每日紫外線＋次氯酸清消</text>
+<text x="998" y="1304" font-size="11" fill="#656F67">雙紀錄供家長安心查閱</text>
+<rect x="0" y="1384" width="1440" height="176" fill="#365848"/>
+<g transform="translate(80,1418) scale(1.050)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#E7F0EB" stroke="#D4E4DA" stroke-width="1"/>
+      <g transform="translate(20,18)">
+        <ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="0" cy="9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="-9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="-6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 -6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="-6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 -6.3 6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 6.3 6.3)" opacity="0.88"/>
+        <circle cx="0" cy="0" r="5.5" fill="#365848"/>
+        <circle cx="-1.6" cy="-1.5" r="1.4" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+      <path d="M20 27 L20 35" stroke="#4F7A65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
+      <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
+    </g>
+<text x="136" y="1436" font-size="18" fill="#FFFFFF" font-weight="700">向日葵森林幼兒園</text>
+<text x="136" y="1456" font-size="12.5" fill="#CFE0D6">用自然、尊重與溫暖節奏，陪伴每顆種子發芽</text>
+<text x="80" y="1498" font-size="12" fill="#DCE8E1">地址：新竹縣竹北市森風一路 88 號（示意資料）</text>
+<text x="80" y="1520" font-size="12" fill="#CFE0D6">電話：(03) 555-0188 ｜ 信箱：hello@sunlitforest.example ｜ 服務時間：週一至週五 07:30–18:00</text>
+<text x="920" y="1432" font-size="13.5" fill="#FFFFFF" font-weight="700">快速導覽</text>
+<text x="920" y="1458" font-size="12.5" fill="#DCE8E1">教學方針與課程</text>
+<text x="920" y="1482" font-size="12.5" fill="#DCE8E1">師資團隊介紹</text>
+<text x="920" y="1506" font-size="12.5" fill="#DCE8E1">環境與教具資源</text>
+<text x="1090" y="1432" font-size="13.5" fill="#FFFFFF" font-weight="700">家長服務</text>
+<text x="1090" y="1458" font-size="12.5" fill="#DCE8E1">園務公告查詢</text>
+<text x="1090" y="1482" font-size="12.5" fill="#DCE8E1">學期行事曆</text>
+<text x="1090" y="1506" font-size="12.5" fill="#DCE8E1">預約入園參觀</text>
+<text x="1248" y="1432" font-size="13.5" fill="#FFFFFF" font-weight="700">系統入口</text>
+<text x="1248" y="1458" font-size="12.5" fill="#DCE8E1">家長聯絡簿登入</text>
+<text x="1248" y="1482" font-size="12.5" fill="#DCE8E1">老師工作台</text>
+<text x="1248" y="1506" font-size="12.5" fill="#DCE8E1">園長後台管理</text>
+<line x1="80" y1="1534" x2="1360" y2="1534" stroke="#537866" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+<text x="80" y="1550" font-size="10.5" fill="#BBD0C4">© 2026 向日葵森林幼兒園（Phase 1 暫定品牌示意 · zh-TW）</text>
+<text x="1360" y="1550" font-size="10.5" fill="#BBD0C4" text-anchor="end">隱私權保護 ｜ 幼生個資管理說明 ｜ 餐點與安全公告</text>
+  </g>
+</svg>

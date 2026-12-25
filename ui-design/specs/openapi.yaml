@@ -1,0 +1,1126 @@
+openapi: 3.1.0
+info:
+  title: 向日葵森林幼兒園 API 規格（Sunlit Forest Kindergarten）
+  version: 1.0.0
+  description: |
+    Phase 1 暫定 API 契約，對齊 `/ui-design/05-sasd/api-spec-*.svg` 與 `specs/db-schema.md`。
+    目標後端：Rust 1.101.0（建議預設 Axum + Tokio + SQLx）+ PostgreSQL 16 + WebSocket。
+    所有時間欄位為 RFC 3339（UTC 或 +08:00），所有成功/錯誤回應統一包裝 Envelope。
+servers:
+  - url: http://localhost:8080/api/v1
+    description: 本機開發環境（預設假設）
+  - url: https://api.sunlitforest.example/api/v1
+    description: 正式環境示意
+
+tags:
+  - name: Auth
+    description: 認證、Refresh Cookie、WS Ticket 與家長邀請啟用
+  - name: Public
+    description: 公開官網內容（教學方針、師資、環境資源、班級）
+  - name: Announcements
+    description: 公告系統（分類、置頂、搜尋、詳情與關聯行事曆）
+  - name: Calendar
+    description: 行事曆（月/週/清單查詢與雙向連結）
+  - name: Tours
+    description: 預約參觀場次、預約建立、查詢碼查詢與取消
+  - name: ContactBook
+    description: 聯絡簿每日作息、確認簽名、即時訊息與已讀回條
+  - name: Media
+    description: 公開與私密媒體上傳、短效簽名 URL
+  - name: Notifications
+    description: 站內通知查詢與已讀標記
+  - name: Admin
+    description: 園長後台管理（內容、公告行事曆連動、預約審核、帳號/邀請/班級/幼生/稽核）
+
+security: []
+
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: 帳密登入（回傳 Access JWT 並設定 HttpOnly Refresh Cookie）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+      responses:
+        '200':
+          description: 登入成功
+          headers:
+            Set-Cookie:
+              description: HttpOnly Secure SameSite=Lax Refresh Token Cookie
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthLoginResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: 輪替 Refresh Token 並換發新 Access JWT
+      security: [{ refreshCookie: [] }]
+      responses:
+        '200':
+          description: 換發成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthLoginResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: 撤銷目前 Refresh Token 並清除 Cookie
+      security: [{ bearerAuth: [] }]
+      responses:
+        '204':
+          description: 登出成功
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: 取得目前登入者角色、所屬班級或綁定幼生清單
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: 使用者資訊
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /auth/ws-ticket:
+    post:
+      tags: [Auth]
+      summary: 簽發 30 秒單次 WebSocket 握手 Ticket
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Ticket 已簽發
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      ticket: { type: string }
+                      expires_in_sec: { type: integer, example: 30 }
+                  request_id: { type: string }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /auth/invitations/verify:
+    post:
+      tags: [Auth]
+      summary: 檢核家長邀請碼與預綁定幼生（脫敏顯示）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: 邀請碼有效
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /auth/invitations/accept:
+    post:
+      tags: [Auth]
+      summary: 使用邀請碼啟用家長帳號並設定密碼（禁匿名自助註冊）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, password]
+              properties:
+                token: { type: string }
+                password: { type: string, minLength: 8 }
+      responses:
+        '201':
+          description: 啟用成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthLoginResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /public/philosophy:
+    get:
+      tags: [Public]
+      summary: 讀取已發布教學方針（理念、五大領域、主題活動與每日作息）
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+
+  /public/classrooms:
+    get:
+      tags: [Public]
+      summary: 公開班級名稱與年齡段清單（供篩選 Tab）
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+
+  /public/teachers:
+    get:
+      tags: [Public]
+      summary: 師資清單
+      parameters:
+        - name: classroom_id
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+
+  /public/teachers/{id}:
+    get:
+      tags: [Public]
+      summary: 取得單一教師詳細經歷與專長
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /public/facilities:
+    get:
+      tags: [Public]
+      summary: 環境與教具資源展示
+      parameters:
+        - name: zone
+          in: query
+          schema:
+            type: string
+            enum: [classroom, outdoor, library, montessori, garden, safety]
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+
+  /announcements:
+    get:
+      tags: [Announcements]
+      summary: 公告列表（支援分類、關鍵字、置頂優先與分頁）
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+        - name: category
+          in: query
+          schema: { $ref: '#/components/schemas/AnnouncementCategory' }
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: pinned
+          in: query
+          schema: { type: boolean }
+        - name: sort
+          in: query
+          schema: { type: string, default: '-is_pinned,-publish_at' }
+      responses:
+        '200':
+          description: 公告分頁列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PagedEnvelope'
+
+  /announcements/{id}:
+    get:
+      tags: [Announcements]
+      summary: 公告詳情（含公開附件與關聯行事曆活動）
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 公告詳情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /calendar/events:
+    get:
+      tags: [Calendar]
+      summary: 查詢行事曆活動（月/週/清單檢視）
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: category
+          in: query
+          schema: { $ref: '#/components/schemas/EventCategory' }
+      responses:
+        '200':
+          description: 活動清單
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+
+  /calendar/events/{id}:
+    get:
+      tags: [Calendar]
+      summary: 取得單一活動詳情（含關聯公告與參觀場次名額）
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 活動詳情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /tour-slots:
+    get:
+      tags: [Tours]
+      summary: 查詢開放中的參觀場次與即時剩餘名額
+      parameters:
+        - name: from
+          in: query
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: 場次清單
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+
+  /tour-bookings:
+    post:
+      tags: [Tours]
+      summary: 送出參觀預約申請（DB 事務行鎖防超賣）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTourBookingRequest'
+      responses:
+        '201':
+          description: 預約成功，核發預約查詢碼
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
+  /tour-bookings/lookup:
+    get:
+      tags: [Tours]
+      summary: 免登入憑預約查詢碼與手機後 4 碼查詢狀態
+      parameters:
+        - name: code
+          in: query
+          required: true
+          schema: { type: string, example: 'SF-2026-84K2' }
+        - name: phone_last4
+          in: query
+          required: true
+          schema: { type: string, pattern: '^[0-9]{4}$' }
+      responses:
+        '200':
+          description: 預約狀態
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
+  /tour-bookings/cancel:
+    post:
+      tags: [Tours]
+      summary: 憑查詢碼與手機後 4 碼申請取消預約
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [booking_code, phone_last4]
+              properties:
+                booking_code: { type: string }
+                phone_last4: { type: string, pattern: '^[0-9]{4}$' }
+      responses:
+        '200':
+          description: 已取消並釋放名額
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /contact-book/students:
+    get:
+      tags: [ContactBook]
+      summary: 取得目前登入者可存取的幼生清單（家長=綁定/老師=所屬班/園長=全園唯讀）
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: 幼生清單
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /contact-book/entries:
+    get:
+      tags: [ContactBook]
+      summary: 查詢每日聯絡簿作息紀錄
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: student_id
+          in: query
+          required: true
+          schema: { type: string, format: uuid }
+        - name: date
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: 聯絡簿紀錄
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    put:
+      tags: [ContactBook]
+      summary: 老師新增或更新每日聯絡簿草稿（依 student_id + entry_date upsert）
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpsertContactEntryRequest'
+      responses:
+        '200':
+          description: 已儲存草稿
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /contact-book/entries/{id}/publish:
+    post:
+      tags: [ContactBook]
+      summary: 老師發布聯絡簿並觸發 WS entry.published 與站內通知
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 發布成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /contact-book/entries/{id}/ack:
+    post:
+      tags: [ContactBook]
+      summary: 家長確認簽名與回饋
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ack_note: { type: string, maxLength: 1000 }
+      responses:
+        '200':
+          description: 已完成簽名
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /contact-book/threads/{student_id}/messages:
+    get:
+      tags: [ContactBook]
+      summary: 取得歷史訊息與斷線 gap 補同步
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: student_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: since_seq_id
+          in: query
+          schema: { type: integer, format: int64, minimum: 0 }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 50, maximum: 100 }
+      responses:
+        '200':
+          description: 訊息清單
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+    post:
+      tags: [ContactBook]
+      summary: REST 送訊備援（與 WS 共享 client_msg_id 冪等鍵）
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: student_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [client_msg_id]
+              properties:
+                client_msg_id: { type: string, maxLength: 64 }
+                body: { type: string, maxLength: 2000 }
+                attachment_asset_id: { type: string, format: uuid, nullable: true }
+      responses:
+        '201':
+          description: 訊息已持久化
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+
+  /contact-book/threads/{student_id}/read:
+    post:
+      tags: [ContactBook]
+      summary: 批次標記訊息已讀並透過 WS 廣播 read.updated
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: student_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [up_to_seq_id]
+              properties:
+                up_to_seq_id: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: 已讀狀態已更新
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+
+  /media/upload:
+    post:
+      tags: [Media]
+      summary: 上傳公開素材或聯絡簿私密附件（驗證 magic bytes 與大小）
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, visibility]
+              properties:
+                file: { type: string, format: binary }
+                visibility: { type: string, enum: [public, private] }
+      responses:
+        '201':
+          description: 上傳成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+
+  /media/{id}/signed-url:
+    get:
+      tags: [Media]
+      summary: 核驗存取權限後核發私密附件短效簽名下載 URL（TTL 300s）
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 簽名 URL
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /media/private/{token}:
+    get:
+      tags: [Media]
+      summary: 驗簽串流輸出私密聯絡簿照片/附件
+      parameters:
+        - name: token
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: 檔案二進位串流
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /notifications:
+    get:
+      tags: [Notifications]
+      summary: 取得個人通知列表與未讀數量
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: unread_only
+          in: query
+          schema: { type: boolean }
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+      responses:
+        '200':
+          description: 通知清單
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PagedEnvelope'
+
+  /notifications/{id}/read:
+    patch:
+      tags: [Notifications]
+      summary: 標記單筆通知已讀
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 更新成功
+
+  /notifications/read-all:
+    patch:
+      tags: [Notifications]
+      summary: 全部通知標記已讀
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: 更新成功
+
+  /admin/philosophy:
+    post:
+      tags: [Admin]
+      summary: 新增教學方針區塊（另提供 PATCH/DELETE /{id}）
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201':
+          description: 已建立
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/teachers:
+    post:
+      tags: [Admin]
+      summary: 新增師資資料與班級配置（另提供 PATCH/DELETE /{id}）
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201':
+          description: 已建立
+
+  /admin/facilities:
+    post:
+      tags: [Admin]
+      summary: 新增環境或教具資源（另提供 PATCH/DELETE /{id}）
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201':
+          description: 已建立
+
+  /admin/announcements:
+    post:
+      tags: [Admin]
+      summary: 建立公告（支援分類、置頂、排程發布與附件）
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201':
+          description: 已建立
+
+  /admin/announcements/{id}/status:
+    patch:
+      tags: [Admin]
+      summary: 切換公告狀態（draft / published / archived）
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [draft, published, archived] }
+      responses:
+        '200':
+          description: 已更新狀態
+
+  /admin/calendar/events:
+    post:
+      tags: [Admin]
+      summary: 建立行事曆事件並支援連動公告與參觀場次
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [category, title, starts_at, ends_at]
+              properties:
+                category: { $ref: '#/components/schemas/EventCategory' }
+                title: { type: string }
+                location: { type: string }
+                starts_at: { type: string, format: date-time }
+                ends_at: { type: string, format: date-time }
+                is_all_day: { type: boolean, default: false }
+                linked_announcement_id: { type: string, format: uuid, nullable: true }
+                linked_tour_slot_id: { type: string, format: uuid, nullable: true }
+      responses:
+        '201':
+          description: 已建立事件
+
+  /admin/calendar/events/{id}:
+    patch:
+      tags: [Admin]
+      summary: 編輯行事曆事件與雙向關聯
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: 已更新
+
+  /admin/tour-slots:
+    post:
+      tags: [Admin]
+      summary: 建立或調整固定參觀場次與名額上限
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201':
+          description: 已建立場次
+
+  /admin/tour-bookings:
+    get:
+      tags: [Admin]
+      summary: 預約申請清單篩選與審核查詢
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/TourStatus' }
+        - name: slot_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: q
+          in: query
+          schema: { type: string }
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+      responses:
+        '200':
+          description: 預約列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PagedEnvelope'
+
+  /admin/tour-bookings/{id}/status:
+    patch:
+      tags: [Admin]
+      summary: 審核預約狀態轉換並觸發通知與 audit_logs
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { $ref: '#/components/schemas/TourStatus' }
+                admin_note: { type: string }
+                notify_parent: { type: boolean, default: true }
+      responses:
+        '200':
+          description: 狀態已更新
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /admin/users:
+    get:
+      tags: [Admin]
+      summary: 使用者帳號列表與角色篩選
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: role
+          in: query
+          schema: { type: string, enum: [admin, teacher, parent] }
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+      responses:
+        '200':
+          description: 使用者列表
+
+  /admin/parent-invitations:
+    post:
+      tags: [Admin]
+      summary: 建立家長邀請連結並預綁定幼生 UUID[]
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, full_name, relationship, student_ids]
+              properties:
+                email: { type: string, format: email }
+                full_name: { type: string }
+                relationship: { type: string }
+                student_ids:
+                  type: array
+                  items: { type: string, format: uuid }
+                expires_in_hours: { type: integer, default: 72 }
+      responses:
+        '201':
+          description: 已建立邀請並透過 NotificationAdapter 發送
+
+  /admin/classrooms:
+    get:
+      tags: [Admin]
+      summary: 班級清單與師生統計
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: 班級清單
+
+  /admin/students:
+    post:
+      tags: [Admin]
+      summary: 建立或更新幼生與班級指派
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201':
+          description: 已建立幼生
+
+  /admin/students/{id}/guardians:
+    put:
+      tags: [Admin]
+      summary: 配置幼生與多位監護人之 N:M 關聯
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [guardians]
+              properties:
+                guardians:
+                  type: array
+                  items:
+                    type: object
+                    required: [user_id, relationship]
+                    properties:
+                      user_id: { type: string, format: uuid }
+                      relationship: { type: string }
+                      is_primary_pickup: { type: boolean }
+                      can_sign_contact_book: { type: boolean }
+      responses:
+        '200':
+          description: 已更新監護關聯
+
+  /admin/audit-logs:
+    get:
+      tags: [Admin]
+      summary: 查詢 append-only 系統稽核日誌
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: actor_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: action
+          in: query
+          schema: { type: string }
+        - name: from
+          in: query
+          schema: { type: string, format: date-time }
+        - name: to
+          in: query
+          schema: { type: string, format: date-time }
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/PageSizeParam'
+      responses:
+        '200':
+          description: 稽核紀錄分頁清單
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    refreshCookie:
+      type: apiKey
+      in: cookie
+      name: sf_refresh_token
+
+  parameters:
+    IdParam:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    PageParam:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    PageSizeParam:
+      name: page_size
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+
+  responses:
+    BadRequest:
+      description: 參數驗證失敗
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Unauthorized:
+      description: 未登入或憑證失效
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Forbidden:
+      description: 權限不足
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    NotFound:
+      description: 查無資料
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Conflict:
+      description: 狀態衝突或名額已額滿（SLOT_FULL）
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    RateLimited:
+      description: 請求過於頻繁
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+
+  schemas:
+    AnnouncementCategory:
+      type: string
+      enum: [general, event, curriculum, health, admission]
+    EventCategory:
+      type: string
+      enum: [school_event, festival, holiday, workshop, tour]
+    TourStatus:
+      type: string
+      enum: [pending, confirmed, cancelled, completed, no_show]
+    Envelope:
+      type: object
+      required: [data, request_id]
+      properties:
+        data: {}
+        meta: { type: object }
+        request_id: { type: string }
+    PagedEnvelope:
+      type: object
+      required: [data, meta, request_id]
+      properties:
+        data: { type: array, items: {} }
+        meta:
+          type: object
+          properties:
+            page: { type: integer }
+            page_size: { type: integer }
+            total: { type: integer }
+            total_pages: { type: integer }
+        request_id: { type: string }
+    ErrorEnvelope:
+      type: object
+      required: [error, request_id]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string, example: SLOT_FULL }
+            message: { type: string }
+            details: { type: object }
+        request_id: { type: string }
+    AuthLoginResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            access_token: { type: string }
+            expires_in_sec: { type: integer, example: 900 }
+            user:
+              type: object
+              properties:
+                id: { type: string, format: uuid }
+                email: { type: string, format: email }
+                full_name: { type: string }
+                role: { type: string, enum: [admin, teacher, parent] }
+        request_id: { type: string }
+    CreateTourBookingRequest:
+      type: object
+      required:
+        - slot_id
+        - parent_name
+        - phone
+        - email
+        - child_name
+        - child_birth_date
+        - attendee_adults
+        - attendee_kids
+      properties:
+        slot_id: { type: string, format: uuid }
+        parent_name: { type: string }
+        phone: { type: string }
+        email: { type: string, format: email }
+        child_name: { type: string }
+        child_birth_date: { type: string, format: date }
+        attendee_adults: { type: integer, minimum: 1, maximum: 4 }
+        attendee_kids: { type: integer, minimum: 1, maximum: 4 }
+        expected_enrollment: { type: string }
+        note: { type: string, maxLength: 1000 }
+    UpsertContactEntryRequest:
+      type: object
+      required: [student_id, entry_date]
+      properties:
+        student_id: { type: string, format: uuid }
+        entry_date: { type: string, format: date }
+        meals_json: { type: object }
+        water_ml: { type: integer, minimum: 0, maximum: 3000 }
+        nap_start: { type: string, example: '12:55' }
+        nap_end: { type: string, example: '14:25' }
+        nap_quality: { type: string }
+        temperatures_json:
+          type: array
+          items:
+            type: object
+            properties:
+              at: { type: string }
+              c: { type: number }
+        bowel_note: { type: string }
+        mood_tags:
+          type: array
+          items: { type: string }
+        health_note: { type: string }
+        pickup_info: { type: string }
+        teacher_note: { type: string }
+        attachment_asset_ids:
+          type: array
+          items: { type: string, format: uuid }

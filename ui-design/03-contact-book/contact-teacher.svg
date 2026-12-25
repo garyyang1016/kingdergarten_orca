@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1140" viewBox="0 0 1440 1140" role="img" aria-label="老師端聯絡簿工作台">
+  <title>老師端聯絡簿工作台</title>
+  <desc>班級幼生清單、每日作息編輯表單、照片上傳與即時已讀回條</desc>
+
+  <defs>
+    <filter id="shadow-xs" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#2F3530" flood-opacity="0.06"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#2F3530" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadow-md" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#2F3530" flood-opacity="0.10"/>
+    </filter>
+    <filter id="shadow-lg" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="26" flood-color="#2F3530" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="grad-sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B8972"/>
+      <stop offset="100%" stop-color="#365848"/>
+    </linearGradient>
+    <linearGradient id="grad-sage-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF5F1"/>
+      <stop offset="100%" stop-color="#E1ECE6"/>
+    </linearGradient>
+    <linearGradient id="grad-warm-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="55%" stop-color="#F7F1E5"/>
+      <stop offset="100%" stop-color="#EDF4EE"/>
+    </linearGradient>
+    <linearGradient id="grad-apricot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0AA62"/>
+      <stop offset="100%" stop-color="#DC8638"/>
+    </linearGradient>
+    <linearGradient id="grad-honey-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E8"/>
+      <stop offset="100%" stop-color="#FAEDC2"/>
+    </linearGradient>
+    <linearGradient id="grad-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7EBF3"/>
+      <stop offset="65%" stop-color="#ECF4E9"/>
+      <stop offset="100%" stop-color="#E5F0DC"/>
+    </linearGradient>
+    <linearGradient id="grad-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0E1C8"/>
+      <stop offset="100%" stop-color="#E1C9A6"/>
+    </linearGradient>
+    <linearGradient id="grad-doc-banner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#365848"/>
+      <stop offset="65%" stop-color="#4F7A65"/>
+      <stop offset="100%" stop-color="#5D8770"/>
+    </linearGradient>
+    <pattern id="pat-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D4C9B8" opacity="0.55"/>
+    </pattern>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7A65"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#656F67"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B86E29"/>
+    </marker>
+    <marker id="arr-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A7FA5"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85E4B"/>
+    </marker>
+    <marker id="arr-success" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3D8B68"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+    .mono { font-family: Consolas, 'Cascadia Mono', 'SFMono-Regular', monospace; }
+  </style>
+  <rect x="0" y="0" width="1440" height="1140" fill="#FBF8F3"/>
+  <g class="sans">
+<rect x="0" y="0" width="1440" height="104" fill="url(#grad-doc-banner)"/>
+<circle cx="1330" cy="14" r="96" fill="#FFFFFF" opacity="0.05"/>
+<circle cx="1400" cy="88" r="62" fill="#F2C96B" opacity="0.14"/>
+<g transform="translate(40,30) scale(1.100)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#E7F0EB" stroke="#D4E4DA" stroke-width="1"/>
+      <g transform="translate(20,18)">
+        <ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="0" cy="9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="-9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="-6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 -6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="-6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 -6.3 6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 6.3 6.3)" opacity="0.88"/>
+        <circle cx="0" cy="0" r="5.5" fill="#365848"/>
+        <circle cx="-1.6" cy="-1.5" r="1.4" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+      <path d="M20 27 L20 35" stroke="#4F7A65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
+      <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
+    </g>
+<text x="100" y="44" font-size="24" fill="#FFFFFF" font-weight="700">老師端聯絡簿工作台 Teacher Contact Book Workspace</text>
+<text x="100" y="72" font-size="13.5" fill="#DCE8E1">班級切換、幼生填寫進度追蹤、快捷標籤作息表單、私密照片上傳，與右側家長即時對話及已讀回條</text>
+<rect x="1308.4" y="38" width="91.6" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1320.4" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">WS 即時同步</text>
+<rect x="1191.5" y="38" width="106.9" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1203.5" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">班級：向日葵班</text>
+<rect x="1076.9" y="38" width="104.6" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1088.9" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">角色：teacher</text>
+<rect x="0" y="104" width="1440" height="62" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1"/>
+<text x="32" y="141" font-size="13" fill="#656F67" font-weight="600">目前班級：</text>
+<rect x="108" y="116" width="220" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="120" y="139.5" font-size="13" fill="#2F3530">向日葵班（大班 · 16人）</text>
+<g transform="translate(300,127) scale(0.667)" fill="none" stroke="#656F67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<rect x="342" y="116" width="176" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="354" y="139.5" font-size="13" fill="#2F3530">2026-12-25（五）</text>
+<g transform="translate(490,127) scale(0.667)" fill="none" stroke="#656F67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1"/><circle cx="12" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></g>
+<rect x="536" y="118" width="250" height="34" rx="17" fill="#E7F0EB"/>
+<text x="552" y="139" font-size="12" fill="#365848" font-weight="700">今日發布進度：12 / 16（75%）</text>
+<rect x="1140" y="116" width="140" height="38" rx="19" fill="#E7F0EB"/>
+<text x="1210" y="139.5" font-size="12.5" fill="#365848" font-weight="600" text-anchor="middle">批次發布草稿</text>
+<g transform="translate(1316,135) scale(0.643)">
+      <clipPath id="av-6-1316-135"><circle cx="0" cy="0" r="28"/></clipPath>
+      <circle cx="0" cy="0" r="28" fill="#FCF5DF"/>
+      <g clip-path="url(#av-6-1316-135)">
+        <path d="M-20,30 Q-18,12 0,12 Q18,12 20,30 Z" fill="#365848"/>
+        <path d="M-6,12 Q0,18 6,12" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+        <path d="M-15,-5 Q-16,-20 0,-20 Q16,-20 15,-5 L16,10 L-16,10 Z" fill="#5B4333"/>
+        <rect x="-4.5" y="7" width="9" height="8" rx="3" fill="#F6D5BE"/>
+        <circle cx="0" cy="-3" r="12.5" fill="#F6D5BE"/>
+        <circle cx="-12.5" cy="-1.5" r="2.2" fill="#F6D5BE"/>
+        <circle cx="12.5" cy="-1.5" r="2.2" fill="#F6D5BE"/>
+        <path d="M-13,-6 Q-4,-15 13,-7 Q8,-17 0,-17 Q-9,-17 -13,-6z" fill="#5B4333"/>
+        <circle cx="-5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="-8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <circle cx="8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <path d="M-3.5,3.5 Q0,6.6 3.5,3.5" fill="none" stroke="#2F3530" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="-5.2" cy="-2" r="3.8" fill="none" stroke="#2F3530" stroke-width="1.2"/><circle cx="5.2" cy="-2" r="3.8" fill="none" stroke="#2F3530" stroke-width="1.2"/><line x1="-1.4" y1="-2" x2="1.4" y2="-2" stroke="#2F3530" stroke-width="1.2"/>
+      </g>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<text x="1342" y="139" font-size="12.5" fill="#2F3530" font-weight="600">林語晴 老師</text>
+<rect x="24" y="184" width="304" height="916" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<text x="44" y="218" font-size="15" fill="#365848" font-weight="700">幼生列表（向日葵班）</text>
+<rect x="40" y="232" width="272" height="36" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="52" y="254.5" font-size="13" fill="#8A948C">搜尋幼生姓名…</text>
+<g transform="translate(284,242) scale(0.667)" fill="none" stroke="#656F67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></g>
+<rect x="40" y="278" width="56.5" height="22" rx="11" fill="#E7F0EB"/>
+<text x="50" y="292.7" font-size="10.5" fill="#365848" font-weight="600">全部 16</text>
+<rect x="102.5" y="278" width="50.7" height="22" rx="11" fill="#F9E8E5"/>
+<text x="112.5" y="292.7" font-size="10.5" fill="#C85E4B" font-weight="600">待填 2</text>
+<rect x="159.2" y="278" width="50.7" height="22" rx="11" fill="#FCF1DF"/>
+<text x="169.2" y="292.7" font-size="10.5" fill="#D6902E" font-weight="600">草稿 2</text>
+<rect x="36" y="314" width="280" height="64" rx="12" fill="#E7F0EB" stroke="#4F7A65" stroke-width="1.8"/>
+<g transform="translate(66,346) scale(0.714)">
+      <clipPath id="av-5-66-346"><circle cx="0" cy="0" r="28"/></clipPath>
+      <circle cx="0" cy="0" r="28" fill="#FDF1E3"/>
+      <g clip-path="url(#av-5-66-346)">
+        <path d="M-20,30 Q-18,12 0,12 Q18,12 20,30 Z" fill="#C85E4B"/>
+        <path d="M-6,12 Q0,18 6,12" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+        <circle cx="-16" cy="-4" r="6.5" fill="#46382E"/><circle cx="16" cy="-4" r="6.5" fill="#46382E"/><circle cx="0" cy="-8" r="13.5" fill="#46382E"/>
+        <rect x="-4.5" y="7" width="9" height="8" rx="3" fill="#F9DEC9"/>
+        <circle cx="0" cy="-3" r="12.5" fill="#F9DEC9"/>
+        <circle cx="-12.5" cy="-1.5" r="2.2" fill="#F9DEC9"/>
+        <circle cx="12.5" cy="-1.5" r="2.2" fill="#F9DEC9"/>
+        <path d="M-12,-7 Q0,-17 12,-7 Q7,-15 0,-15 Q-7,-15 -12,-7z" fill="#46382E"/>
+        <circle cx="-5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="-8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <circle cx="8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <path d="M-3.5,3.5 Q0,6.6 3.5,3.5" fill="none" stroke="#2F3530" stroke-width="1.4" stroke-linecap="round"/>
+        
+      </g>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<text x="96" y="341" font-size="14" fill="#2F3530" font-weight="700">林小禾</text>
+<rect x="96" y="348" width="71.5" height="20" rx="10" fill="#E7F0EB"/>
+<text x="106" y="361.5" font-size="10" fill="#365848" font-weight="600">家長已確認</text>
+<circle cx="294" cy="346" r="11" fill="#C85E4B"/>
+<text x="294" y="350" font-size="10.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<rect x="36" y="388" width="280" height="64" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<g transform="translate(66,420) scale(0.714)">
+      <clipPath id="av-1-66-420"><circle cx="0" cy="0" r="28"/></clipPath>
+      <circle cx="0" cy="0" r="28" fill="#FDF1E3"/>
+      <g clip-path="url(#av-1-66-420)">
+        <path d="M-20,30 Q-18,12 0,12 Q18,12 20,30 Z" fill="#B86E29"/>
+        <path d="M-6,12 Q0,18 6,12" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+        <path d="M-14,-4 Q-14,-20 0,-20 Q14,-20 14,-4 Z" fill="#5B4333"/>
+        <rect x="-4.5" y="7" width="9" height="8" rx="3" fill="#EFC4A4"/>
+        <circle cx="0" cy="-3" r="12.5" fill="#EFC4A4"/>
+        <circle cx="-12.5" cy="-1.5" r="2.2" fill="#EFC4A4"/>
+        <circle cx="12.5" cy="-1.5" r="2.2" fill="#EFC4A4"/>
+        <path d="M-13,-6 Q-2,-15 13,-8 Q7,-18 0,-18 Q-10,-18 -13,-6z" fill="#5B4333"/>
+        <circle cx="-5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="-8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <circle cx="8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <path d="M-3.5,3.5 Q0,6.6 3.5,3.5" fill="none" stroke="#2F3530" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="-5.2" cy="-2" r="3.8" fill="none" stroke="#2F3530" stroke-width="1.2"/><circle cx="5.2" cy="-2" r="3.8" fill="none" stroke="#2F3530" stroke-width="1.2"/><line x1="-1.4" y1="-2" x2="1.4" y2="-2" stroke="#2F3530" stroke-width="1.2"/>
+      </g>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<text x="96" y="415" font-size="14" fill="#2F3530" font-weight="700">王晨希</text>
+<rect x="96" y="422" width="50.9" height="20" rx="10" fill="#E5F3EC"/>
+<text x="106" y="435.5" font-size="10" fill="#3D8B68" font-weight="600">已發布</text>
+<circle cx="294" cy="420" r="11" fill="#C85E4B"/>
+<text x="294" y="424" font-size="10.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<rect x="36" y="462" width="280" height="64" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<g transform="translate(66,494) scale(0.714)">
+      <clipPath id="av-7-66-494"><circle cx="0" cy="0" r="28"/></clipPath>
+      <circle cx="0" cy="0" r="28" fill="#E6F0F7"/>
+      <g clip-path="url(#av-7-66-494)">
+        <path d="M-20,30 Q-18,12 0,12 Q18,12 20,30 Z" fill="#E69A50"/>
+        <path d="M-6,12 Q0,18 6,12" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+        <path d="M-14,-4 Q-14,-20 0,-20 Q14,-20 14,-4 Z" fill="#6E4B32"/>
+        <rect x="-4.5" y="7" width="9" height="8" rx="3" fill="#EFC4A4"/>
+        <circle cx="0" cy="-3" r="12.5" fill="#EFC4A4"/>
+        <circle cx="-12.5" cy="-1.5" r="2.2" fill="#EFC4A4"/>
+        <circle cx="12.5" cy="-1.5" r="2.2" fill="#EFC4A4"/>
+        <path d="M-13,-6 Q-2,-15 13,-8 Q7,-18 0,-18 Q-10,-18 -13,-6z" fill="#6E4B32"/>
+        <circle cx="-5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="-8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <circle cx="8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <path d="M-3.5,3.5 Q0,6.6 3.5,3.5" fill="none" stroke="#2F3530" stroke-width="1.4" stroke-linecap="round"/>
+        
+      </g>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<text x="96" y="489" font-size="14" fill="#2F3530" font-weight="700">張宇樂</text>
+<rect x="96" y="496" width="40.6" height="20" rx="10" fill="#FCF1DF"/>
+<text x="106" y="509.5" font-size="10" fill="#D6902E" font-weight="600">草稿</text>
+<rect x="36" y="536" width="280" height="64" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<g transform="translate(66,568) scale(0.714)">
+      <clipPath id="av-2-66-568"><circle cx="0" cy="0" r="28"/></clipPath>
+      <circle cx="0" cy="0" r="28" fill="#FCF5DF"/>
+      <g clip-path="url(#av-2-66-568)">
+        <path d="M-20,30 Q-18,12 0,12 Q18,12 20,30 Z" fill="#4A7FA5"/>
+        <path d="M-6,12 Q0,18 6,12" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+        <path d="M-15,-5 Q-16,-20 0,-20 Q16,-20 15,-5 L16,10 L-16,10 Z" fill="#352C26"/>
+        <rect x="-4.5" y="7" width="9" height="8" rx="3" fill="#F9DEC9"/>
+        <circle cx="0" cy="-3" r="12.5" fill="#F9DEC9"/>
+        <circle cx="-12.5" cy="-1.5" r="2.2" fill="#F9DEC9"/>
+        <circle cx="12.5" cy="-1.5" r="2.2" fill="#F9DEC9"/>
+        <path d="M-13,-6 Q-4,-15 13,-7 Q8,-17 0,-17 Q-9,-17 -13,-6z" fill="#352C26"/>
+        <circle cx="-5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="-8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <circle cx="8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <path d="M-3.5,3.5 Q0,6.6 3.5,3.5" fill="none" stroke="#2F3530" stroke-width="1.4" stroke-linecap="round"/>
+        
+      </g>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<text x="96" y="563" font-size="14" fill="#2F3530" font-weight="700">陳宥芯</text>
+<rect x="96" y="570" width="40.6" height="20" rx="10" fill="#FCF1DF"/>
+<text x="106" y="583.5" font-size="10" fill="#D6902E" font-weight="600">草稿</text>
+<rect x="36" y="610" width="280" height="64" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<g transform="translate(66,642) scale(0.714)">
+      <clipPath id="av-4-66-642"><circle cx="0" cy="0" r="28"/></clipPath>
+      <circle cx="0" cy="0" r="28" fill="#E7F0EB"/>
+      <g clip-path="url(#av-4-66-642)">
+        <path d="M-20,30 Q-18,12 0,12 Q18,12 20,30 Z" fill="#3D8B68"/>
+        <path d="M-6,12 Q0,18 6,12" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+        <path d="M-14,-4 Q-14,-20 0,-20 Q14,-20 14,-4 Z" fill="#352C26"/>
+        <rect x="-4.5" y="7" width="9" height="8" rx="3" fill="#EFC4A4"/>
+        <circle cx="0" cy="-3" r="12.5" fill="#EFC4A4"/>
+        <circle cx="-12.5" cy="-1.5" r="2.2" fill="#EFC4A4"/>
+        <circle cx="12.5" cy="-1.5" r="2.2" fill="#EFC4A4"/>
+        <path d="M-13,-6 Q-2,-15 13,-8 Q7,-18 0,-18 Q-10,-18 -13,-6z" fill="#352C26"/>
+        <circle cx="-5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="-8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <circle cx="8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <path d="M-3.5,3.5 Q0,6.6 3.5,3.5" fill="none" stroke="#2F3530" stroke-width="1.4" stroke-linecap="round"/>
+        
+      </g>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<text x="96" y="637" font-size="14" fill="#2F3530" font-weight="700">黃柏叡</text>
+<rect x="96" y="644" width="50.9" height="20" rx="10" fill="#F9E8E5"/>
+<text x="106" y="657.5" font-size="10" fill="#C85E4B" font-weight="600">未填寫</text>
+<circle cx="294" cy="642" r="11" fill="#C85E4B"/>
+<text x="294" y="646" font-size="10.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<rect x="36" y="684" width="280" height="64" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<g transform="translate(66,716) scale(0.714)">
+      <clipPath id="av-3-66-716"><circle cx="0" cy="0" r="28"/></clipPath>
+      <circle cx="0" cy="0" r="28" fill="#F0ECF5"/>
+      <g clip-path="url(#av-3-66-716)">
+        <path d="M-20,30 Q-18,12 0,12 Q18,12 20,30 Z" fill="#7E6796"/>
+        <path d="M-6,12 Q0,18 6,12" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+        <path d="M-16,-4 Q-16,-21 0,-21 Q16,-21 16,-4 L17,18 L-17,18 Z" fill="#6E4B32"/>
+        <rect x="-4.5" y="7" width="9" height="8" rx="3" fill="#F6D5BE"/>
+        <circle cx="0" cy="-3" r="12.5" fill="#F6D5BE"/>
+        <circle cx="-12.5" cy="-1.5" r="2.2" fill="#F6D5BE"/>
+        <circle cx="12.5" cy="-1.5" r="2.2" fill="#F6D5BE"/>
+        <path d="M-13,-6 Q-3,-16 13,-6 Q8,-17 0,-17 Q-10,-17 -13,-6z" fill="#6E4B32"/>
+        <circle cx="-5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="-8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <circle cx="8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <path d="M-3.5,3.5 Q0,6.6 3.5,3.5" fill="none" stroke="#2F3530" stroke-width="1.4" stroke-linecap="round"/>
+        
+      </g>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<text x="96" y="711" font-size="14" fill="#2F3530" font-weight="700">許若晴</text>
+<rect x="96" y="718" width="50.9" height="20" rx="10" fill="#F9E8E5"/>
+<text x="106" y="731.5" font-size="10" fill="#C85E4B" font-weight="600">未填寫</text>
+<rect x="36" y="758" width="280" height="64" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<g transform="translate(66,790) scale(0.714)">
+      <clipPath id="av-0-66-790"><circle cx="0" cy="0" r="28"/></clipPath>
+      <circle cx="0" cy="0" r="28" fill="#E7F0EB"/>
+      <g clip-path="url(#av-0-66-790)">
+        <path d="M-20,30 Q-18,12 0,12 Q18,12 20,30 Z" fill="#4F7A65"/>
+        <path d="M-6,12 Q0,18 6,12" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+        <circle cx="0" cy="-21" r="8" fill="#46382E"/><circle cx="0" cy="-8" r="14" fill="#46382E"/>
+        <rect x="-4.5" y="7" width="9" height="8" rx="3" fill="#F6D5BE"/>
+        <circle cx="0" cy="-3" r="12.5" fill="#F6D5BE"/>
+        <circle cx="-12.5" cy="-1.5" r="2.2" fill="#F6D5BE"/>
+        <circle cx="12.5" cy="-1.5" r="2.2" fill="#F6D5BE"/>
+        <path d="M-13,-7 Q-6,-18 13,-7 Q8,-15 0,-15 Q-8,-15 -13,-7z" fill="#46382E"/>
+        <circle cx="-5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="-8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <circle cx="8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <path d="M-3.5,3.5 Q0,6.6 3.5,3.5" fill="none" stroke="#2F3530" stroke-width="1.4" stroke-linecap="round"/>
+        
+      </g>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<text x="96" y="785" font-size="14" fill="#2F3530" font-weight="700">周品睿</text>
+<rect x="96" y="792" width="71.5" height="20" rx="10" fill="#E7F0EB"/>
+<text x="106" y="805.5" font-size="10" fill="#365848" font-weight="600">家長已確認</text>
+<rect x="36" y="832" width="280" height="64" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<g transform="translate(66,864) scale(0.714)">
+      <clipPath id="av-6-66-864"><circle cx="0" cy="0" r="28"/></clipPath>
+      <circle cx="0" cy="0" r="28" fill="#FCF5DF"/>
+      <g clip-path="url(#av-6-66-864)">
+        <path d="M-20,30 Q-18,12 0,12 Q18,12 20,30 Z" fill="#365848"/>
+        <path d="M-6,12 Q0,18 6,12" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+        <path d="M-15,-5 Q-16,-20 0,-20 Q16,-20 15,-5 L16,10 L-16,10 Z" fill="#5B4333"/>
+        <rect x="-4.5" y="7" width="9" height="8" rx="3" fill="#F6D5BE"/>
+        <circle cx="0" cy="-3" r="12.5" fill="#F6D5BE"/>
+        <circle cx="-12.5" cy="-1.5" r="2.2" fill="#F6D5BE"/>
+        <circle cx="12.5" cy="-1.5" r="2.2" fill="#F6D5BE"/>
+        <path d="M-13,-6 Q-4,-15 13,-7 Q8,-17 0,-17 Q-9,-17 -13,-6z" fill="#5B4333"/>
+        <circle cx="-5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="-8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <circle cx="8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <path d="M-3.5,3.5 Q0,6.6 3.5,3.5" fill="none" stroke="#2F3530" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="-5.2" cy="-2" r="3.8" fill="none" stroke="#2F3530" stroke-width="1.2"/><circle cx="5.2" cy="-2" r="3.8" fill="none" stroke="#2F3530" stroke-width="1.2"/><line x1="-1.4" y1="-2" x2="1.4" y2="-2" stroke="#2F3530" stroke-width="1.2"/>
+      </g>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<text x="96" y="859" font-size="14" fill="#2F3530" font-weight="700">吳欣妍</text>
+<rect x="96" y="866" width="50.9" height="20" rx="10" fill="#E5F3EC"/>
+<text x="106" y="879.5" font-size="10" fill="#3D8B68" font-weight="600">已發布</text>
+<text x="176" y="1082" font-size="11" fill="#8A948C" text-anchor="middle">點選幼生即時載入紀錄與專屬對話</text>
+<rect x="348" y="184" width="686" height="916" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<g transform="translate(394,228) scale(0.857)">
+      <clipPath id="av-5-394-228"><circle cx="0" cy="0" r="28"/></clipPath>
+      <circle cx="0" cy="0" r="28" fill="#FDF1E3"/>
+      <g clip-path="url(#av-5-394-228)">
+        <path d="M-20,30 Q-18,12 0,12 Q18,12 20,30 Z" fill="#C85E4B"/>
+        <path d="M-6,12 Q0,18 6,12" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+        <circle cx="-16" cy="-4" r="6.5" fill="#46382E"/><circle cx="16" cy="-4" r="6.5" fill="#46382E"/><circle cx="0" cy="-8" r="13.5" fill="#46382E"/>
+        <rect x="-4.5" y="7" width="9" height="8" rx="3" fill="#F9DEC9"/>
+        <circle cx="0" cy="-3" r="12.5" fill="#F9DEC9"/>
+        <circle cx="-12.5" cy="-1.5" r="2.2" fill="#F9DEC9"/>
+        <circle cx="12.5" cy="-1.5" r="2.2" fill="#F9DEC9"/>
+        <path d="M-12,-7 Q0,-17 12,-7 Q7,-15 0,-15 Q-7,-15 -12,-7z" fill="#46382E"/>
+        <circle cx="-5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="-8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <circle cx="8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <path d="M-3.5,3.5 Q0,6.6 3.5,3.5" fill="none" stroke="#2F3530" stroke-width="1.4" stroke-linecap="round"/>
+        
+      </g>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<text x="430" y="224" font-size="18" fill="#2F3530" font-weight="700">林小禾 · 每日作息編輯（2026-12-25）</text>
+<text x="430" y="244" font-size="11.5" fill="#656F67">監護人：陳安琪（媽媽）、林志遠（爸爸）、林國強（阿公）</text>
+<rect x="900" y="214" width="90.2" height="26" rx="13" fill="#E7F0EB"/>
+<circle cx="913" cy="227" r="3.2" fill="#4F7A65"/>
+<text x="920" y="231.0" font-size="11.5" fill="#365848" font-weight="600">家長已確認</text>
+<line x1="370" y1="266" x2="1012" y2="266" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<text x="372" y="294" font-size="13" fill="#2F3530" font-weight="700">飲食與飲水（點選快捷標籤或手動補充）</text>
+<rect x="372" y="306" width="74.8" height="26" rx="13" fill="#FDF1E3"/>
+<text x="382" y="322.9" font-size="11" fill="#B86E29" font-weight="600">早餐全完 ✓</text>
+<rect x="454.8" y="306" width="76.2" height="26" rx="13" fill="#FDF1E3"/>
+<text x="464.8" y="322.9" font-size="11" fill="#B86E29" font-weight="600">午餐 1 碗 ✓</text>
+<rect x="539.0" y="306" width="74.8" height="26" rx="13" fill="#FDF1E3"/>
+<text x="549.0" y="322.9" font-size="11" fill="#B86E29" font-weight="600">點心吃完 ✓</text>
+<rect x="621.8" y="306" width="42.7" height="26" rx="13" fill="#F4EFE6"/>
+<text x="631.8" y="322.9" font-size="11" fill="#656F67" font-weight="600">少量</text>
+<rect x="672.4" y="306" width="42.7" height="26" rx="13" fill="#F4EFE6"/>
+<text x="682.4" y="322.9" font-size="11" fill="#656F67" font-weight="600">拒食</text>
+<text x="372" y="354" font-size="12.5" fill="#2F3530" font-weight="600">餐點備註</text>
+<rect x="372" y="362" width="420" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="384" y="385.5" font-size="13" fill="#2F3530">南瓜燉飯 1 碗、青花菜、紅豆湯圓</text>
+<text x="808" y="354" font-size="12.5" fill="#2F3530" font-weight="600">飲水量 (ml)</text>
+<rect x="808" y="362" width="202" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="820" y="385.5" font-size="13" fill="#2F3530">650</text>
+<text x="372" y="430" font-size="13" fill="#2F3530" font-weight="700">午睡與體溫紀錄</text>
+<text x="372" y="454" font-size="12.5" fill="#2F3530" font-weight="600">入睡時間</text>
+<rect x="372" y="462" width="150" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="384" y="485.5" font-size="13" fill="#2F3530">12:55</text>
+<g transform="translate(494,473) scale(0.667)" fill="none" stroke="#656F67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>
+<text x="536" y="454" font-size="12.5" fill="#2F3530" font-weight="600">起床時間</text>
+<rect x="536" y="462" width="150" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="548" y="485.5" font-size="13" fill="#2F3530">14:25</text>
+<g transform="translate(658,473) scale(0.667)" fill="none" stroke="#656F67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>
+<text x="700" y="454" font-size="12.5" fill="#2F3530" font-weight="600">睡眠品質</text>
+<rect x="700" y="462" width="150" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="712" y="485.5" font-size="13" fill="#2F3530">安穩熟睡</text>
+<g transform="translate(822,473) scale(0.667)" fill="none" stroke="#656F67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="864" y="454" font-size="12.5" fill="#2F3530" font-weight="600">排便狀況</text>
+<rect x="864" y="462" width="146" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="876" y="485.5" font-size="13" fill="#2F3530">1 次（正常）</text>
+<g transform="translate(982,473) scale(0.667)" fill="none" stroke="#656F67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<text x="372" y="528" font-size="12.5" fill="#2F3530" font-weight="600">入園額溫</text>
+<rect x="372" y="536" width="202" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="384" y="559.5" font-size="13" fill="#2F3530">36.5 °C（08:15）</text>
+<text x="590" y="528" font-size="12.5" fill="#2F3530" font-weight="600">午間體溫</text>
+<rect x="590" y="536" width="202" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="602" y="559.5" font-size="13" fill="#2F3530">36.6 °C（12:30）</text>
+<text x="808" y="528" font-size="12.5" fill="#2F3530" font-weight="600">放學體溫</text>
+<rect x="808" y="536" width="202" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="820" y="559.5" font-size="13" fill="#2F3530">36.4 °C（16:00）</text>
+<text x="372" y="606" font-size="13" fill="#2F3530" font-weight="700">情緒與健康標籤</text>
+<rect x="372" y="618" width="74.8" height="26" rx="13" fill="#FCF5DF"/>
+<text x="382" y="634.9" font-size="11" fill="#A87718" font-weight="600">開心活躍 ✓</text>
+<rect x="454.8" y="618" width="74.8" height="26" rx="13" fill="#FCF5DF"/>
+<text x="464.8" y="634.9" font-size="11" fill="#A87718" font-weight="600">專注探索 ✓</text>
+<rect x="537.6" y="618" width="65.3" height="26" rx="13" fill="#F4EFE6"/>
+<text x="547.6" y="634.9" font-size="11" fill="#656F67" font-weight="600">略顯疲倦</text>
+<rect x="610.9" y="618" width="65.3" height="26" rx="13" fill="#F4EFE6"/>
+<text x="620.9" y="634.9" font-size="11" fill="#656F67" font-weight="600">需要安撫</text>
+<rect x="684.2" y="618" width="54.0" height="26" rx="13" fill="#F4EFE6"/>
+<text x="694.2" y="634.9" font-size="11" fill="#656F67" font-weight="600">流鼻水</text>
+<text x="372" y="668" font-size="12.5" fill="#2F3530" font-weight="600">接送人與時間</text>
+<rect x="372" y="676" width="314" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="384" y="699.5" font-size="13" fill="#2F3530">爸爸（林志遠）· 預計 17:15</text>
+<text x="700" y="668" font-size="12.5" fill="#2F3530" font-weight="600">帶回物品提醒</text>
+<rect x="700" y="676" width="310" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="712" y="699.5" font-size="13" fill="#2F3530">室內鞋清洗、繪本借閱袋</text>
+<text x="372" y="742" font-size="13" fill="#2F3530" font-weight="700">老師今日叮嚀</text>
+<rect x="372" y="754" width="638" height="92" rx="12" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="386" y="780" font-size="12.5" fill="#2F3530">小禾今天在蒙特梭利工作時間非常專注，獨立完成了「彩色圓柱組」的配對挑戰！</text>
+<text x="386" y="802" font-size="12.5" fill="#2F3530">下午戶外遊戲也主動邀請新同學一起搬木塊蓋城堡。下週一請準備替換長袖上衣～</text>
+<text x="372" y="876" font-size="13" fill="#2F3530" font-weight="700">照片與附件上傳（私密儲存 · 自動產生縮圖）</text>
+<rect x="372" y="890" width="206" height="108" rx="14" fill="#FBF8F3" stroke="#4F7A65" stroke-width="1.5" stroke-dasharray="6 4"/>
+<g transform="translate(459,912) scale(1.333)" fill="none" stroke="#4F7A65" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></g>
+<text x="475" y="962" font-size="11.5" fill="#365848" font-weight="600" text-anchor="middle">拖曳照片或點擊上傳</text>
+<text x="475" y="980" font-size="10" fill="#8A948C" text-anchor="middle">JPG/PNG/PDF · ≤10MB</text>
+<g transform="translate(592,890)">
+      <clipPath id="fac-montessori-592-890"><rect x="0" y="0" width="134" height="88" rx="14"/></clipPath>
+      <g clip-path="url(#fac-montessori-592-890)"><g transform="scale(0.3722,0.4632)">
+          <rect x="0" y="0" width="360" height="190" fill="#FBF6EC"/>
+          <rect x="0" y="142" width="360" height="48" fill="#E8D8BE"/>
+          <rect x="40" y="122" width="280" height="24" rx="6" fill="#D9B98B"/>
+          <rect x="58" y="102" width="22" height="20" rx="3" fill="#C85E4B" opacity="0.8"/>
+          <rect x="61" y="86" width="16" height="16" rx="3" fill="#E69A50"/>
+          <rect x="64" y="73" width="10" height="13" rx="2" fill="#F2C96B"/>
+          <circle cx="132" cy="108" r="14" fill="#4F7A65"/>
+          <circle cx="158" cy="112" r="10" fill="#4A7FA5"/>
+          <rect x="196" y="76" width="108" height="46" rx="6" fill="#FFFDF8" stroke="#D2C7B5" stroke-width="2"/>
+          <circle cx="218" cy="92" r="7" fill="#F2C96B"/>
+          <circle cx="238" cy="92" r="7" fill="#F2C96B"/>
+          <circle cx="258" cy="92" r="7" fill="#E69A50"/>
+          <circle cx="278" cy="92" r="7" fill="#4F7A65"/>
+          <circle cx="218" cy="109" r="7" fill="#4A7FA5"/>
+          <circle cx="238" cy="109" r="7" fill="#4F7A65"/>
+          <circle cx="258" cy="109" r="7" fill="#F2C96B"/>
+          <circle cx="278" cy="109" r="7" fill="#E69A50"/>
+          <rect x="78" y="28" width="204" height="32" rx="16" fill="#E7F0EB"/>
+          <text x="180" y="49" font-size="13" fill="#365848" text-anchor="middle" font-weight="600">木質教具 · 感官與邏輯操作</text>
+        </g></g>
+      <rect x="0" y="0" width="134" height="88" rx="14" fill="none" stroke="#E5DDD0" stroke-width="1"/>
+    </g>
+<text x="659" y="994" font-size="10" fill="#3D8B68" text-anchor="middle">蒙特梭利.jpg ✓</text>
+<g transform="translate(738,890)">
+      <clipPath id="fac-playground-738-890"><rect x="0" y="0" width="134" height="88" rx="14"/></clipPath>
+      <g clip-path="url(#fac-playground-738-890)"><g transform="scale(0.3722,0.4632)">
+          <rect x="0" y="0" width="360" height="190" fill="url(#grad-sky)"/>
+          <circle cx="300" cy="42" r="24" fill="#F2C96B"/>
+          <path d="M0,126 Q100,92 210,124 Q300,100 360,122 L360,190 L0,190 Z" fill="#A3C79E"/>
+          <path d="M0,152 Q180,132 360,154 L360,190 L0,190 Z" fill="#82AE85"/>
+          <rect x="74" y="76" width="12" height="74" rx="4" fill="#B5895A"/>
+          <rect x="150" y="76" width="12" height="74" rx="4" fill="#B5895A"/>
+          <rect x="68" y="98" width="100" height="12" rx="4" fill="#C99E6E"/>
+          <polygon points="62,80 118,44 174,80" fill="#E69A50"/>
+          <path d="M162,106 Q208,108 232,158 L216,158 Q198,122 162,118 Z" fill="#F2C96B"/>
+          <circle cx="288" cy="110" r="28" fill="#5D8B6F"/>
+          <rect x="283" y="126" width="10" height="32" rx="3" fill="#8C6B4E"/>
+          <rect x="242" y="150" width="84" height="22" rx="11" fill="#F0E1C6"/>
+          <circle cx="48" cy="120" r="20" fill="#709D7E"/>
+        </g></g>
+      <rect x="0" y="0" width="134" height="88" rx="14" fill="none" stroke="#E5DDD0" stroke-width="1"/>
+    </g>
+<text x="805" y="994" font-size="10" fill="#3D8B68" text-anchor="middle">草坡遊戲.jpg ✓</text>
+<rect x="884" y="890" width="126" height="88" rx="14" fill="#F4EFE6" stroke="#E5DDD0" stroke-width="1"/>
+<text x="947" y="928" font-size="11" fill="#2F3530" font-weight="600" text-anchor="middle">小菜園.jpg</text>
+<rect x="898" y="942" width="98" height="7" rx="3.5" fill="#EFE8DB"/>
+<rect x="898" y="942" width="66.6" height="7" rx="3.5" fill="#E69A50"/>
+<text x="947" y="964" font-size="10" fill="#B86E29" text-anchor="middle" class="mono">上傳中 68%</text>
+<line x1="370" y1="1018" x2="1012" y2="1018" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<text x="372" y="1060" font-size="11" fill="#8A948C">最後自動儲存：16:02 · 版本 v2</text>
+<rect x="680" y="1034" width="132" height="42" rx="21" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="746" y="1059.9" font-size="13.5" fill="#2F3530" font-weight="600" text-anchor="middle">儲存草稿</text>
+<rect x="826" y="1034" width="184" height="42" rx="21" fill="#4F7A65" filter="url(#shadow-xs)"/>
+<g transform="translate(858.6,1047.2) scale(0.646)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></g>
+<text x="880.1" y="1059.9" font-size="13.5" fill="#FFFFFF" font-weight="600">更新並推播通知</text>
+<rect x="1054" y="184" width="362" height="916" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<rect x="1054" y="184" width="362" height="64" rx="18" fill="#FDF1E3"/>
+<rect x="1054" y="224" width="362" height="24" fill="#FDF1E3"/>
+<g transform="translate(1088,216) scale(0.643)">
+      <clipPath id="av-3-1088-216"><circle cx="0" cy="0" r="28"/></clipPath>
+      <circle cx="0" cy="0" r="28" fill="#F0ECF5"/>
+      <g clip-path="url(#av-3-1088-216)">
+        <path d="M-20,30 Q-18,12 0,12 Q18,12 20,30 Z" fill="#7E6796"/>
+        <path d="M-6,12 Q0,18 6,12" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+        <path d="M-16,-4 Q-16,-21 0,-21 Q16,-21 16,-4 L17,18 L-17,18 Z" fill="#6E4B32"/>
+        <rect x="-4.5" y="7" width="9" height="8" rx="3" fill="#F6D5BE"/>
+        <circle cx="0" cy="-3" r="12.5" fill="#F6D5BE"/>
+        <circle cx="-12.5" cy="-1.5" r="2.2" fill="#F6D5BE"/>
+        <circle cx="12.5" cy="-1.5" r="2.2" fill="#F6D5BE"/>
+        <path d="M-13,-6 Q-3,-16 13,-6 Q8,-17 0,-17 Q-10,-17 -13,-6z" fill="#6E4B32"/>
+        <circle cx="-5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="5" cy="-2" r="1.5" fill="#2F3530"/>
+        <circle cx="-8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <circle cx="8.2" cy="1.6" r="2.4" fill="#F09A8E" opacity="0.4"/>
+        <path d="M-3.5,3.5 Q0,6.6 3.5,3.5" fill="none" stroke="#2F3530" stroke-width="1.4" stroke-linecap="round"/>
+        
+      </g>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<text x="1116" y="213" font-size="14" fill="#2F3530" font-weight="700">林小禾 家庭群組</text>
+<text x="1116" y="231" font-size="10.5" fill="#656F67">陳安琪（在線）· 林志遠 · 林國強</text>
+<rect x="1070" y="272" width="266" height="58" rx="14" fill="#F4EFE6" stroke="#E5DDD0" stroke-width="1"/>
+<text x="1082" y="292" font-size="10" fill="#B86E29" font-weight="700">陳安琪（媽媽）</text>
+<text x="1082" y="314" font-size="12" fill="#2F3530">明天冬至活動需要自備圍裙嗎？</text>
+<rect x="1124" y="352" width="276" height="86" rx="14" fill="#4F7A65"/>
+<text x="1138" y="376" font-size="12" fill="#FFFFFF">只需帶小水壺與替換衣物即可，</text>
+<text x="1138" y="395" font-size="12" fill="#FFFFFF">圍裙園方會準備好喔！附件給您</text>
+<text x="1138" y="414" font-size="12" fill="#FFFFFF">明天活動流程參考～</text>
+<g transform="translate(1078,418) scale(0.625)" fill="none" stroke="#4A7FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5l4 4L14 8"/><path d="M9.5 15l2 2L21 7"/></g>
+<text x="1096" y="430" font-size="9.5" fill="#4A7FA5" font-weight="600">2/3 已讀</text>
+<rect x="1070" y="460" width="252" height="46" rx="14" fill="#F4EFE6" stroke="#E5DDD0" stroke-width="1"/>
+<text x="1082" y="487" font-size="12" fill="#2F3530">收到，明天 09:20 準時抵達！</text>
+<rect x="1096" y="528" width="278" height="30" rx="15" fill="#E5F3EC"/>
+<text x="1235" y="547" font-size="10.5" fill="#3D8B68" font-weight="600" text-anchor="middle">✓ 陳安琪 已確認今日聯絡簿 · 16:40</text>
+<rect x="1070" y="870" width="330" height="128" rx="14" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="1084" y="896" font-size="12" fill="#365848" font-weight="700">監護人已讀回條明細（Read Receipts）</text>
+<text x="1084" y="920" font-size="11.5" fill="#2F3530">陳安琪（媽媽）</text>
+<text x="1386" y="920" font-size="11" fill="#4A7FA5" font-weight="600" text-anchor="end">已讀 · 16:16</text>
+<text x="1084" y="944" font-size="11.5" fill="#2F3530">林志遠（爸爸）</text>
+<text x="1386" y="944" font-size="11" fill="#4A7FA5" font-weight="600" text-anchor="end">已讀 · 16:28</text>
+<text x="1084" y="968" font-size="11.5" fill="#2F3530">林國強（阿公）</text>
+<text x="1386" y="968" font-size="11" fill="#8A948C" font-weight="600" text-anchor="end">尚未開啟</text>
+<line x1="1054" y1="1018" x2="1416" y2="1018" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<rect x="1068" y="1034" width="276" height="44" rx="12" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1"/>
+<text x="1082" y="1060" font-size="12" fill="#8A948C">輸入訊息給小禾的家長…</text>
+<rect x="1354" y="1034" width="48" height="44" rx="12" fill="#4F7A65"/>
+<g transform="translate(1368,1046) scale(0.833)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></g>
+<text x="24" y="1122" font-size="10.5" fill="#8A948C" class="mono">03-contact-book/contact-teacher.svg · 1440×1140 ｜ 註：老師僅能存取 classroom_teachers 所屬班級之幼生聯絡簿</text>
+  </g>
+</svg>

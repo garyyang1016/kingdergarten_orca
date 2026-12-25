@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1560" viewBox="0 0 1640 1560" role="img" aria-label="API 規格：Auth 與公開模組">
+  <title>API 規格：Auth 與公開模組</title>
+  <desc>RESTful 規範、Auth、公開內容、公告、行事曆與預約參觀 API</desc>
+
+  <defs>
+    <filter id="shadow-xs" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#2F3530" flood-opacity="0.06"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#2F3530" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadow-md" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#2F3530" flood-opacity="0.10"/>
+    </filter>
+    <filter id="shadow-lg" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="26" flood-color="#2F3530" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="grad-sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B8972"/>
+      <stop offset="100%" stop-color="#365848"/>
+    </linearGradient>
+    <linearGradient id="grad-sage-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF5F1"/>
+      <stop offset="100%" stop-color="#E1ECE6"/>
+    </linearGradient>
+    <linearGradient id="grad-warm-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="55%" stop-color="#F7F1E5"/>
+      <stop offset="100%" stop-color="#EDF4EE"/>
+    </linearGradient>
+    <linearGradient id="grad-apricot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0AA62"/>
+      <stop offset="100%" stop-color="#DC8638"/>
+    </linearGradient>
+    <linearGradient id="grad-honey-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E8"/>
+      <stop offset="100%" stop-color="#FAEDC2"/>
+    </linearGradient>
+    <linearGradient id="grad-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7EBF3"/>
+      <stop offset="65%" stop-color="#ECF4E9"/>
+      <stop offset="100%" stop-color="#E5F0DC"/>
+    </linearGradient>
+    <linearGradient id="grad-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0E1C8"/>
+      <stop offset="100%" stop-color="#E1C9A6"/>
+    </linearGradient>
+    <linearGradient id="grad-doc-banner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#365848"/>
+      <stop offset="65%" stop-color="#4F7A65"/>
+      <stop offset="100%" stop-color="#5D8770"/>
+    </linearGradient>
+    <pattern id="pat-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D4C9B8" opacity="0.55"/>
+    </pattern>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7A65"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#656F67"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B86E29"/>
+    </marker>
+    <marker id="arr-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A7FA5"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85E4B"/>
+    </marker>
+    <marker id="arr-success" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3D8B68"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+    .mono { font-family: Consolas, 'Cascadia Mono', 'SFMono-Regular', monospace; }
+  </style>
+  <rect x="0" y="0" width="1640" height="1560" fill="#FBF8F3"/>
+  <g class="sans">
+<rect x="0" y="0" width="1640" height="104" fill="url(#grad-doc-banner)"/>
+<circle cx="1530" cy="14" r="96" fill="#FFFFFF" opacity="0.05"/>
+<circle cx="1600" cy="88" r="62" fill="#F2C96B" opacity="0.14"/>
+<g transform="translate(40,30) scale(1.100)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#E7F0EB" stroke="#D4E4DA" stroke-width="1"/>
+      <g transform="translate(20,18)">
+        <ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="0" cy="9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="-9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="-6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 -6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="-6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 -6.3 6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 6.3 6.3)" opacity="0.88"/>
+        <circle cx="0" cy="0" r="5.5" fill="#365848"/>
+        <circle cx="-1.6" cy="-1.5" r="1.4" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+      <path d="M20 27 L20 35" stroke="#4F7A65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
+      <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
+    </g>
+<text x="100" y="44" font-size="24" fill="#FFFFFF" font-weight="700">REST API 規格（一）：共通規範、Auth 與公開官網模組</text>
+<text x="100" y="72" font-size="13.5" fill="#DCE8E1">Base Path: /api/v1  ｜  完全對齊 specs/openapi.yaml (OpenAPI 3.1.0)</text>
+<rect x="1504.9" y="38" width="95.1" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1516.9" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">統一錯誤模型</text>
+<rect x="1346.3" y="38" width="148.7" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1358.3" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">JWT + Refresh Cookie</text>
+<rect x="1249.2" y="38" width="87.0" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1261.2" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">SA/SD · 03</text>
+<rect x="40" y="124" width="1560" height="178" rx="16" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<text x="64" y="156" font-size="16" fill="#365848" font-weight="700">01 RESTful 共通規範（Conventions &amp; Unified Envelope）</text>
+<rect x="64" y="172" width="488" height="112" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="80" y="198" font-size="12.5" fill="#365848" font-weight="700">認證機制 Auth</text>
+<text x="80" y="222" font-size="10.8" fill="#2F3530" class="mono">• Access Token：JWT (15 分鐘) 存記憶體</text>
+<text x="80" y="241" font-size="10.8" fill="#2F3530" class="mono">  Authorization: Bearer &lt;token&gt;</text>
+<text x="80" y="260" font-size="10.8" fill="#2F3530" class="mono">• Refresh Token：HttpOnly Secure Cookie</text>
+<text x="80" y="279" font-size="10.8" fill="#2F3530" class="mono">  (SameSite=Lax, Path=/api/v1/auth)</text>
+<rect x="574" y="172" width="488" height="112" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="590" y="198" font-size="12.5" fill="#365848" font-weight="700">分頁、篩選與排序</text>
+<text x="590" y="222" font-size="10.8" fill="#2F3530" class="mono">• ?page=1&amp;page_size=20（max 100）</text>
+<text x="590" y="241" font-size="10.8" fill="#2F3530" class="mono">• ?q=關鍵字&amp;category=event&amp;status=published</text>
+<text x="590" y="260" font-size="10.8" fill="#2F3530" class="mono">• ?sort=-published_at,-is_pinned</text>
+<text x="590" y="279" font-size="10.8" fill="#2F3530" class="mono">• ?from=2026-12-01&amp;to=2026-12-31</text>
+<rect x="1084" y="172" width="488" height="112" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="1100" y="198" font-size="12.5" fill="#365848" font-weight="700">統一回應 Envelope</text>
+<text x="1100" y="222" font-size="10.8" fill="#2F3530" class="mono">• 成功：{ data, meta, request_id }</text>
+<text x="1100" y="241" font-size="10.8" fill="#2F3530" class="mono">• 錯誤：{ error: { code, message,</text>
+<text x="1100" y="260" font-size="10.8" fill="#2F3530" class="mono">  details }, request_id }</text>
+<text x="1100" y="279" font-size="10.8" fill="#2F3530" class="mono">• 冪等鍵支援：Idempotency-Key header</text>
+<rect x="40" y="324" width="990" height="272" rx="14" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-xs)"/>
+<rect x="40" y="324" width="990" height="38" rx="14" fill="#E7F0EB"/>
+<rect x="40" y="352" width="990" height="10" fill="#E7F0EB"/>
+<text x="58" y="349" font-size="13.5" fill="#365848" font-weight="700">Auth 認證與家長邀請啟用</text>
+<rect x="56" y="373" width="58" height="20" rx="5" fill="#E5F3EC"/>
+<text x="85" y="387" font-size="9.8" fill="#3D8B68" font-weight="700" text-anchor="middle" class="mono">POST</text>
+<text x="126" y="387" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/auth/login</text>
+<text x="492" y="387" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="387" font-size="10.8" fill="#656F67">帳密登入，回 Access JWT 並寫 Refresh Cookie</text>
+<rect x="48" y="399" width="974" height="32" rx="4" fill="#FBF8F3"/>
+<rect x="56" y="405" width="58" height="20" rx="5" fill="#E5F3EC"/>
+<text x="85" y="419" font-size="9.8" fill="#3D8B68" font-weight="700" text-anchor="middle" class="mono">POST</text>
+<text x="126" y="419" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/auth/refresh</text>
+<text x="492" y="419" font-size="10" fill="#365848" class="mono">cookie</text>
+<text x="620" y="419" font-size="10.8" fill="#656F67">輪替 Refresh Token 並換發新 Access JWT</text>
+<rect x="56" y="437" width="58" height="20" rx="5" fill="#E5F3EC"/>
+<text x="85" y="451" font-size="9.8" fill="#3D8B68" font-weight="700" text-anchor="middle" class="mono">POST</text>
+<text x="126" y="451" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/auth/logout</text>
+<text x="492" y="451" font-size="10" fill="#365848" class="mono">auth</text>
+<text x="620" y="451" font-size="10.8" fill="#656F67">撤銷目前 Refresh Token 並清除 Cookie</text>
+<rect x="48" y="463" width="974" height="32" rx="4" fill="#FBF8F3"/>
+<rect x="56" y="469" width="58" height="20" rx="5" fill="#E6F0F7"/>
+<text x="85" y="483" font-size="9.8" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">GET</text>
+<text x="126" y="483" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/auth/me</text>
+<text x="492" y="483" font-size="10" fill="#365848" class="mono">auth</text>
+<text x="620" y="483" font-size="10.8" fill="#656F67">取得目前登入者角色、班級或綁定幼生清單</text>
+<rect x="56" y="501" width="58" height="20" rx="5" fill="#E5F3EC"/>
+<text x="85" y="515" font-size="9.8" fill="#3D8B68" font-weight="700" text-anchor="middle" class="mono">POST</text>
+<text x="126" y="515" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/auth/ws-ticket</text>
+<text x="492" y="515" font-size="10" fill="#365848" class="mono">auth</text>
+<text x="620" y="515" font-size="10.8" fill="#656F67">簽發 30s 短效 WebSocket 連線 Ticket</text>
+<rect x="48" y="527" width="974" height="32" rx="4" fill="#FBF8F3"/>
+<rect x="56" y="533" width="58" height="20" rx="5" fill="#E5F3EC"/>
+<text x="85" y="547" font-size="9.8" fill="#3D8B68" font-weight="700" text-anchor="middle" class="mono">POST</text>
+<text x="126" y="547" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/auth/invitations/verify</text>
+<text x="492" y="547" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="547" font-size="10.8" fill="#656F67">檢核家長邀請碼與顯示綁定幼生（脫敏）</text>
+<rect x="56" y="565" width="58" height="20" rx="5" fill="#E5F3EC"/>
+<text x="85" y="579" font-size="9.8" fill="#3D8B68" font-weight="700" text-anchor="middle" class="mono">POST</text>
+<text x="126" y="579" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/auth/invitations/accept</text>
+<text x="492" y="579" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="579" font-size="10.8" fill="#656F67">啟用家長帳號並設定密碼（禁用匿名註冊）</text>
+<rect x="40" y="614" width="990" height="208" rx="14" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-xs)"/>
+<rect x="40" y="614" width="990" height="38" rx="14" fill="#E7F0EB"/>
+<rect x="40" y="642" width="990" height="10" fill="#E7F0EB"/>
+<text x="58" y="639" font-size="13.5" fill="#365848" font-weight="700">公開官網內容（教學方針 / 師資 / 環境資源）</text>
+<rect x="56" y="663" width="58" height="20" rx="5" fill="#E6F0F7"/>
+<text x="85" y="677" font-size="9.8" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">GET</text>
+<text x="126" y="677" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/public/philosophy</text>
+<text x="492" y="677" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="677" font-size="10.8" fill="#656F67">讀取已發布教育理念、五大領域、作息時間軸</text>
+<rect x="48" y="689" width="974" height="32" rx="4" fill="#FBF8F3"/>
+<rect x="56" y="695" width="58" height="20" rx="5" fill="#E6F0F7"/>
+<text x="85" y="709" font-size="9.8" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">GET</text>
+<text x="126" y="709" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/public/teachers</text>
+<text x="492" y="709" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="709" font-size="10.8" fill="#656F67">師資清單（支援 ?classroom_id= 篩選）</text>
+<rect x="56" y="727" width="58" height="20" rx="5" fill="#E6F0F7"/>
+<text x="85" y="741" font-size="9.8" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">GET</text>
+<text x="126" y="741" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/public/teachers/{id}</text>
+<text x="492" y="741" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="741" font-size="10.8" fill="#656F67">取得單一教師詳細經歷與專長</text>
+<rect x="48" y="753" width="974" height="32" rx="4" fill="#FBF8F3"/>
+<rect x="56" y="759" width="58" height="20" rx="5" fill="#E6F0F7"/>
+<text x="85" y="773" font-size="9.8" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">GET</text>
+<text x="126" y="773" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/public/facilities</text>
+<text x="492" y="773" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="773" font-size="10.8" fill="#656F67">環境與教具資源（支援 ?zone= 分區篩選）</text>
+<rect x="56" y="791" width="58" height="20" rx="5" fill="#E6F0F7"/>
+<text x="85" y="805" font-size="9.8" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">GET</text>
+<text x="126" y="805" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/public/classrooms</text>
+<text x="492" y="805" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="805" font-size="10.8" fill="#656F67">公開班級名稱與年齡段清單（供篩選 Tab）</text>
+<rect x="40" y="840" width="990" height="176" rx="14" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-xs)"/>
+<rect x="40" y="840" width="990" height="38" rx="14" fill="#E7F0EB"/>
+<rect x="40" y="868" width="990" height="10" fill="#E7F0EB"/>
+<text x="58" y="865" font-size="13.5" fill="#365848" font-weight="700">公告系統與行事曆（含雙向連動）</text>
+<rect x="56" y="889" width="58" height="20" rx="5" fill="#E6F0F7"/>
+<text x="85" y="903" font-size="9.8" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">GET</text>
+<text x="126" y="903" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/announcements</text>
+<text x="492" y="903" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="903" font-size="10.8" fill="#656F67">公告分頁（category/q/pinned/sort），置頂優先</text>
+<rect x="48" y="915" width="974" height="32" rx="4" fill="#FBF8F3"/>
+<rect x="56" y="921" width="58" height="20" rx="5" fill="#E6F0F7"/>
+<text x="85" y="935" font-size="9.8" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">GET</text>
+<text x="126" y="935" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/announcements/{id}</text>
+<text x="492" y="935" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="935" font-size="10.8" fill="#656F67">公告詳情、公開附件與關聯行事曆事件</text>
+<rect x="56" y="953" width="58" height="20" rx="5" fill="#E6F0F7"/>
+<text x="85" y="967" font-size="9.8" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">GET</text>
+<text x="126" y="967" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/calendar/events</text>
+<text x="492" y="967" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="967" font-size="10.8" fill="#656F67">行事曆查詢（from/to/category/view）</text>
+<rect x="48" y="979" width="974" height="32" rx="4" fill="#FBF8F3"/>
+<rect x="56" y="985" width="58" height="20" rx="5" fill="#E6F0F7"/>
+<text x="85" y="999" font-size="9.8" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">GET</text>
+<text x="126" y="999" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/calendar/events/{id}</text>
+<text x="492" y="999" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="999" font-size="10.8" fill="#656F67">事件詳情，附關聯公告摘要與參觀場次名額</text>
+<rect x="40" y="1034" width="990" height="176" rx="14" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-xs)"/>
+<rect x="40" y="1034" width="990" height="38" rx="14" fill="#E7F0EB"/>
+<rect x="40" y="1062" width="990" height="10" fill="#E7F0EB"/>
+<text x="58" y="1059" font-size="13.5" fill="#365848" font-weight="700">預約參觀（固定場次＋查詢碼查詢）</text>
+<rect x="56" y="1083" width="58" height="20" rx="5" fill="#E6F0F7"/>
+<text x="85" y="1097" font-size="9.8" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">GET</text>
+<text x="126" y="1097" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/tour-slots</text>
+<text x="492" y="1097" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="1097" font-size="10.8" fill="#656F67">查詢開放中場次與即時剩餘名額（from/to）</text>
+<rect x="48" y="1109" width="974" height="32" rx="4" fill="#FBF8F3"/>
+<rect x="56" y="1115" width="58" height="20" rx="5" fill="#E5F3EC"/>
+<text x="85" y="1129" font-size="9.8" fill="#3D8B68" font-weight="700" text-anchor="middle" class="mono">POST</text>
+<text x="126" y="1129" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/tour-bookings</text>
+<text x="492" y="1129" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="1129" font-size="10.8" fill="#656F67">建立預約（DB 行鎖防超賣），回傳查詢碼</text>
+<rect x="56" y="1147" width="58" height="20" rx="5" fill="#E6F0F7"/>
+<text x="85" y="1161" font-size="9.8" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">GET</text>
+<text x="126" y="1161" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/tour-bookings/lookup</text>
+<text x="492" y="1161" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="1161" font-size="10.8" fill="#656F67">?code=SF-..&amp;phone_last4=5678（限流保護）</text>
+<rect x="48" y="1173" width="974" height="32" rx="4" fill="#FBF8F3"/>
+<rect x="56" y="1179" width="58" height="20" rx="5" fill="#E5F3EC"/>
+<text x="85" y="1193" font-size="9.8" fill="#3D8B68" font-weight="700" text-anchor="middle" class="mono">POST</text>
+<text x="126" y="1193" font-size="10.5" fill="#2F3530" font-weight="600" class="mono">/api/v1/tour-bookings/cancel</text>
+<text x="492" y="1193" font-size="10" fill="#365848" class="mono">guest</text>
+<text x="620" y="1193" font-size="10.8" fill="#656F67">憑查詢碼＋手機後 4 碼申請取消（24H 前）</text>
+<rect x="1056" y="324" width="544" height="258" rx="12" fill="#243029" filter="url(#shadow-xs)"/>
+<rect x="1056" y="324" width="544" height="30" rx="12" fill="#B86E29"/>
+<rect x="1056" y="342" width="544" height="12" fill="#B86E29"/>
+<text x="1070" y="344" font-size="11" fill="#FFFFFF" font-weight="700" class="mono">POST /api/v1/tour-bookings · Request</text>
+<text x="1070" y="372" font-size="10.2" fill="#E8F1EC" class="mono">{</text>
+<text x="1070" y="389.5" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;slot_id&quot;: &quot;019412ab-9f31-7c10-a31e-...&quot;,</text>
+<text x="1070" y="407" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;parent_name&quot;: &quot;陳安琪&quot;,</text>
+<text x="1070" y="424.5" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;phone&quot;: &quot;0912-345-678&quot;,</text>
+<text x="1070" y="442" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;email&quot;: &quot;anqi.chen@example.com&quot;,</text>
+<text x="1070" y="459.5" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;child_name&quot;: &quot;林小禾&quot;,</text>
+<text x="1070" y="477" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;child_birth_date&quot;: &quot;2023-05-12&quot;,</text>
+<text x="1070" y="494.5" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;attendee_adults&quot;: 2,</text>
+<text x="1070" y="512" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;attendee_kids&quot;: 1,</text>
+<text x="1070" y="529.5" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;expected_enrollment&quot;: &quot;116-spring&quot;,</text>
+<text x="1070" y="547" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;note&quot;: &quot;想了解蒙特梭利操作時間與過敏餐點&quot;</text>
+<text x="1070" y="564.5" font-size="10.2" fill="#E8F1EC" class="mono">}</text>
+<rect x="1056" y="600" width="544" height="293" rx="12" fill="#243029" filter="url(#shadow-xs)"/>
+<rect x="1056" y="600" width="544" height="30" rx="12" fill="#365848"/>
+<rect x="1056" y="618" width="544" height="12" fill="#365848"/>
+<text x="1070" y="620" font-size="11" fill="#FFFFFF" font-weight="700" class="mono">201 Created · Response Envelope</text>
+<text x="1070" y="648" font-size="10.2" fill="#E8F1EC" class="mono">{</text>
+<text x="1070" y="665.5" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;data&quot;: {</text>
+<text x="1070" y="683" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;id&quot;: &quot;019412bc-4e02-71a8-9b22-...&quot;,</text>
+<text x="1070" y="700.5" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;booking_code&quot;: &quot;SF-2026-84K2&quot;,</text>
+<text x="1070" y="718" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;status&quot;: &quot;pending&quot;,</text>
+<text x="1070" y="735.5" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;slot&quot;: {</text>
+<text x="1070" y="753" font-size="10.2" fill="#E8F1EC" class="mono">      &quot;slot_date&quot;: &quot;2026-12-30&quot;,</text>
+<text x="1070" y="770.5" font-size="10.2" fill="#E8F1EC" class="mono">      &quot;start_time&quot;: &quot;10:00&quot;,</text>
+<text x="1070" y="788" font-size="10.2" fill="#E8F1EC" class="mono">      &quot;end_time&quot;: &quot;11:00&quot;,</text>
+<text x="1070" y="805.5" font-size="10.2" fill="#E8F1EC" class="mono">      &quot;remaining&quot;: 2</text>
+<text x="1070" y="823" font-size="10.2" fill="#E8F1EC" class="mono">    }</text>
+<text x="1070" y="840.5" font-size="10.2" fill="#E8F1EC" class="mono">  },</text>
+<text x="1070" y="858" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;request_id&quot;: &quot;req_01JGQX9K2M...&quot;</text>
+<text x="1070" y="875.5" font-size="10.2" fill="#E8F1EC" class="mono">}</text>
+<rect x="1056" y="911" width="544" height="240.5" rx="12" fill="#243029" filter="url(#shadow-xs)"/>
+<rect x="1056" y="911" width="544" height="30" rx="12" fill="#C85E4B"/>
+<rect x="1056" y="929" width="544" height="12" fill="#C85E4B"/>
+<text x="1070" y="931" font-size="11" fill="#FFFFFF" font-weight="700" class="mono">409 Conflict · 統一錯誤格式（名額已滿）</text>
+<text x="1070" y="959" font-size="10.2" fill="#E8F1EC" class="mono">{</text>
+<text x="1070" y="976.5" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;error&quot;: {</text>
+<text x="1070" y="994" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;code&quot;: &quot;SLOT_FULL&quot;,</text>
+<text x="1070" y="1011.5" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;message&quot;: &quot;此參觀場次已額滿，請改選其他日期&quot;,</text>
+<text x="1070" y="1029" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;details&quot;: {</text>
+<text x="1070" y="1046.5" font-size="10.2" fill="#E8F1EC" class="mono">      &quot;slot_id&quot;: &quot;019412ab-9f31-...&quot;,</text>
+<text x="1070" y="1064" font-size="10.2" fill="#E8F1EC" class="mono">      &quot;capacity&quot;: 8, &quot;booked_count&quot;: 8</text>
+<text x="1070" y="1081.5" font-size="10.2" fill="#E8F1EC" class="mono">    }</text>
+<text x="1070" y="1099" font-size="10.2" fill="#E8F1EC" class="mono">  },</text>
+<text x="1070" y="1116.5" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;request_id&quot;: &quot;req_01JGQX9Q7T...&quot;</text>
+<text x="1070" y="1134" font-size="10.2" fill="#E8F1EC" class="mono">}</text>
+<rect x="1056" y="1169.5" width="544" height="328" rx="12" fill="#243029" filter="url(#shadow-xs)"/>
+<rect x="1056" y="1169.5" width="544" height="30" rx="12" fill="#4A7FA5"/>
+<rect x="1056" y="1187.5" width="544" height="12" fill="#4A7FA5"/>
+<text x="1070" y="1189.5" font-size="11" fill="#FFFFFF" font-weight="700" class="mono">GET /api/v1/calendar/events/{id} · 雙向連動</text>
+<text x="1070" y="1217.5" font-size="10.2" fill="#E8F1EC" class="mono">{</text>
+<text x="1070" y="1235" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;data&quot;: {</text>
+<text x="1070" y="1252.5" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;id&quot;: &quot;evt_1230_tour&quot;,</text>
+<text x="1070" y="1270" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;category&quot;: &quot;tour&quot;,</text>
+<text x="1070" y="1287.5" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;title&quot;: &quot;校園開放參觀日（第 2 場）&quot;,</text>
+<text x="1070" y="1305" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;starts_at&quot;: &quot;2026-12-30T10:00:00+08:00&quot;,</text>
+<text x="1070" y="1322.5" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;linked_announcement&quot;: {</text>
+<text x="1070" y="1340" font-size="10.2" fill="#E8F1EC" class="mono">      &quot;id&quot;: &quot;ann_115_spring&quot;,</text>
+<text x="1070" y="1357.5" font-size="10.2" fill="#E8F1EC" class="mono">      &quot;title&quot;: &quot;115 學年度春季新生參觀預約開放&quot;</text>
+<text x="1070" y="1375" font-size="10.2" fill="#E8F1EC" class="mono">    },</text>
+<text x="1070" y="1392.5" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;linked_tour_slot&quot;: {</text>
+<text x="1070" y="1410" font-size="10.2" fill="#E8F1EC" class="mono">      &quot;id&quot;: &quot;019412ab-...&quot;, &quot;remaining&quot;: 3</text>
+<text x="1070" y="1427.5" font-size="10.2" fill="#E8F1EC" class="mono">    }</text>
+<text x="1070" y="1445" font-size="10.2" fill="#E8F1EC" class="mono">  },</text>
+<text x="1070" y="1462.5" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;request_id&quot;: &quot;req_01JGQXA1B4...&quot;</text>
+<text x="1070" y="1480" font-size="10.2" fill="#E8F1EC" class="mono">}</text>
+<text x="40" y="1532" font-size="11" fill="#656F67" class="mono">常用錯誤碼：400 VALIDATION_ERROR · 401 UNAUTHENTICATED · 403 FORBIDDEN · 404 NOT_FOUND · 409 SLOT_FULL / CONFLICT · 429 RATE_LIMITED</text>
+<text x="1600" y="1532" font-size="11" fill="#8A948C" text-anchor="end" class="mono">05-sasd/api-spec-public-auth.svg · 1640×1560</text>
+  </g>
+</svg>

@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1650" viewBox="0 0 1640 1650" role="img" aria-label="WebSocket 規格與循序圖">
+  <title>WebSocket 規格與循序圖</title>
+  <desc>WS ticket 握手、事件協定、斷線補同步與訊息/已讀循序圖</desc>
+
+  <defs>
+    <filter id="shadow-xs" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#2F3530" flood-opacity="0.06"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#2F3530" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadow-md" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#2F3530" flood-opacity="0.10"/>
+    </filter>
+    <filter id="shadow-lg" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="26" flood-color="#2F3530" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="grad-sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B8972"/>
+      <stop offset="100%" stop-color="#365848"/>
+    </linearGradient>
+    <linearGradient id="grad-sage-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF5F1"/>
+      <stop offset="100%" stop-color="#E1ECE6"/>
+    </linearGradient>
+    <linearGradient id="grad-warm-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="55%" stop-color="#F7F1E5"/>
+      <stop offset="100%" stop-color="#EDF4EE"/>
+    </linearGradient>
+    <linearGradient id="grad-apricot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0AA62"/>
+      <stop offset="100%" stop-color="#DC8638"/>
+    </linearGradient>
+    <linearGradient id="grad-honey-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E8"/>
+      <stop offset="100%" stop-color="#FAEDC2"/>
+    </linearGradient>
+    <linearGradient id="grad-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7EBF3"/>
+      <stop offset="65%" stop-color="#ECF4E9"/>
+      <stop offset="100%" stop-color="#E5F0DC"/>
+    </linearGradient>
+    <linearGradient id="grad-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0E1C8"/>
+      <stop offset="100%" stop-color="#E1C9A6"/>
+    </linearGradient>
+    <linearGradient id="grad-doc-banner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#365848"/>
+      <stop offset="65%" stop-color="#4F7A65"/>
+      <stop offset="100%" stop-color="#5D8770"/>
+    </linearGradient>
+    <pattern id="pat-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D4C9B8" opacity="0.55"/>
+    </pattern>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7A65"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#656F67"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B86E29"/>
+    </marker>
+    <marker id="arr-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A7FA5"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85E4B"/>
+    </marker>
+    <marker id="arr-success" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3D8B68"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+    .mono { font-family: Consolas, 'Cascadia Mono', 'SFMono-Regular', monospace; }
+  </style>
+  <rect x="0" y="0" width="1640" height="1650" fill="#FBF8F3"/>
+  <g class="sans">
+<rect x="0" y="0" width="1640" height="104" fill="url(#grad-doc-banner)"/>
+<circle cx="1530" cy="14" r="96" fill="#FFFFFF" opacity="0.05"/>
+<circle cx="1600" cy="88" r="62" fill="#F2C96B" opacity="0.14"/>
+<g transform="translate(40,30) scale(1.100)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#E7F0EB" stroke="#D4E4DA" stroke-width="1"/>
+      <g transform="translate(20,18)">
+        <ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="0" cy="9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="-9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="-6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 -6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="-6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 -6.3 6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 6.3 6.3)" opacity="0.88"/>
+        <circle cx="0" cy="0" r="5.5" fill="#365848"/>
+        <circle cx="-1.6" cy="-1.5" r="1.4" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+      <path d="M20 27 L20 35" stroke="#4F7A65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
+      <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
+    </g>
+<text x="100" y="44" font-size="24" fill="#FFFFFF" font-weight="700">WebSocket 即時通訊規格與循序圖 WebSocket Spec &amp; Sequence</text>
+<text x="100" y="72" font-size="13.5" fill="#DCE8E1">Endpoint: wss://&lt;host&gt;/api/v1/ws  ｜  短效 Ticket 握手 · 心跳 · 斷線補同步 · 已讀回條 · Room 授權</text>
+<rect x="1500.9" y="38" width="99.1" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1512.9" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">seq_id 補同步</text>
+<rect x="1381.6" y="38" width="109.3" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1393.6" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">ws-ticket 握手</text>
+<rect x="1284.6" y="38" width="87.0" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1296.6" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">SA/SD · 05</text>
+<rect x="40" y="126" width="376" height="146" rx="14" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-xs)"/>
+<rect x="40" y="126" width="376" height="36" rx="14" fill="#E7F0EB"/>
+<rect x="40" y="150" width="376" height="12" fill="#E7F0EB"/>
+<text x="56" y="150" font-size="12.5" fill="#365848" font-weight="700">1. Ticket 握手驗證</text>
+<text x="56" y="182" font-size="10.8" fill="#2F3530">1) Client 呼叫 POST /auth/ws-ticket</text>
+<text x="56" y="203" font-size="10.8" fill="#2F3530">2) Server 簽發 30s 單次 ticket (存記憶體/Redis)</text>
+<text x="56" y="224" font-size="10.8" fill="#2F3530">3) 連線 /api/v1/ws?ticket=&lt;t&gt;</text>
+<text x="56" y="245" font-size="10.8" fill="#2F3530">4) 避免 JWT 出現在 URL / Proxy Log</text>
+<rect x="434" y="126" width="376" height="146" rx="14" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-xs)"/>
+<rect x="434" y="126" width="376" height="36" rx="14" fill="#E6F0F7"/>
+<rect x="434" y="150" width="376" height="12" fill="#E6F0F7"/>
+<text x="450" y="150" font-size="12.5" fill="#4A7FA5" font-weight="700">2. 心跳與連線保活</text>
+<text x="450" y="182" font-size="10.8" fill="#2F3530">• Server 每 25s 送 Ping Frame</text>
+<text x="450" y="203" font-size="10.8" fill="#2F3530">• Client 10s 內回 Pong</text>
+<text x="450" y="224" font-size="10.8" fill="#2F3530">• 連續 2 次逾時即關閉連線並離線</text>
+<text x="450" y="245" font-size="10.8" fill="#2F3530">• 切換前景立即觸發狀態同步</text>
+<rect x="828" y="126" width="376" height="146" rx="14" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-xs)"/>
+<rect x="828" y="126" width="376" height="36" rx="14" fill="#FDF1E3"/>
+<rect x="828" y="150" width="376" height="12" fill="#FDF1E3"/>
+<text x="844" y="150" font-size="12.5" fill="#B86E29" font-weight="700">3. 斷線重連與補同步</text>
+<text x="844" y="182" font-size="10.8" fill="#2F3530">• 指數退避：1s → 2s → 4s → 8s → max 30s</text>
+<text x="844" y="203" font-size="10.8" fill="#2F3530">• 附加 ±20% jitter 避免驚群</text>
+<text x="844" y="224" font-size="10.8" fill="#2F3530">• 重連後帶 last_seq_id 拉取 REST 漏訊</text>
+<text x="844" y="245" font-size="10.8" fill="#2F3530">• client_msg_id 冪等避免重複寫入</text>
+<rect x="1222" y="126" width="376" height="146" rx="14" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-xs)"/>
+<rect x="1222" y="126" width="376" height="36" rx="14" fill="#F0ECF5"/>
+<rect x="1222" y="150" width="376" height="12" fill="#F0ECF5"/>
+<text x="1238" y="150" font-size="12.5" fill="#7E6796" font-weight="700">4. Room 訂閱授權</text>
+<text x="1238" y="182" font-size="10.8" fill="#2F3530">• user:{user_id} — 個人通知/發布推播</text>
+<text x="1238" y="203" font-size="10.8" fill="#2F3530">• thread:{student_id} — 聯絡簿對話室</text>
+<text x="1238" y="224" font-size="10.8" fill="#2F3530">• 訂閱前驗 student_guardians / 班導</text>
+<text x="1238" y="245" font-size="10.8" fill="#2F3530">• 園長僅唯讀監控（不允許代發訊息）</text>
+<rect x="40" y="294" width="868" height="434" rx="16" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<text x="64" y="326" font-size="14.5" fill="#365848" font-weight="700">01 WebSocket 事件協定總表（JSON Envelope: { type, event_id, ts, data }）</text>
+<rect x="64" y="347" width="48" height="20" rx="5" fill="#FDF1E3"/>
+<text x="88" y="361" font-size="9.5" fill="#B86E29" font-weight="700" text-anchor="middle" class="mono">C→S</text>
+<text x="124" y="361" font-size="11" fill="#2F3530" font-weight="700" class="mono">thread.subscribe</text>
+<text x="292" y="361" font-size="11" fill="#656F67">訂閱 thread:{student_id}（附 since_seq_id）</text>
+<rect x="56" y="373" width="836" height="29" rx="4" fill="#FBF8F3"/>
+<rect x="64" y="378" width="48" height="20" rx="5" fill="#FDF1E3"/>
+<text x="88" y="392" font-size="9.5" fill="#B86E29" font-weight="700" text-anchor="middle" class="mono">C→S</text>
+<text x="124" y="392" font-size="11" fill="#2F3530" font-weight="700" class="mono">message.send</text>
+<text x="292" y="392" font-size="11" fill="#656F67">發送訊息（client_msg_id, body, attachment_id?）</text>
+<rect x="64" y="409" width="48" height="20" rx="5" fill="#FDF1E3"/>
+<text x="88" y="423" font-size="9.5" fill="#B86E29" font-weight="700" text-anchor="middle" class="mono">C→S</text>
+<text x="124" y="423" font-size="11" fill="#2F3530" font-weight="700" class="mono">typing.update</text>
+<text x="292" y="423" font-size="11" fill="#656F67">輸入中狀態（is_typing: bool，節流 2s）</text>
+<rect x="56" y="435" width="836" height="29" rx="4" fill="#FBF8F3"/>
+<rect x="64" y="440" width="48" height="20" rx="5" fill="#FDF1E3"/>
+<text x="88" y="454" font-size="9.5" fill="#B86E29" font-weight="700" text-anchor="middle" class="mono">C→S</text>
+<text x="124" y="454" font-size="11" fill="#2F3530" font-weight="700" class="mono">read.mark</text>
+<text x="292" y="454" font-size="11" fill="#656F67">標記已讀（up_to_seq_id，可批次）</text>
+<rect x="64" y="471" width="48" height="20" rx="5" fill="#E7F0EB"/>
+<text x="88" y="485" font-size="9.5" fill="#365848" font-weight="700" text-anchor="middle" class="mono">S→C</text>
+<text x="124" y="485" font-size="11" fill="#2F3530" font-weight="700" class="mono">message.ack</text>
+<text x="292" y="485" font-size="11" fill="#656F67">確認訊息落地 DB（client_msg_id → id, seq_id）</text>
+<rect x="56" y="497" width="836" height="29" rx="4" fill="#FBF8F3"/>
+<rect x="64" y="502" width="48" height="20" rx="5" fill="#E7F0EB"/>
+<text x="88" y="516" font-size="9.5" fill="#365848" font-weight="700" text-anchor="middle" class="mono">S→C</text>
+<text x="124" y="516" font-size="11" fill="#2F3530" font-weight="700" class="mono">message.new</text>
+<text x="292" y="516" font-size="11" fill="#656F67">廣播新訊息給 thread 內其他成員</text>
+<rect x="64" y="533" width="48" height="20" rx="5" fill="#E7F0EB"/>
+<text x="88" y="547" font-size="9.5" fill="#365848" font-weight="700" text-anchor="middle" class="mono">S→C</text>
+<text x="124" y="547" font-size="11" fill="#2F3530" font-weight="700" class="mono">typing.update</text>
+<text x="292" y="547" font-size="11" fill="#656F67">轉發對方正在輸入狀態（不落 DB）</text>
+<rect x="56" y="559" width="836" height="29" rx="4" fill="#FBF8F3"/>
+<rect x="64" y="564" width="48" height="20" rx="5" fill="#E7F0EB"/>
+<text x="88" y="578" font-size="9.5" fill="#365848" font-weight="700" text-anchor="middle" class="mono">S→C</text>
+<text x="124" y="578" font-size="11" fill="#2F3530" font-weight="700" class="mono">read.updated</text>
+<text x="292" y="578" font-size="11" fill="#656F67">推送最新已讀回條（user_id, up_to_seq_id, read_at）</text>
+<rect x="64" y="595" width="48" height="20" rx="5" fill="#E7F0EB"/>
+<text x="88" y="609" font-size="9.5" fill="#365848" font-weight="700" text-anchor="middle" class="mono">S→C</text>
+<text x="124" y="609" font-size="11" fill="#2F3530" font-weight="700" class="mono">entry.published</text>
+<text x="292" y="609" font-size="11" fill="#656F67">老師發布/更新聯絡簿，推播綁定監護人</text>
+<rect x="56" y="621" width="836" height="29" rx="4" fill="#FBF8F3"/>
+<rect x="64" y="626" width="48" height="20" rx="5" fill="#E7F0EB"/>
+<text x="88" y="640" font-size="9.5" fill="#365848" font-weight="700" text-anchor="middle" class="mono">S→C</text>
+<text x="124" y="640" font-size="11" fill="#2F3530" font-weight="700" class="mono">notification.new</text>
+<text x="292" y="640" font-size="11" fill="#656F67">站內通知新增（未讀徽章 +1）</text>
+<rect x="64" y="657" width="48" height="20" rx="5" fill="#E7F0EB"/>
+<text x="88" y="671" font-size="9.5" fill="#365848" font-weight="700" text-anchor="middle" class="mono">S→C</text>
+<text x="124" y="671" font-size="11" fill="#2F3530" font-weight="700" class="mono">presence.update</text>
+<text x="292" y="671" font-size="11" fill="#656F67">監護人／老師在線狀態變更</text>
+<rect x="56" y="683" width="836" height="29" rx="4" fill="#FBF8F3"/>
+<rect x="64" y="688" width="48" height="20" rx="5" fill="#E7F0EB"/>
+<text x="88" y="702" font-size="9.5" fill="#365848" font-weight="700" text-anchor="middle" class="mono">S→C</text>
+<text x="124" y="702" font-size="11" fill="#2F3530" font-weight="700" class="mono">error</text>
+<text x="292" y="702" font-size="11" fill="#656F67">權限/格式/限流錯誤（code, message, ref_event_id）</text>
+<rect x="932" y="294" width="668" height="223" rx="12" fill="#243029" filter="url(#shadow-xs)"/>
+<rect x="932" y="294" width="668" height="30" rx="12" fill="#B86E29"/>
+<rect x="932" y="312" width="668" height="12" fill="#B86E29"/>
+<text x="946" y="314" font-size="11" fill="#FFFFFF" font-weight="700" class="mono">Client → Server · message.send</text>
+<text x="946" y="342" font-size="10.2" fill="#E8F1EC" class="mono">{</text>
+<text x="946" y="359.5" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;type&quot;: &quot;message.send&quot;, &quot;event_id&quot;: &quot;evt_c_0194...&quot;,</text>
+<text x="946" y="377" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;ts&quot;: &quot;2026-12-25T16:15:02+08:00&quot;,</text>
+<text x="946" y="394.5" font-size="10.2" fill="#E8F1EC" class="mono">  &quot;data&quot;: {</text>
+<text x="946" y="412" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;student_id&quot;: &quot;stu_lin_xiaohe&quot;,</text>
+<text x="946" y="429.5" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;client_msg_id&quot;: &quot;tmp_9f81a2c3&quot;,</text>
+<text x="946" y="447" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;body&quot;: &quot;只需帶水壺與替換衣物即可，圍裙園方提供！&quot;,</text>
+<text x="946" y="464.5" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;attachment_asset_id&quot;: &quot;med_1226_pdf&quot;</text>
+<text x="946" y="482" font-size="10.2" fill="#E8F1EC" class="mono">  }</text>
+<text x="946" y="499.5" font-size="10.2" fill="#E8F1EC" class="mono">}</text>
+<rect x="932" y="531" width="668" height="170.5" rx="12" fill="#243029" filter="url(#shadow-xs)"/>
+<rect x="932" y="531" width="668" height="30" rx="12" fill="#365848"/>
+<rect x="932" y="549" width="668" height="12" fill="#365848"/>
+<text x="946" y="551" font-size="11" fill="#FFFFFF" font-weight="700" class="mono">Server → Client · message.ack &amp; read.updated</text>
+<text x="946" y="579" font-size="10.2" fill="#E8F1EC" class="mono">{ &quot;type&quot;: &quot;message.ack&quot;, &quot;ts&quot;: &quot;...&quot;, &quot;data&quot;: {</text>
+<text x="946" y="596.5" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;client_msg_id&quot;: &quot;tmp_9f81a2c3&quot;, &quot;message_id&quot;: &quot;msg_7721&quot;,</text>
+<text x="946" y="614" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;thread_id&quot;: &quot;thr_xiaohe&quot;, &quot;seq_id&quot;: 148 } }</text>
+<text x="946" y="631.5" font-size="10.2" fill="#E8F1EC" class="mono"></text>
+<text x="946" y="649" font-size="10.2" fill="#E8F1EC" class="mono">{ &quot;type&quot;: &quot;read.updated&quot;, &quot;ts&quot;: &quot;...&quot;, &quot;data&quot;: {</text>
+<text x="946" y="666.5" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;thread_id&quot;: &quot;thr_xiaohe&quot;, &quot;user_id&quot;: &quot;usr_parent_anqi&quot;,</text>
+<text x="946" y="684" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;up_to_seq_id&quot;: 148, &quot;read_at&quot;: &quot;2026-12-25T16:16:10+08:00&quot; } }</text>
+<rect x="932" y="715.5" width="668" height="135.5" rx="12" fill="#243029" filter="url(#shadow-xs)"/>
+<rect x="932" y="715.5" width="668" height="30" rx="12" fill="#4A7FA5"/>
+<rect x="932" y="733.5" width="668" height="12" fill="#4A7FA5"/>
+<text x="946" y="735.5" font-size="11" fill="#FFFFFF" font-weight="700" class="mono">Server → Client · error / entry.published</text>
+<text x="946" y="763.5" font-size="10.2" fill="#E8F1EC" class="mono">{ &quot;type&quot;: &quot;entry.published&quot;, &quot;data&quot;: {</text>
+<text x="946" y="781" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;entry_id&quot;: &quot;cbe_20261225&quot;, &quot;student_id&quot;: &quot;stu_lin_xiaohe&quot;,</text>
+<text x="946" y="798.5" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;entry_date&quot;: &quot;2026-12-25&quot;, &quot;summary&quot;: &quot;今日聯絡簿已更新&quot; } }</text>
+<text x="946" y="816" font-size="10.2" fill="#E8F1EC" class="mono">{ &quot;type&quot;: &quot;error&quot;, &quot;data&quot;: { &quot;code&quot;: &quot;FORBIDDEN_THREAD&quot;,</text>
+<text x="946" y="833.5" font-size="10.2" fill="#E8F1EC" class="mono">    &quot;message&quot;: &quot;無權存取該幼生對話&quot;, &quot;ref_event_id&quot;: &quot;evt_c_...&quot; } }</text>
+<g transform="translate(0,110)">
+<rect x="40" y="754" width="1560" height="740" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<text x="64" y="788" font-size="16" fill="#365848" font-weight="700">02 訊息收發、已讀回條與離線重連補同步循序圖 Sequence Diagram</text>
+<rect x="74" y="810" width="192" height="52" rx="12" fill="#E6F0F7" stroke="#4A7FA5" stroke-width="1.5"/>
+<text x="170" y="833" font-size="12.5" fill="#4A7FA5" font-weight="700" text-anchor="middle">老師端瀏覽器</text>
+<text x="170" y="850" font-size="10" fill="#656F67" text-anchor="middle" class="mono">Teacher WS</text>
+<line x1="170" y1="862" x2="170" y2="1468" stroke="#D2C7B5" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 5"/>
+<rect x="444" y="810" width="192" height="52" rx="12" fill="#E7F0EB" stroke="#365848" stroke-width="1.5"/>
+<text x="540" y="833" font-size="12.5" fill="#365848" font-weight="700" text-anchor="middle">Rust WS Hub</text>
+<text x="540" y="850" font-size="10" fill="#656F67" text-anchor="middle" class="mono">Axum / Tokio</text>
+<line x1="540" y1="862" x2="540" y2="1468" stroke="#D2C7B5" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 5"/>
+<rect x="824" y="810" width="192" height="52" rx="12" fill="#FCF5DF" stroke="#A87718" stroke-width="1.5"/>
+<text x="920" y="833" font-size="12.5" fill="#A87718" font-weight="700" text-anchor="middle">PostgreSQL 16</text>
+<text x="920" y="850" font-size="10" fill="#656F67" text-anchor="middle" class="mono">DB 持久化</text>
+<line x1="920" y1="862" x2="920" y2="1468" stroke="#D2C7B5" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 5"/>
+<rect x="1244" y="810" width="192" height="52" rx="12" fill="#FDF1E3" stroke="#B86E29" stroke-width="1.5"/>
+<text x="1340" y="833" font-size="12.5" fill="#B86E29" font-weight="700" text-anchor="middle">家長端瀏覽器</text>
+<text x="1340" y="850" font-size="10" fill="#656F67" text-anchor="middle" class="mono">Parent WS (多裝置)</text>
+<line x1="1340" y1="862" x2="1340" y2="1468" stroke="#D2C7B5" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 5"/>
+<rect x="534" y="898" width="12" height="514" rx="3" fill="#D4E4DA"/>
+<rect x="914" y="944" width="12" height="390" rx="3" fill="#FCF5DF" stroke="#A87718" stroke-width="0.8"/>
+<rect x="64" y="882" width="1512" height="232" rx="10" fill="#F7FAF8" stroke="#D4E4DA" stroke-width="1" opacity="0.6"/>
+<text x="80" y="902" font-size="11.5" fill="#365848" font-weight="700">階段 A：老師送出訊息 → DB 持久化 → 廣播家長</text>
+<line x1="170" y1="932" x2="534" y2="932" stroke="#4A7FA5" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-info)"/>
+<rect x="235.8" y="910" width="232.5" height="18" rx="4" fill="#FFFFFF"/>
+<text x="352" y="923" font-size="11" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">message.send (client_msg_id=tmp_9f81)</text>
+<text x="352" y="946" font-size="9.8" fill="#656F67" text-anchor="middle">含 body 與私密 attachment_asset_id</text>
+<line x1="546" y1="976" x2="914" y2="976" stroke="#365848" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="608.4" y="954" width="243.2" height="18" rx="4" fill="#FFFFFF"/>
+<text x="730" y="967" font-size="11" fill="#365848" font-weight="700" text-anchor="middle" class="mono">TX: INSERT contact_messages + seq_id++</text>
+<text x="730" y="990" font-size="9.8" fill="#656F67" text-anchor="middle">UNIQUE(thread_id, sender_id, client_msg_id) 防重</text>
+<line x1="914" y1="1018" x2="546" y2="1018" stroke="#3D8B68" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#arr-success)"/>
+<rect x="651.3" y="996" width="157.4" height="18" rx="4" fill="#FFFFFF"/>
+<text x="730" y="1009" font-size="11" fill="#3D8B68" font-weight="700" text-anchor="middle" class="mono">OK (msg_7721, seq_id=148)</text>
+<line x1="534" y1="1056" x2="170" y2="1056" stroke="#3D8B68" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#arr-success)"/>
+<rect x="247.3" y="1034" width="209.4" height="18" rx="4" fill="#FFFFFF"/>
+<text x="352" y="1047" font-size="11" fill="#3D8B68" font-weight="700" text-anchor="middle" class="mono">message.ack (tmp_9f81 → msg_7721)</text>
+<text x="352" y="1070" font-size="9.8" fill="#656F67" text-anchor="middle">UI 從「傳送中」轉為「單勾已送達」</text>
+<line x1="546" y1="1092" x2="1340" y2="1092" stroke="#B86E29" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+<rect x="813.6" y="1070" width="258.9" height="18" rx="4" fill="#FFFFFF"/>
+<text x="943" y="1083" font-size="11" fill="#B86E29" font-weight="700" text-anchor="middle" class="mono">message.new (seq_id=148) + notification.new</text>
+<text x="943" y="1106" font-size="9.8" fill="#656F67" text-anchor="middle">推播給該幼生所有在線監護人裝置</text>
+<rect x="64" y="1128" width="1512" height="162" rx="10" fill="#FDF8F0" stroke="#E69A50" stroke-width="0.8" opacity="0.55"/>
+<text x="80" y="1148" font-size="11.5" fill="#B86E29" font-weight="700">階段 B：家長開啟對話 → 標記已讀 → 雙勾回條同步老師</text>
+<line x1="1340" y1="1178" x2="546" y2="1178" stroke="#B86E29" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-accent)"/>
+<rect x="854.7" y="1156" width="176.6" height="18" rx="4" fill="#FFFFFF"/>
+<text x="943" y="1169" font-size="11" fill="#B86E29" font-weight="700" text-anchor="middle" class="mono">read.mark (up_to_seq_id=148)</text>
+<line x1="546" y1="1216" x2="914" y2="1216" stroke="#365848" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-sage)"/>
+<rect x="559.2" y="1194" width="341.6" height="18" rx="4" fill="#FFFFFF"/>
+<text x="730" y="1207" font-size="11" fill="#365848" font-weight="700" text-anchor="middle" class="mono">INSERT message_read_receipts ON CONFLICT DO NOTHING</text>
+<line x1="534" y1="1256" x2="170" y2="1256" stroke="#4A7FA5" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#arr-info)"/>
+<rect x="234.6" y="1234" width="234.9" height="18" rx="4" fill="#FFFFFF"/>
+<text x="352" y="1247" font-size="11" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">read.updated (anqi, seq_id=148, read_at)</text>
+<text x="352" y="1270" font-size="9.8" fill="#656F67" text-anchor="middle">老師端更新為「藍色雙勾 已讀 1/3」</text>
+<rect x="64" y="1304" width="1512" height="170" rx="10" fill="#F3F6FA" stroke="#4A7FA5" stroke-width="0.8" opacity="0.6"/>
+<text x="80" y="1324" font-size="11.5" fill="#4A7FA5" font-weight="700">階段 C：家長網路短斷線後重連 → 游標補同步（不漏訊）</text>
+<line x1="1340" y1="1354" x2="546" y2="1354" stroke="#656F67" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-muted)"/>
+<rect x="797.5" y="1332" width="291.0" height="18" rx="4" fill="#FFFFFF"/>
+<text x="943" y="1345" font-size="11" fill="#2F3530" font-weight="700" text-anchor="middle" class="mono">POST /auth/ws-ticket → WS /api/v1/ws?ticket=...</text>
+<text x="943" y="1368" font-size="9.8" fill="#656F67" text-anchor="middle">指數退避重連成功</text>
+<line x1="1340" y1="1396" x2="546" y2="1396" stroke="#4A7FA5" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-info)"/>
+<rect x="802.6" y="1374" width="280.9" height="18" rx="4" fill="#FFFFFF"/>
+<text x="943" y="1387" font-size="11" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">GET /threads/{sid}/messages?since_seq_id=148</text>
+<text x="943" y="1410" font-size="9.8" fill="#656F67" text-anchor="middle">拉取斷線期間 seq_id &gt; 148 之漏訊（DB 單一真相來源）</text>
+<line x1="546" y1="1438" x2="1340" y2="1438" stroke="#3D8B68" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="6 4" marker-end="url(#arr-success)"/>
+<rect x="816.6" y="1416" width="252.7" height="18" rx="4" fill="#FFFFFF"/>
+<text x="943" y="1429" font-size="11" fill="#3D8B68" font-weight="700" text-anchor="middle" class="mono">200 OK [msg_7722, msg_7723] → 去重合併顯示</text>
+</g>
+<text x="40" y="1626" font-size="11.5" fill="#656F67">完整 JSON Schema、錯誤碼與限流/斷線規則請見 specs/ws-events.md。</text>
+<text x="1600" y="1626" font-size="11" fill="#8A948C" text-anchor="end" class="mono">05-sasd/websocket-spec-sequence.svg · 1640×1650</text>
+  </g>
+</svg>

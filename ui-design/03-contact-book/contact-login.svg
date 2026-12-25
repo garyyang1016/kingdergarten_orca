@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" role="img" aria-label="統一登入與邀請碼啟用頁">
+  <title>統一登入與邀請碼啟用頁</title>
+  <desc>角色分流登入與家長邀請連結啟用流程</desc>
+
+  <defs>
+    <filter id="shadow-xs" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#2F3530" flood-opacity="0.06"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#2F3530" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadow-md" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#2F3530" flood-opacity="0.10"/>
+    </filter>
+    <filter id="shadow-lg" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="26" flood-color="#2F3530" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="grad-sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B8972"/>
+      <stop offset="100%" stop-color="#365848"/>
+    </linearGradient>
+    <linearGradient id="grad-sage-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF5F1"/>
+      <stop offset="100%" stop-color="#E1ECE6"/>
+    </linearGradient>
+    <linearGradient id="grad-warm-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="55%" stop-color="#F7F1E5"/>
+      <stop offset="100%" stop-color="#EDF4EE"/>
+    </linearGradient>
+    <linearGradient id="grad-apricot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0AA62"/>
+      <stop offset="100%" stop-color="#DC8638"/>
+    </linearGradient>
+    <linearGradient id="grad-honey-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E8"/>
+      <stop offset="100%" stop-color="#FAEDC2"/>
+    </linearGradient>
+    <linearGradient id="grad-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7EBF3"/>
+      <stop offset="65%" stop-color="#ECF4E9"/>
+      <stop offset="100%" stop-color="#E5F0DC"/>
+    </linearGradient>
+    <linearGradient id="grad-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0E1C8"/>
+      <stop offset="100%" stop-color="#E1C9A6"/>
+    </linearGradient>
+    <linearGradient id="grad-doc-banner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#365848"/>
+      <stop offset="65%" stop-color="#4F7A65"/>
+      <stop offset="100%" stop-color="#5D8770"/>
+    </linearGradient>
+    <pattern id="pat-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D4C9B8" opacity="0.55"/>
+    </pattern>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7A65"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#656F67"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B86E29"/>
+    </marker>
+    <marker id="arr-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A7FA5"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85E4B"/>
+    </marker>
+    <marker id="arr-success" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3D8B68"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+    .mono { font-family: Consolas, 'Cascadia Mono', 'SFMono-Regular', monospace; }
+  </style>
+  <rect x="0" y="0" width="1440" height="920" fill="#FBF8F3"/>
+  <g class="sans">
+<rect x="0" y="0" width="620" height="920" fill="url(#grad-sage)"/>
+<circle cx="90" cy="120" r="130" fill="#FFFFFF" opacity="0.06"/>
+<circle cx="560" cy="810" r="170" fill="#F2C96B" opacity="0.11"/>
+<g transform="translate(60,56) scale(1.200)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#E7F0EB" stroke="#D4E4DA" stroke-width="1"/>
+      <g transform="translate(20,18)">
+        <ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="0" cy="9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="-9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="-6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 -6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="-6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 -6.3 6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 6.3 6.3)" opacity="0.88"/>
+        <circle cx="0" cy="0" r="5.5" fill="#365848"/>
+        <circle cx="-1.6" cy="-1.5" r="1.4" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+      <path d="M20 27 L20 35" stroke="#4F7A65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
+      <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
+    </g>
+<text x="122" y="78" font-size="22" fill="#FFFFFF" font-weight="700">向日葵森林幼兒園</text>
+<text x="122" y="98" font-size="12.5" fill="#D4E4DA">親師聯絡簿與園務管理入口</text>
+<text x="60" y="188" font-size="34" fill="#FFFFFF" font-weight="700">每天的陽光與成長，</text>
+<text x="60" y="236" font-size="34" fill="#FFFFFF" font-weight="700">都在這裡安心交接。</text>
+<text x="60" y="282" font-size="14" fill="#DCE8E1">為保護幼生隱私，本系統不開放匿名自助註冊；</text>
+<text x="60" y="306" font-size="14" fill="#DCE8E1">家長帳號統一由園長後台建立並寄發邀請連結啟用。</text>
+<g transform="translate(60,356)">
+      <clipPath id="hero-60-356"><rect x="0" y="0" width="500" height="310" rx="24"/></clipPath>
+      <g clip-path="url(#hero-60-356)">
+        <g transform="scale(0.8621,0.7750)">
+          <rect x="0" y="0" width="580" height="400" fill="url(#grad-sky)"/>
+          <circle cx="472" cy="84" r="56" fill="#FCEAB5" opacity="0.55"/>
+          <circle cx="472" cy="84" r="36" fill="#F2C96B"/>
+          <g fill="#FFFFFF" opacity="0.88">
+            <path d="M68,94 Q68,78 86,78 Q92,62 114,66 Q132,62 138,78 Q154,80 152,96 Z"/>
+            <path d="M268,68 Q268,56 282,56 Q288,44 306,48 Q322,45 326,58 Q340,59 338,70 Z"/>
+          </g>
+          <path d="M-20,255 Q120,175 270,235 Q430,170 600,248 L600,400 L-20,400 Z" fill="#C9DFC7"/>
+          <path d="M-20,285 Q170,225 360,280 Q490,235 600,275 L600,400 L-20,400 Z" fill="#A9C9AA"/>
+          <g transform="translate(88,162)">
+            <rect x="-7" y="48" width="14" height="58" rx="6" fill="#9D7E63"/>
+            <circle cx="0" cy="28" r="38" fill="#5D8B6F"/>
+            <circle cx="-22" cy="40" r="24" fill="#73A181"/>
+            <circle cx="24" cy="36" r="26" fill="#4F7A65"/>
+            <circle cx="-10" cy="18" r="7" fill="#E69A50" opacity="0.8"/>
+            <circle cx="15" cy="28" r="6" fill="#F2C96B" opacity="0.9"/>
+          </g>
+          <g transform="translate(495,180)">
+            <rect x="-6" y="42" width="12" height="54" rx="5" fill="#9D7E63"/>
+            <ellipse cx="0" cy="20" rx="34" ry="42" fill="#709D7E"/>
+            <ellipse cx="-14" cy="28" rx="22" ry="26" fill="#85B190"/>
+          </g>
+          <g transform="translate(185,152)" filter="url(#shadow-sm)">
+            <rect x="18" y="64" width="212" height="106" rx="8" fill="#FFFDF8" stroke="#D2C7B5" stroke-width="2"/>
+            <rect x="6" y="160" width="236" height="12" rx="4" fill="#E0D3BE"/>
+            <polygon points="0,72 124,6 248,72" fill="#D98A54"/>
+            <polygon points="10,72 124,14 238,72" fill="#E69A50"/>
+            <rect x="166" y="16" width="24" height="34" rx="3" fill="#B86E29"/>
+            <rect x="102" y="106" width="44" height="64" rx="22" fill="#5A8670"/>
+            <circle cx="137" cy="140" r="3" fill="#F2C96B"/>
+            <rect x="40" y="92" width="44" height="38" rx="8" fill="#DCEAF2" stroke="#D2C7B5" stroke-width="3"/>
+            <line x1="62" y1="92" x2="62" y2="130" stroke="#FFFDF8" stroke-width="2.5"/>
+            <line x1="40" y1="111" x2="84" y2="111" stroke="#FFFDF8" stroke-width="2.5"/>
+            <rect x="164" y="92" width="44" height="38" rx="8" fill="#DCEAF2" stroke="#D2C7B5" stroke-width="3"/>
+            <line x1="186" y1="92" x2="186" y2="130" stroke="#FFFDF8" stroke-width="2.5"/>
+            <line x1="164" y1="111" x2="208" y2="111" stroke="#FFFDF8" stroke-width="2.5"/>
+            <circle cx="124" cy="56" r="16" fill="#FCF5DF" stroke="#E69A50" stroke-width="2.5"/>
+            <circle cx="124" cy="56" r="8" fill="#F2C96B"/>
+            <circle cx="124" cy="56" r="4" fill="#365848"/>
+          </g>
+          <path d="M-20,335 Q180,295 360,330 Q480,350 600,320 L600,400 L-20,400 Z" fill="#8FB893"/>
+          <path d="M276,322 Q305,346 270,382 Q245,400 220,400 L316,400 Q340,368 332,322 Z" fill="#F0E4CE"/>
+          <ellipse cx="294" cy="350" rx="18" ry="6" fill="#E3D3B7"/>
+          <ellipse cx="272" cy="376" rx="22" ry="7" fill="#E3D3B7"/>
+          <g transform="translate(154,322)">
+            <path d="M0,0 L0,32" stroke="#365848" stroke-width="4"/>
+            <circle cx="0" cy="-6" r="13" fill="#F2C96B"/>
+            <circle cx="0" cy="-6" r="6" fill="#365848"/>
+          </g>
+          <g transform="translate(128,332)">
+            <path d="M0,0 L0,26" stroke="#365848" stroke-width="3.5"/>
+            <circle cx="0" cy="-5" r="10" fill="#E69A50"/>
+            <circle cx="0" cy="-5" r="4.5" fill="#365848"/>
+          </g>
+          <g transform="translate(454,326)">
+            <path d="M0,0 L0,28" stroke="#365848" stroke-width="3.5"/>
+            <circle cx="0" cy="-5" r="11" fill="#F2C96B"/>
+            <circle cx="0" cy="-5" r="5" fill="#365848"/>
+          </g>
+          <g transform="translate(206,300)">
+            <circle cx="0" cy="-14" r="10" fill="#F6D5BE"/>
+            <path d="M-9,-18 Q0,-26 10,-16 Q4,-20 -9,-18" fill="#46382E"/>
+            <rect x="-8" y="-3" width="16" height="24" rx="7" fill="#E69A50"/>
+            <path d="M-8,2 L-17,12 M8,2 L17,-5" stroke="#F6D5BE" stroke-width="4" stroke-linecap="round"/>
+            <path d="M-4,21 L-6,35 M4,21 L7,35" stroke="#365848" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(390,308)">
+            <circle cx="0" cy="-14" r="9.5" fill="#EFC4A4"/>
+            <circle cx="-9" cy="-16" r="4" fill="#352C26"/>
+            <circle cx="9" cy="-16" r="4" fill="#352C26"/>
+            <rect x="-8" y="-3" width="16" height="22" rx="7" fill="#4F7A65"/>
+            <path d="M-8,2 L-16,-4 M8,2 L16,10" stroke="#EFC4A4" stroke-width="4" stroke-linecap="round"/>
+            <path d="M-4,19 L-5,33 M4,19 L6,33" stroke="#6E4B32" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+          <g fill="#FFFFFF" opacity="0.9">
+            <circle cx="72" cy="348" r="4"/><circle cx="88" cy="360" r="3.5"/><circle cx="516" cy="358" r="4"/>
+          </g>
+          <g fill="none" stroke="#365848" stroke-width="1.8" stroke-linecap="round" opacity="0.55">
+            <path d="M366,112 Q374,104 382,112 Q390,104 398,112"/>
+            <path d="M404,132 Q410,126 416,132 Q422,126 428,132"/>
+          </g>
+        </g>
+      </g>
+      <rect x="0" y="0" width="500" height="310" rx="24" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<rect x="60" y="696" width="500" height="152" rx="18" fill="#2B483B"/>
+<text x="84" y="728" font-size="13.5" fill="#F2C96B" font-weight="700">角色分流說明（統一登入 · 依角色導向）</text>
+<text x="84" y="756" font-size="12" fill="#DCE8E1">• 家長 (parent)：進入寶貝每日作息紀錄、確認簽名與即時對話</text>
+<text x="84" y="778" font-size="12" fill="#DCE8E1">• 老師 (teacher)：進入所屬班級工作台，編輯草稿/發布聯絡簿</text>
+<text x="84" y="800" font-size="12" fill="#DCE8E1">• 園長 (admin)：進入後台總覽，管理內容、預約、帳號與稽核</text>
+<text x="84" y="822" font-size="12" fill="#DCE8E1">• 訪客 (guest)：僅瀏覽官網公開資訊，或憑查詢碼查詢預約</text>
+<rect x="686" y="84" width="378" height="690" rx="22" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-lg)"/>
+<text x="718" y="128" font-size="22" fill="#365848" font-weight="700">歡迎回來 · 系統登入</text>
+<text x="718" y="154" font-size="12" fill="#656F67">請選擇身分並輸入帳號密碼（支援多角色帳號切換）</text>
+<rect x="718" y="176" width="314" height="42" rx="21" fill="#F4EFE6"/>
+<rect x="722" y="180" width="102" height="34" rx="17" fill="#4F7A65"/>
+<text x="773" y="202" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle">家長</text>
+<text x="875" y="202" font-size="13" fill="#656F67" font-weight="600" text-anchor="middle">老師</text>
+<text x="978" y="202" font-size="13" fill="#656F67" font-weight="600" text-anchor="middle">園長</text>
+<text x="718" y="250" font-size="12.5" fill="#2F3530" font-weight="600">電子郵件帳號 *</text>
+<rect x="715" y="255" width="320" height="50" rx="12" fill="none" stroke="#E7F0EB" stroke-width="3"/>
+<rect x="718" y="258" width="314" height="44" rx="10" fill="#FFFFFF" stroke="#4F7A65" stroke-width="1.8"/>
+<text x="730" y="284.5" font-size="13" fill="#2F3530">anqi.chen@example.com</text>
+<text x="718" y="334" font-size="12.5" fill="#2F3530" font-weight="600">登入密碼 *</text>
+<rect x="718" y="342" width="314" height="44" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="730" y="368.5" font-size="13" fill="#2F3530">••••••••••••</text>
+<rect x="718" y="404" width="16" height="16" rx="4" fill="#4F7A65"/>
+<path d="M 721.5 412.3 L 724.7 415.8 L 730.5 408.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="742" y="417" font-size="12" fill="#656F67">保持此裝置登入（Refresh Cookie）</text>
+<text x="1032" y="417" font-size="12" fill="#4F7A65" font-weight="600" text-anchor="end">忘記密碼？</text>
+<rect x="718" y="446" width="314" height="48" rx="24" fill="#4F7A65" filter="url(#shadow-xs)"/>
+<g transform="translate(817.6,462) scale(0.667)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+<text x="839.6" y="475.4" font-size="15" fill="#FFFFFF" font-weight="600">安全登入系統</text>
+<line x1="718" y1="520" x2="1032" y2="520" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<text x="875" y="514" font-size="11" fill="#8A948C" text-anchor="middle">第一次使用家長聯絡簿？</text>
+<rect x="718" y="540" width="314" height="44" rx="22" fill="#FDF1E3" stroke="#E69A50" stroke-width="1.2"/>
+<g transform="translate(787.8,554.2) scale(0.646)" fill="none" stroke="#B86E29" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></g>
+<text x="809.3" y="566.9" font-size="13.5" fill="#B86E29" font-weight="600">使用邀請碼啟用家長帳號</text>
+<rect x="718" y="608" width="314" height="114" rx="14" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<g transform="translate(734,624) scale(0.750)" fill="none" stroke="#4F7A65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z"/><path d="M9 12.2l2 2 4-4.2"/></g>
+<text x="760" y="638" font-size="12.5" fill="#365848" font-weight="700">隱私與安全防護設計</text>
+<text x="734" y="662" font-size="11" fill="#656F67">• JWT Access Token (15m) 僅存記憶體</text>
+<text x="734" y="682" font-size="11" fill="#656F67">• Refresh Token採 HttpOnly Secure Cookie</text>
+<text x="734" y="702" font-size="11" fill="#656F67">• 連續登入失敗 5 次將暫時鎖定帳號</text>
+<text x="875" y="754" font-size="12" fill="#4F7A65" font-weight="600" text-anchor="middle">← 返回向日葵森林幼兒園官網首頁</text>
+<rect x="1094" y="128" width="304" height="594" rx="20" fill="#FFFFFF" stroke="#E69A50" stroke-width="1.6" filter="url(#shadow-lg)"/>
+<rect x="1094" y="128" width="304" height="48" rx="20" fill="#FDF1E3"/>
+<rect x="1094" y="156" width="304" height="20" fill="#FDF1E3"/>
+<text x="1114" y="158" font-size="13.5" fill="#B86E29" font-weight="700">邀請碼啟用視窗（示意）</text>
+<text x="1114" y="206" font-size="18" fill="#2F3530" font-weight="700">家長帳號啟用</text>
+<text x="1114" y="230" font-size="11.5" fill="#656F67">請輸入園長提供的邀請連結代碼，</text>
+<text x="1114" y="248" font-size="11.5" fill="#656F67">驗證後即可設定專屬密碼。</text>
+<text x="1114" y="278" font-size="12.5" fill="#2F3530" font-weight="600">邀請代碼（72 小時內有效） *</text>
+<rect x="1114" y="286" width="264" height="42" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="1126" y="311.5" font-size="13" fill="#2F3530">INV-7H9K-2M4P</text>
+<rect x="1114" y="342" width="264" height="68" rx="12" fill="#E7F0EB"/>
+<text x="1128" y="364" font-size="11.5" fill="#365848" font-weight="700">✓ 已驗證邀請對象：陳安琪（媽媽）</text>
+<text x="1128" y="384" font-size="11" fill="#2F3530">綁定幼生：林小禾（向日葵班）</text>
+<text x="1128" y="400" font-size="11" fill="#2F3530">　　　　　林小滿（小雲朵班）</text>
+<text x="1114" y="434" font-size="12.5" fill="#2F3530" font-weight="600">設定新密碼 *</text>
+<rect x="1114" y="442" width="264" height="42" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="1126" y="467.5" font-size="13" fill="#8A948C">至少 8 碼含英數</text>
+<rect x="1114" y="516" width="264" height="42" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="1126" y="541.5" font-size="13" fill="#8A948C">再次輸入新密碼</text>
+<rect x="1114" y="576" width="16" height="16" rx="4" fill="#4F7A65"/>
+<path d="M 1117.5 584.3 L 1120.7 587.8 L 1126.5 580.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1138" y="589" font-size="11.5" fill="#656F67">同意遵守聯絡簿照片與隱私規範</text>
+<rect x="1114" y="612" width="264" height="44" rx="22" fill="#E69A50" filter="url(#shadow-xs)"/>
+<text x="1246" y="638.7" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">完成啟用並進入聯絡簿</text>
+<text x="1246" y="686" font-size="10.5" fill="#8A948C" text-anchor="middle">無法啟用？請聯繫班導或園長室重發</text>
+<text x="686" y="892" font-size="10.5" fill="#8A948C" class="mono">POST /api/v1/auth/login ｜ POST /api/v1/auth/invitations/accept ｜ 03-contact-book/contact-login.svg · 1440×920</text>
+  </g>
+</svg>

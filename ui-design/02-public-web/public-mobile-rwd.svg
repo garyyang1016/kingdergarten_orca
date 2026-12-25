@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="990" viewBox="0 0 1440 990" role="img" aria-label="手機端 RWD 設計稿">
+  <title>手機端 RWD 設計稿</title>
+  <desc>首頁、預約參觀、行事曆清單 390px 手機版並排預覽</desc>
+
+  <defs>
+    <filter id="shadow-xs" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#2F3530" flood-opacity="0.06"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#2F3530" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadow-md" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#2F3530" flood-opacity="0.10"/>
+    </filter>
+    <filter id="shadow-lg" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="26" flood-color="#2F3530" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="grad-sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B8972"/>
+      <stop offset="100%" stop-color="#365848"/>
+    </linearGradient>
+    <linearGradient id="grad-sage-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF5F1"/>
+      <stop offset="100%" stop-color="#E1ECE6"/>
+    </linearGradient>
+    <linearGradient id="grad-warm-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="55%" stop-color="#F7F1E5"/>
+      <stop offset="100%" stop-color="#EDF4EE"/>
+    </linearGradient>
+    <linearGradient id="grad-apricot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0AA62"/>
+      <stop offset="100%" stop-color="#DC8638"/>
+    </linearGradient>
+    <linearGradient id="grad-honey-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E8"/>
+      <stop offset="100%" stop-color="#FAEDC2"/>
+    </linearGradient>
+    <linearGradient id="grad-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7EBF3"/>
+      <stop offset="65%" stop-color="#ECF4E9"/>
+      <stop offset="100%" stop-color="#E5F0DC"/>
+    </linearGradient>
+    <linearGradient id="grad-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0E1C8"/>
+      <stop offset="100%" stop-color="#E1C9A6"/>
+    </linearGradient>
+    <linearGradient id="grad-doc-banner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#365848"/>
+      <stop offset="65%" stop-color="#4F7A65"/>
+      <stop offset="100%" stop-color="#5D8770"/>
+    </linearGradient>
+    <pattern id="pat-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D4C9B8" opacity="0.55"/>
+    </pattern>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7A65"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#656F67"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B86E29"/>
+    </marker>
+    <marker id="arr-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A7FA5"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85E4B"/>
+    </marker>
+    <marker id="arr-success" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3D8B68"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+    .mono { font-family: Consolas, 'Cascadia Mono', 'SFMono-Regular', monospace; }
+  </style>
+  <rect x="0" y="0" width="1440" height="990" fill="#FBF8F3"/>
+  <g class="sans">
+<rect x="0" y="0" width="1440" height="104" fill="url(#grad-doc-banner)"/>
+<circle cx="1330" cy="14" r="96" fill="#FFFFFF" opacity="0.05"/>
+<circle cx="1400" cy="88" r="62" fill="#F2C96B" opacity="0.14"/>
+<g transform="translate(40,30) scale(1.100)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#E7F0EB" stroke="#D4E4DA" stroke-width="1"/>
+      <g transform="translate(20,18)">
+        <ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="0" cy="9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="-9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="-6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 -6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="-6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 -6.3 6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 6.3 6.3)" opacity="0.88"/>
+        <circle cx="0" cy="0" r="5.5" fill="#365848"/>
+        <circle cx="-1.6" cy="-1.5" r="1.4" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+      <path d="M20 27 L20 35" stroke="#4F7A65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
+      <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
+    </g>
+<text x="100" y="44" font-size="24" fill="#FFFFFF" font-weight="700">手機端 RWD 設計稿 Mobile Responsive Views（390px 基準）</text>
+<text x="100" y="72" font-size="13.5" fill="#DCE8E1">展示首頁、預約參觀、行事曆清單於行動裝置的折疊選單、單欄流式排版與 ≥ 44px 觸控尺寸</text>
+<rect x="1296.2" y="38" width="103.8" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1308.2" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">Phase 1 · v1.0</text>
+<rect x="1179.2" y="38" width="107.0" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1191.2" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">觸控友善 ≥44px</text>
+<rect x="1072.9" y="38" width="96.2" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1084.9" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">390×780 視口</text>
+<rect x="82" y="140" width="390" height="770" rx="38" fill="#2F3530" filter="url(#shadow-md)"/>
+<rect x="90" y="148" width="374" height="754" rx="30" fill="#FBF8F3"/>
+<rect x="229" y="156" width="96" height="18" rx="9" fill="#2F3530"/>
+<text x="116" y="169" font-size="11" fill="#2F3530" font-weight="700">09:41</text>
+<g transform="translate(414,158) scale(0.583)" fill="none" stroke="#2F3530" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0M6 12.5a9.5 9.5 0 0 1 12 0M9.5 16a4.5 4.5 0 0 1 5 0"/><circle cx="12" cy="19" r="1"/></g>
+<rect x="434" y="161" width="18" height="9" rx="2" fill="none" stroke="#2F3530" stroke-width="1.2"/>
+<rect x="436" y="163" width="12" height="5" rx="1" fill="#3D8B68"/>
+<text x="277" y="938" font-size="13" fill="#656F67" font-weight="600" text-anchor="middle">首頁 RWD（/ · 漢堡選單＋單欄卡片）</text>
+<rect x="94" y="180" width="366" height="52" fill="#FFFFFF"/>
+<g transform="translate(106,190) scale(0.800)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#E7F0EB" stroke="#D4E4DA" stroke-width="1"/>
+      <g transform="translate(20,18)">
+        <ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="0" cy="9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="-9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="-6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 -6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="-6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 -6.3 6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 6.3 6.3)" opacity="0.88"/>
+        <circle cx="0" cy="0" r="5.5" fill="#365848"/>
+        <circle cx="-1.6" cy="-1.5" r="1.4" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+      <path d="M20 27 L20 35" stroke="#4F7A65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
+      <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
+    </g>
+<text x="146" y="212" font-size="14.5" fill="#365848" font-weight="700">向日葵森林幼兒園</text>
+<g transform="translate(422,194) scale(1.000)" fill="none" stroke="#2F3530" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></g>
+<line x1="94" y1="232" x2="460" y2="232" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(106,244)">
+      <clipPath id="hero-106-244"><rect x="0" y="0" width="342" height="176" rx="24"/></clipPath>
+      <g clip-path="url(#hero-106-244)">
+        <g transform="scale(0.5897,0.4400)">
+          <rect x="0" y="0" width="580" height="400" fill="url(#grad-sky)"/>
+          <circle cx="472" cy="84" r="56" fill="#FCEAB5" opacity="0.55"/>
+          <circle cx="472" cy="84" r="36" fill="#F2C96B"/>
+          <g fill="#FFFFFF" opacity="0.88">
+            <path d="M68,94 Q68,78 86,78 Q92,62 114,66 Q132,62 138,78 Q154,80 152,96 Z"/>
+            <path d="M268,68 Q268,56 282,56 Q288,44 306,48 Q322,45 326,58 Q340,59 338,70 Z"/>
+          </g>
+          <path d="M-20,255 Q120,175 270,235 Q430,170 600,248 L600,400 L-20,400 Z" fill="#C9DFC7"/>
+          <path d="M-20,285 Q170,225 360,280 Q490,235 600,275 L600,400 L-20,400 Z" fill="#A9C9AA"/>
+          <g transform="translate(88,162)">
+            <rect x="-7" y="48" width="14" height="58" rx="6" fill="#9D7E63"/>
+            <circle cx="0" cy="28" r="38" fill="#5D8B6F"/>
+            <circle cx="-22" cy="40" r="24" fill="#73A181"/>
+            <circle cx="24" cy="36" r="26" fill="#4F7A65"/>
+            <circle cx="-10" cy="18" r="7" fill="#E69A50" opacity="0.8"/>
+            <circle cx="15" cy="28" r="6" fill="#F2C96B" opacity="0.9"/>
+          </g>
+          <g transform="translate(495,180)">
+            <rect x="-6" y="42" width="12" height="54" rx="5" fill="#9D7E63"/>
+            <ellipse cx="0" cy="20" rx="34" ry="42" fill="#709D7E"/>
+            <ellipse cx="-14" cy="28" rx="22" ry="26" fill="#85B190"/>
+          </g>
+          <g transform="translate(185,152)" filter="url(#shadow-sm)">
+            <rect x="18" y="64" width="212" height="106" rx="8" fill="#FFFDF8" stroke="#D2C7B5" stroke-width="2"/>
+            <rect x="6" y="160" width="236" height="12" rx="4" fill="#E0D3BE"/>
+            <polygon points="0,72 124,6 248,72" fill="#D98A54"/>
+            <polygon points="10,72 124,14 238,72" fill="#E69A50"/>
+            <rect x="166" y="16" width="24" height="34" rx="3" fill="#B86E29"/>
+            <rect x="102" y="106" width="44" height="64" rx="22" fill="#5A8670"/>
+            <circle cx="137" cy="140" r="3" fill="#F2C96B"/>
+            <rect x="40" y="92" width="44" height="38" rx="8" fill="#DCEAF2" stroke="#D2C7B5" stroke-width="3"/>
+            <line x1="62" y1="92" x2="62" y2="130" stroke="#FFFDF8" stroke-width="2.5"/>
+            <line x1="40" y1="111" x2="84" y2="111" stroke="#FFFDF8" stroke-width="2.5"/>
+            <rect x="164" y="92" width="44" height="38" rx="8" fill="#DCEAF2" stroke="#D2C7B5" stroke-width="3"/>
+            <line x1="186" y1="92" x2="186" y2="130" stroke="#FFFDF8" stroke-width="2.5"/>
+            <line x1="164" y1="111" x2="208" y2="111" stroke="#FFFDF8" stroke-width="2.5"/>
+            <circle cx="124" cy="56" r="16" fill="#FCF5DF" stroke="#E69A50" stroke-width="2.5"/>
+            <circle cx="124" cy="56" r="8" fill="#F2C96B"/>
+            <circle cx="124" cy="56" r="4" fill="#365848"/>
+          </g>
+          <path d="M-20,335 Q180,295 360,330 Q480,350 600,320 L600,400 L-20,400 Z" fill="#8FB893"/>
+          <path d="M276,322 Q305,346 270,382 Q245,400 220,400 L316,400 Q340,368 332,322 Z" fill="#F0E4CE"/>
+          <ellipse cx="294" cy="350" rx="18" ry="6" fill="#E3D3B7"/>
+          <ellipse cx="272" cy="376" rx="22" ry="7" fill="#E3D3B7"/>
+          <g transform="translate(154,322)">
+            <path d="M0,0 L0,32" stroke="#365848" stroke-width="4"/>
+            <circle cx="0" cy="-6" r="13" fill="#F2C96B"/>
+            <circle cx="0" cy="-6" r="6" fill="#365848"/>
+          </g>
+          <g transform="translate(128,332)">
+            <path d="M0,0 L0,26" stroke="#365848" stroke-width="3.5"/>
+            <circle cx="0" cy="-5" r="10" fill="#E69A50"/>
+            <circle cx="0" cy="-5" r="4.5" fill="#365848"/>
+          </g>
+          <g transform="translate(454,326)">
+            <path d="M0,0 L0,28" stroke="#365848" stroke-width="3.5"/>
+            <circle cx="0" cy="-5" r="11" fill="#F2C96B"/>
+            <circle cx="0" cy="-5" r="5" fill="#365848"/>
+          </g>
+          <g transform="translate(206,300)">
+            <circle cx="0" cy="-14" r="10" fill="#F6D5BE"/>
+            <path d="M-9,-18 Q0,-26 10,-16 Q4,-20 -9,-18" fill="#46382E"/>
+            <rect x="-8" y="-3" width="16" height="24" rx="7" fill="#E69A50"/>
+            <path d="M-8,2 L-17,12 M8,2 L17,-5" stroke="#F6D5BE" stroke-width="4" stroke-linecap="round"/>
+            <path d="M-4,21 L-6,35 M4,21 L7,35" stroke="#365848" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(390,308)">
+            <circle cx="0" cy="-14" r="9.5" fill="#EFC4A4"/>
+            <circle cx="-9" cy="-16" r="4" fill="#352C26"/>
+            <circle cx="9" cy="-16" r="4" fill="#352C26"/>
+            <rect x="-8" y="-3" width="16" height="22" rx="7" fill="#4F7A65"/>
+            <path d="M-8,2 L-16,-4 M8,2 L16,10" stroke="#EFC4A4" stroke-width="4" stroke-linecap="round"/>
+            <path d="M-4,19 L-5,33 M4,19 L6,33" stroke="#6E4B32" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+          <g fill="#FFFFFF" opacity="0.9">
+            <circle cx="72" cy="348" r="4"/><circle cx="88" cy="360" r="3.5"/><circle cx="516" cy="358" r="4"/>
+          </g>
+          <g fill="none" stroke="#365848" stroke-width="1.8" stroke-linecap="round" opacity="0.55">
+            <path d="M366,112 Q374,104 382,112 Q390,104 398,112"/>
+            <path d="M404,132 Q410,126 416,132 Q422,126 428,132"/>
+          </g>
+        </g>
+      </g>
+      <rect x="0" y="0" width="342" height="176" rx="24" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+    </g>
+<text x="108" y="452" font-size="20" fill="#365848" font-weight="700">在陽光與森林裡，溫柔長大</text>
+<text x="108" y="476" font-size="12.5" fill="#656F67">結合自然探索與即時親師聯絡簿的幼兒園。</text>
+<rect x="108" y="492" width="338" height="46" rx="23" fill="#4F7A65" filter="url(#shadow-xs)"/>
+<g transform="translate(222.7,507) scale(0.667)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1"/><circle cx="12" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></g>
+<text x="244.7" y="520.0" font-size="14" fill="#FFFFFF" font-weight="600">立即預約參觀</text>
+<rect x="108" y="554" width="164" height="66" rx="14" fill="#E7F0EB"/>
+<g transform="translate(122,575) scale(0.917)" fill="none" stroke="#365848" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8 7.5h7M8 11h5"/></g>
+<text x="152" y="592" font-size="13.5" fill="#2F3530" font-weight="700">教學方針</text>
+<rect x="282" y="554" width="164" height="66" rx="14" fill="#FDF1E3"/>
+<g transform="translate(296,575) scale(0.917)" fill="none" stroke="#B86E29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.5 5 5.3"/></g>
+<text x="326" y="592" font-size="13.5" fill="#2F3530" font-weight="700">師資介紹</text>
+<rect x="108" y="632" width="164" height="66" rx="14" fill="#FCF5DF"/>
+<g transform="translate(122,653) scale(0.917)" fill="none" stroke="#A87718" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 9 13 4 20 4c0 7-5 15-15 15z"/><path d="M5 19l9-9"/></g>
+<text x="152" y="670" font-size="13.5" fill="#2F3530" font-weight="700">環境資源</text>
+<rect x="282" y="632" width="164" height="66" rx="14" fill="#E6F0F7"/>
+<g transform="translate(296,653) scale(0.917)" fill="none" stroke="#4A7FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1"/><circle cx="12" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></g>
+<text x="326" y="670" font-size="13.5" fill="#2F3530" font-weight="700">公告行事曆</text>
+<rect x="108" y="718" width="338" height="92" rx="14" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="120" y="730" width="61.2" height="20" rx="10" fill="#FCF5DF"/>
+<text x="130" y="743.5" font-size="10" fill="#A87718" font-weight="600">置頂公告</text>
+<text x="120" y="772" font-size="14" fill="#2F3530" font-weight="700">115 春季新生參觀開放預約</text>
+<text x="120" y="794" font-size="11.5" fill="#656F67">週三/五/六固定場次 · 點此看詳情 →</text>
+<rect x="94" y="834" width="366" height="62" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1"/>
+<g transform="translate(128.8,846) scale(0.917)" fill="none" stroke="#365848" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></g>
+<text x="139.8" y="882" font-size="10.5" fill="#365848" font-weight="700" text-anchor="middle">首頁</text>
+<g transform="translate(220.2,846) scale(0.917)" fill="none" stroke="#8A948C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M19 6a8 8 0 0 1 0 12"/></g>
+<text x="231.2" y="882" font-size="10.5" fill="#8A948C" text-anchor="middle">公告</text>
+<g transform="translate(311.8,846) scale(0.917)" fill="none" stroke="#8A948C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1"/><circle cx="12" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></g>
+<text x="322.8" y="882" font-size="10.5" fill="#8A948C" text-anchor="middle">行事曆</text>
+<g transform="translate(403.2,846) scale(0.917)" fill="none" stroke="#8A948C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+<text x="414.2" y="882" font-size="10.5" fill="#8A948C" text-anchor="middle">聯絡簿</text>
+<rect x="525" y="140" width="390" height="770" rx="38" fill="#2F3530" filter="url(#shadow-md)"/>
+<rect x="533" y="148" width="374" height="754" rx="30" fill="#FBF8F3"/>
+<rect x="672" y="156" width="96" height="18" rx="9" fill="#2F3530"/>
+<text x="559" y="169" font-size="11" fill="#2F3530" font-weight="700">09:41</text>
+<g transform="translate(857,158) scale(0.583)" fill="none" stroke="#2F3530" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0M6 12.5a9.5 9.5 0 0 1 12 0M9.5 16a4.5 4.5 0 0 1 5 0"/><circle cx="12" cy="19" r="1"/></g>
+<rect x="877" y="161" width="18" height="9" rx="2" fill="none" stroke="#2F3530" stroke-width="1.2"/>
+<rect x="879" y="163" width="12" height="5" rx="1" fill="#3D8B68"/>
+<text x="720" y="938" font-size="13" fill="#656F67" font-weight="600" text-anchor="middle">預約參觀 RWD（/tour-booking）</text>
+<rect x="537" y="180" width="366" height="52" fill="#FFFFFF"/>
+<g transform="translate(549,195) scale(0.917)" fill="none" stroke="#2F3530" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g>
+<text x="720" y="212" font-size="15.5" fill="#365848" font-weight="700" text-anchor="middle">預約參觀</text>
+<line x1="537" y1="232" x2="903" y2="232" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<text x="553" y="258" font-size="12.5" fill="#365848" font-weight="700">步驟 1/2 · 選擇參觀場次</text>
+<rect x="553" y="268" width="334" height="6" rx="3" fill="#EFE8DB"/>
+<rect x="553" y="268" width="167" height="6" rx="3" fill="#4F7A65"/>
+<rect x="551" y="288" width="338" height="52" rx="12" fill="#E7F0EB" stroke="#4F7A65" stroke-width="1.8"/>
+<text x="565" y="312" font-size="13" fill="#2F3530" font-weight="700">12/30（三）10:00–11:00</text>
+<text x="565" y="330" font-size="11" fill="#365848">剩 3 組 · 已選取</text>
+<g transform="translate(857,304) scale(0.833)" fill="none" stroke="#4F7A65" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+<rect x="551" y="350" width="338" height="52" rx="12" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1"/>
+<text x="565" y="374" font-size="13" fill="#2F3530" font-weight="700">01/02（六）09:30–10:30</text>
+<text x="565" y="392" font-size="11" fill="#656F67">剩 6 組 · 開放</text>
+<rect x="551" y="412" width="338" height="52" rx="12" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1"/>
+<text x="565" y="436" font-size="13" fill="#2F3530" font-weight="700">01/06（三）14:00–15:00</text>
+<text x="565" y="454" font-size="11" fill="#656F67">僅剩 1 組</text>
+<text x="553" y="498" font-size="12.5" fill="#365848" font-weight="700">步驟 2/2 · 家庭資料</text>
+<text x="551" y="518" font-size="12.5" fill="#2F3530" font-weight="600">家長姓名 *</text>
+<rect x="551" y="526" width="338" height="44" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="563" y="552.5" font-size="13" fill="#2F3530">陳安琪</text>
+<text x="551" y="588" font-size="12.5" fill="#2F3530" font-weight="600">聯絡手機 *</text>
+<rect x="551" y="596" width="338" height="44" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="563" y="622.5" font-size="13" fill="#2F3530">0912-345-678</text>
+<text x="551" y="658" font-size="12.5" fill="#2F3530" font-weight="600">幼兒姓名 *</text>
+<rect x="551" y="666" width="338" height="44" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="563" y="692.5" font-size="13" fill="#2F3530">林小禾（小班適齡）</text>
+<text x="551" y="728" font-size="12.5" fill="#2F3530" font-weight="600">同行人數</text>
+<rect x="551" y="736" width="338" height="44" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="563" y="762.5" font-size="13" fill="#2F3530">2 大 1 小</text>
+<g transform="translate(861,750) scale(0.667)" fill="none" stroke="#656F67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></g>
+<rect x="537" y="820" width="366" height="76" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="551" y="836" width="338" height="46" rx="23" fill="#4F7A65" filter="url(#shadow-xs)"/>
+<text x="720" y="864.0" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">送出預約並取得查詢碼</text>
+<rect x="968" y="140" width="390" height="770" rx="38" fill="#2F3530" filter="url(#shadow-md)"/>
+<rect x="976" y="148" width="374" height="754" rx="30" fill="#FBF8F3"/>
+<rect x="1115" y="156" width="96" height="18" rx="9" fill="#2F3530"/>
+<text x="1002" y="169" font-size="11" fill="#2F3530" font-weight="700">09:41</text>
+<g transform="translate(1300,158) scale(0.583)" fill="none" stroke="#2F3530" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0M6 12.5a9.5 9.5 0 0 1 12 0M9.5 16a4.5 4.5 0 0 1 5 0"/><circle cx="12" cy="19" r="1"/></g>
+<rect x="1320" y="161" width="18" height="9" rx="2" fill="none" stroke="#2F3530" stroke-width="1.2"/>
+<rect x="1322" y="163" width="12" height="5" rx="1" fill="#3D8B68"/>
+<text x="1163" y="938" font-size="13" fill="#656F67" font-weight="600" text-anchor="middle">行事曆清單 RWD（/calendar?view=list）</text>
+<rect x="980" y="180" width="366" height="52" fill="#FFFFFF"/>
+<text x="996" y="212" font-size="15.5" fill="#365848" font-weight="700">行事曆 · 2026 年 12 月</text>
+<g transform="translate(1308,195) scale(0.875)" fill="none" stroke="#2F3530" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></g>
+<line x1="980" y1="232" x2="1346" y2="232" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<rect x="994" y="246" width="338" height="38" rx="19" fill="#F4EFE6"/>
+<text x="1054" y="270" font-size="13" fill="#656F67" text-anchor="middle">月</text>
+<text x="1163" y="270" font-size="13" fill="#656F67" text-anchor="middle">週</text>
+<rect x="1218" y="250" width="110" height="30" rx="15" fill="#4F7A65"/>
+<text x="1273" y="270" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle">清單</text>
+<rect x="994" y="298" width="43.7" height="28" rx="14" fill="#E7F0EB"/>
+<text x="1004" y="316.0" font-size="11.5" fill="#365848" font-weight="600">全部</text>
+<rect x="1045.7" y="298" width="43.7" height="28" rx="14" fill="#FDF1E3"/>
+<text x="1055.7" y="316.0" font-size="11.5" fill="#B86E29" font-weight="600">參觀</text>
+<rect x="1097.4" y="298" width="43.7" height="28" rx="14" fill="#FCF5DF"/>
+<text x="1107.4" y="316.0" font-size="11.5" fill="#A87718" font-weight="600">節慶</text>
+<rect x="1149.1" y="298" width="43.7" height="28" rx="14" fill="#F9E8E5"/>
+<text x="1159.1" y="316.0" font-size="11.5" fill="#C85E4B" font-weight="600">停課</text>
+<rect x="994" y="342" width="338" height="110" rx="14" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-xs)"/>
+<rect x="1006" y="356" width="54" height="52" rx="12" fill="#F9E8E5"/>
+<text x="1033" y="379" font-size="13" fill="#C85E4B" font-weight="700" text-anchor="middle">12/25</text>
+<text x="1033" y="397" font-size="10.5" fill="#C85E4B" text-anchor="middle">五</text>
+<text x="1072" y="374" font-size="13.5" fill="#2F3530" font-weight="700">行憲紀念日全園停課</text>
+<text x="1072" y="394" font-size="11" fill="#656F67">當日不提供托育服務</text>
+<rect x="994" y="466" width="338" height="110" rx="14" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-xs)"/>
+<rect x="1006" y="480" width="54" height="52" rx="12" fill="#FCF5DF"/>
+<text x="1033" y="503" font-size="13" fill="#A87718" font-weight="700" text-anchor="middle">12/26</text>
+<text x="1033" y="521" font-size="10.5" fill="#A87718" text-anchor="middle">六</text>
+<text x="1072" y="498" font-size="13.5" fill="#2F3530" font-weight="700">冬至湯圓親子共學日</text>
+<text x="1072" y="518" font-size="11" fill="#656F67">09:30–11:30 · 全園草坪</text>
+<rect x="1072" y="532" width="126" height="28" rx="14" fill="#E7F0EB"/>
+<text x="1135" y="550" font-size="11" fill="#365848" font-weight="700" text-anchor="middle">查看關聯公告</text>
+<rect x="994" y="590" width="338" height="110" rx="14" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-xs)"/>
+<rect x="1006" y="604" width="54" height="52" rx="12" fill="#FDF1E3"/>
+<text x="1033" y="627" font-size="13" fill="#B86E29" font-weight="700" text-anchor="middle">12/30</text>
+<text x="1033" y="645" font-size="10.5" fill="#B86E29" text-anchor="middle">三</text>
+<text x="1072" y="622" font-size="13.5" fill="#2F3530" font-weight="700">校園開放參觀日（剩 3）</text>
+<text x="1072" y="642" font-size="11" fill="#656F67">10:00–11:00 · 教學大樓</text>
+<rect x="1072" y="656" width="126" height="28" rx="14" fill="#FDF1E3"/>
+<text x="1135" y="674" font-size="11" fill="#B86E29" font-weight="700" text-anchor="middle">立即預約場次</text>
+<rect x="994" y="714" width="338" height="110" rx="14" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-xs)"/>
+<rect x="1006" y="728" width="54" height="52" rx="12" fill="#E6F0F7"/>
+<text x="1033" y="751" font-size="13" fill="#4A7FA5" font-weight="700" text-anchor="middle">01/09</text>
+<text x="1033" y="769" font-size="10.5" fill="#4A7FA5" text-anchor="middle">六</text>
+<text x="1072" y="746" font-size="13.5" fill="#2F3530" font-weight="700">親職講座：陪孩子談情緒</text>
+<text x="1072" y="766" font-size="11" fill="#656F67">10:00–12:00 · 繪本閱覽室</text>
+<rect x="1072" y="780" width="126" height="28" rx="14" fill="#E7F0EB"/>
+<text x="1135" y="798" font-size="11" fill="#365848" font-weight="700" text-anchor="middle">查看關聯公告</text>
+<rect x="980" y="834" width="366" height="62" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1"/>
+<g transform="translate(1014.8,846) scale(0.917)" fill="none" stroke="#8A948C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></g>
+<text x="1025.8" y="882" font-size="10.5" fill="#8A948C" text-anchor="middle">首頁</text>
+<g transform="translate(1106.2,846) scale(0.917)" fill="none" stroke="#8A948C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M19 6a8 8 0 0 1 0 12"/></g>
+<text x="1117.2" y="882" font-size="10.5" fill="#8A948C" text-anchor="middle">公告</text>
+<g transform="translate(1197.8,846) scale(0.917)" fill="none" stroke="#365848" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1"/><circle cx="12" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></g>
+<text x="1208.8" y="882" font-size="10.5" fill="#365848" font-weight="700" text-anchor="middle">行事曆</text>
+<g transform="translate(1289.2,846) scale(0.917)" fill="none" stroke="#8A948C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+<text x="1300.2" y="882" font-size="10.5" fill="#8A948C" text-anchor="middle">聯絡簿</text>
+<text x="48" y="966" font-size="11.5" fill="#656F67">設計原則：手機端所有主要按鈕高度 44–48px，欄位標籤固定上方，避免雙欄擁擠並優先顯示清單檢視。</text>
+<text x="1392" y="966" font-size="11" fill="#8A948C" text-anchor="end" class="mono">02-public-web/public-mobile-rwd.svg · 1440×990</text>
+  </g>
+</svg>

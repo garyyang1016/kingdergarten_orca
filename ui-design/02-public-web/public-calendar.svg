@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1480" viewBox="0 0 1440 1480" role="img" aria-label="行事曆頁">
+  <title>行事曆頁</title>
+  <desc>月/週/清單三檢視切換、活動圖例、詳情Drawer與公告/參觀連動</desc>
+
+  <defs>
+    <filter id="shadow-xs" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#2F3530" flood-opacity="0.06"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#2F3530" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadow-md" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#2F3530" flood-opacity="0.10"/>
+    </filter>
+    <filter id="shadow-lg" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="26" flood-color="#2F3530" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="grad-sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B8972"/>
+      <stop offset="100%" stop-color="#365848"/>
+    </linearGradient>
+    <linearGradient id="grad-sage-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF5F1"/>
+      <stop offset="100%" stop-color="#E1ECE6"/>
+    </linearGradient>
+    <linearGradient id="grad-warm-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="55%" stop-color="#F7F1E5"/>
+      <stop offset="100%" stop-color="#EDF4EE"/>
+    </linearGradient>
+    <linearGradient id="grad-apricot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0AA62"/>
+      <stop offset="100%" stop-color="#DC8638"/>
+    </linearGradient>
+    <linearGradient id="grad-honey-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E8"/>
+      <stop offset="100%" stop-color="#FAEDC2"/>
+    </linearGradient>
+    <linearGradient id="grad-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7EBF3"/>
+      <stop offset="65%" stop-color="#ECF4E9"/>
+      <stop offset="100%" stop-color="#E5F0DC"/>
+    </linearGradient>
+    <linearGradient id="grad-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0E1C8"/>
+      <stop offset="100%" stop-color="#E1C9A6"/>
+    </linearGradient>
+    <linearGradient id="grad-doc-banner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#365848"/>
+      <stop offset="65%" stop-color="#4F7A65"/>
+      <stop offset="100%" stop-color="#5D8770"/>
+    </linearGradient>
+    <pattern id="pat-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D4C9B8" opacity="0.55"/>
+    </pattern>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7A65"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#656F67"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B86E29"/>
+    </marker>
+    <marker id="arr-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A7FA5"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85E4B"/>
+    </marker>
+    <marker id="arr-success" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3D8B68"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+    .mono { font-family: Consolas, 'Cascadia Mono', 'SFMono-Regular', monospace; }
+  </style>
+  <rect x="0" y="0" width="1440" height="1480" fill="#FBF8F3"/>
+  <g class="sans">
+<rect x="0" y="0" width="1440" height="78" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1"/>
+<line x1="0" y1="78" x2="1440" y2="78" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(80,19) scale(1.000)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#E7F0EB" stroke="#D4E4DA" stroke-width="1"/>
+      <g transform="translate(20,18)">
+        <ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="0" cy="9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="-9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="-6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 -6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="-6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 -6.3 6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 6.3 6.3)" opacity="0.88"/>
+        <circle cx="0" cy="0" r="5.5" fill="#365848"/>
+        <circle cx="-1.6" cy="-1.5" r="1.4" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+      <path d="M20 27 L20 35" stroke="#4F7A65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
+      <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
+    </g>
+<text x="132" y="37" font-size="18" fill="#365848" font-weight="700">向日葵森林幼兒園</text>
+<text x="132" y="55" font-size="9.5" fill="#656F67" letter-spacing="0.8">SUNLIT FOREST KINDERGARTEN</text>
+<text x="510.8" y="44" font-size="14" fill="#2F3530" font-weight="500" text-anchor="middle">教學方針</text>
+<text x="606.5" y="44" font-size="14" fill="#2F3530" font-weight="500" text-anchor="middle">師資介紹</text>
+<text x="702.2" y="44" font-size="14" fill="#2F3530" font-weight="500" text-anchor="middle">環境資源</text>
+<text x="797.9" y="44" font-size="14" fill="#2F3530" font-weight="500" text-anchor="middle">公告消息</text>
+<rect x="850.7" y="21" width="71.3" height="36" rx="18" fill="#E7F0EB"/>
+<text x="886.4" y="44" font-size="14" fill="#365848" font-weight="700" text-anchor="middle">行事曆</text>
+<text x="974.8" y="44" font-size="14" fill="#2F3530" font-weight="500" text-anchor="middle">預約參觀</text>
+<rect x="1160" y="19" width="114" height="40" rx="20" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<g transform="translate(1173.0,31.5) scale(0.625)" fill="none" stroke="#2F3530" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+<text x="1194.0" y="43.7" font-size="13" fill="#2F3530" font-weight="600">聯絡簿登入</text>
+<rect x="1284" y="19" width="76" height="40" rx="20" fill="#4F7A65" filter="url(#shadow-xs)"/>
+<text x="1322" y="43.7" font-size="13" fill="#FFFFFF" font-weight="600" text-anchor="middle">預約</text>
+<rect x="0" y="78" width="1440" height="122" fill="url(#grad-warm-hero)"/>
+<text x="80" y="134" font-size="32" fill="#365848" font-weight="700">學期行事曆</text>
+<text x="80" y="168" font-size="14" fill="#656F67">支援月／週／清單三種檢視，並直接連動園務公告與預約參觀時段。</text>
+<rect x="80" y="226" width="40" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="100" y="251.5" font-size="18" fill="#2F3530" font-weight="600" text-anchor="middle">‹</text>
+<text x="136" y="252" font-size="22" fill="#2F3530" font-weight="700">2026 年 12 月</text>
+<rect x="296" y="226" width="40" height="38" rx="10" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2"/>
+<text x="316" y="251.5" font-size="18" fill="#2F3530" font-weight="600" text-anchor="middle">›</text>
+<rect x="350" y="226" width="66" height="38" rx="10" fill="#E7F0EB"/>
+<text x="383" y="249.5" font-size="12.5" fill="#365848" font-weight="600" text-anchor="middle">今天</text>
+<rect x="1110" y="224" width="250" height="42" rx="21" fill="#F4EFE6" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="1114" y="228" width="80" height="34" rx="17" fill="#4F7A65"/>
+<text x="1154" y="250" font-size="12.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">月檢視</text>
+<text x="1235" y="250" font-size="12.5" fill="#656F67" font-weight="600" text-anchor="middle">週檢視</text>
+<text x="1315" y="250" font-size="12.5" fill="#656F67" font-weight="600" text-anchor="middle">清單檢視</text>
+<rect x="80" y="282" width="67.4" height="26" rx="13" fill="#E7F0EB"/>
+<text x="90" y="299.0" font-size="11.5" fill="#365848" font-weight="600">全園活動</text>
+<rect x="157.4" y="282" width="67.4" height="26" rx="13" fill="#FCF5DF"/>
+<text x="167.4" y="299.0" font-size="11.5" fill="#A87718" font-weight="600">節慶慶典</text>
+<rect x="234.8" y="282" width="79.2" height="26" rx="13" fill="#F9E8E5"/>
+<text x="244.8" y="299.0" font-size="11.5" fill="#C85E4B" font-weight="600">停課／休園</text>
+<rect x="324.0" y="282" width="67.4" height="26" rx="13" fill="#E6F0F7"/>
+<text x="334.0" y="299.0" font-size="11.5" fill="#4A7FA5" font-weight="600">親職講座</text>
+<rect x="401.4" y="282" width="67.4" height="26" rx="13" fill="#FDF1E3"/>
+<text x="411.4" y="299.0" font-size="11.5" fill="#B86E29" font-weight="600">參觀場次</text>
+<rect x="80" y="326" width="868" height="608" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<text x="142" y="351" font-size="12.5" fill="#656F67" font-weight="700" text-anchor="middle">週日</text>
+<text x="266" y="351" font-size="12.5" fill="#656F67" font-weight="700" text-anchor="middle">週一</text>
+<text x="390" y="351" font-size="12.5" fill="#656F67" font-weight="700" text-anchor="middle">週二</text>
+<text x="514" y="351" font-size="12.5" fill="#656F67" font-weight="700" text-anchor="middle">週三</text>
+<text x="638" y="351" font-size="12.5" fill="#656F67" font-weight="700" text-anchor="middle">週四</text>
+<text x="762" y="351" font-size="12.5" fill="#656F67" font-weight="700" text-anchor="middle">週五</text>
+<text x="886" y="351" font-size="12.5" fill="#656F67" font-weight="700" text-anchor="middle">週六</text>
+<line x1="80" y1="364" x2="948" y2="364" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<text x="94" y="388" font-size="12.5" fill="#8A948C" font-weight="500">29</text>
+<line x1="204" y1="364" x2="204" y2="478" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="218" y="388" font-size="12.5" fill="#8A948C" font-weight="500">30</text>
+<line x1="328" y1="364" x2="328" y2="478" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="342" y="388" font-size="12.5" fill="#2F3530" font-weight="500">1</text>
+<line x1="452" y1="364" x2="452" y2="478" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="466" y="388" font-size="12.5" fill="#2F3530" font-weight="500">2</text>
+<line x1="576" y1="364" x2="576" y2="478" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="590" y="388" font-size="12.5" fill="#2F3530" font-weight="500">3</text>
+<line x1="700" y1="364" x2="700" y2="478" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="714" y="388" font-size="12.5" fill="#2F3530" font-weight="500">4</text>
+<rect x="706" y="402" width="112" height="23" rx="6" fill="#E7F0EB"/>
+<text x="712" y="417" font-size="10.2" fill="#365848" font-weight="600">戶外教學：森林步道</text>
+<line x1="824" y1="364" x2="824" y2="478" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="838" y="388" font-size="12.5" fill="#2F3530" font-weight="500">5</text>
+<line x1="80" y1="478" x2="204" y2="478" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="94" y="502" font-size="12.5" fill="#2F3530" font-weight="500">6</text>
+<line x1="204" y1="478" x2="204" y2="592" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="204" y1="478" x2="328" y2="478" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="218" y="502" font-size="12.5" fill="#2F3530" font-weight="500">7</text>
+<line x1="328" y1="478" x2="328" y2="592" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="328" y1="478" x2="452" y2="478" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="342" y="502" font-size="12.5" fill="#2F3530" font-weight="500">8</text>
+<line x1="452" y1="478" x2="452" y2="592" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="452" y1="478" x2="576" y2="478" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="466" y="502" font-size="12.5" fill="#2F3530" font-weight="500">9</text>
+<rect x="458" y="516" width="112" height="23" rx="6" fill="#FDF1E3"/>
+<text x="464" y="531" font-size="10.2" fill="#B86E29" font-weight="600">開放參觀 (6/8)</text>
+<line x1="576" y1="478" x2="576" y2="592" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="576" y1="478" x2="700" y2="478" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="590" y="502" font-size="12.5" fill="#2F3530" font-weight="500">10</text>
+<line x1="700" y1="478" x2="700" y2="592" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="700" y1="478" x2="824" y2="478" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="714" y="502" font-size="12.5" fill="#2F3530" font-weight="500">11</text>
+<line x1="824" y1="478" x2="824" y2="592" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="824" y1="478" x2="948" y2="478" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="838" y="502" font-size="12.5" fill="#2F3530" font-weight="500">12</text>
+<rect x="830" y="516" width="112" height="23" rx="6" fill="#E6F0F7"/>
+<text x="836" y="531" font-size="10.2" fill="#4A7FA5" font-weight="600">親職讀書會</text>
+<line x1="80" y1="592" x2="204" y2="592" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="94" y="616" font-size="12.5" fill="#2F3530" font-weight="500">13</text>
+<line x1="204" y1="592" x2="204" y2="706" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="204" y1="592" x2="328" y2="592" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="218" y="616" font-size="12.5" fill="#2F3530" font-weight="500">14</text>
+<line x1="328" y1="592" x2="328" y2="706" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="328" y1="592" x2="452" y2="592" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="342" y="616" font-size="12.5" fill="#2F3530" font-weight="500">15</text>
+<line x1="452" y1="592" x2="452" y2="706" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="452" y1="592" x2="576" y2="592" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="466" y="616" font-size="12.5" fill="#2F3530" font-weight="500">16</text>
+<rect x="458" y="630" width="112" height="23" rx="6" fill="#E7F0EB"/>
+<text x="464" y="645" font-size="10.2" fill="#365848" font-weight="600">消防安全演練</text>
+<line x1="576" y1="592" x2="576" y2="706" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="576" y1="592" x2="700" y2="592" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="590" y="616" font-size="12.5" fill="#2F3530" font-weight="500">17</text>
+<line x1="700" y1="592" x2="700" y2="706" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="700" y1="592" x2="824" y2="592" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="714" y="616" font-size="12.5" fill="#2F3530" font-weight="500">18</text>
+<line x1="824" y1="592" x2="824" y2="706" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="824" y1="592" x2="948" y2="592" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="838" y="616" font-size="12.5" fill="#2F3530" font-weight="500">19</text>
+<rect x="830" y="630" width="112" height="23" rx="6" fill="#FCF5DF"/>
+<text x="836" y="645" font-size="10.2" fill="#A87718" font-weight="600">冬至預熱手作</text>
+<line x1="80" y1="706" x2="204" y2="706" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="94" y="730" font-size="12.5" fill="#2F3530" font-weight="500">20</text>
+<line x1="204" y1="706" x2="204" y2="820" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="204" y1="706" x2="328" y2="706" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="218" y="730" font-size="12.5" fill="#2F3530" font-weight="500">21</text>
+<line x1="328" y1="706" x2="328" y2="820" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="328" y1="706" x2="452" y2="706" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="342" y="730" font-size="12.5" fill="#2F3530" font-weight="500">22</text>
+<line x1="452" y1="706" x2="452" y2="820" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="452" y1="706" x2="576" y2="706" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="466" y="730" font-size="12.5" fill="#2F3530" font-weight="500">23</text>
+<rect x="458" y="744" width="112" height="23" rx="6" fill="#F9E8E5"/>
+<text x="464" y="759" font-size="10.2" fill="#C85E4B" font-weight="600">開放參觀 (額滿)</text>
+<line x1="576" y1="706" x2="576" y2="820" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="576" y1="706" x2="700" y2="706" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="590" y="730" font-size="12.5" fill="#2F3530" font-weight="500">24</text>
+<line x1="700" y1="706" x2="700" y2="820" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="700" y1="706" x2="824" y2="706" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<circle cx="722" cy="726" r="12" fill="#E69A50"/>
+<text x="722" y="730" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">25</text>
+<rect x="706" y="744" width="112" height="23" rx="6" fill="#F9E8E5"/>
+<text x="712" y="759" font-size="10.2" fill="#C85E4B" font-weight="600">行憲紀念休園</text>
+<line x1="824" y1="706" x2="824" y2="820" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="824" y1="706" x2="948" y2="706" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="838" y="730" font-size="12.5" fill="#2F3530" font-weight="500">26</text>
+<rect x="830" y="744" width="112" height="23" rx="6" fill="#FCF5DF"/>
+<text x="836" y="759" font-size="10.2" fill="#A87718" font-weight="600">冬至湯圓親子日</text>
+<line x1="80" y1="820" x2="204" y2="820" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="94" y="844" font-size="12.5" fill="#2F3530" font-weight="500">27</text>
+<line x1="204" y1="820" x2="204" y2="934" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="204" y1="820" x2="328" y2="820" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="218" y="844" font-size="12.5" fill="#2F3530" font-weight="500">28</text>
+<line x1="328" y1="820" x2="328" y2="934" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="328" y1="820" x2="452" y2="820" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="342" y="844" font-size="12.5" fill="#2F3530" font-weight="500">29</text>
+<rect x="454" y="822" width="120" height="110" rx="10" fill="#F0F7F3" stroke="#4F7A65" stroke-width="2"/>
+<line x1="452" y1="820" x2="452" y2="934" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="452" y1="820" x2="576" y2="820" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="466" y="844" font-size="12.5" fill="#2F3530" font-weight="700">30</text>
+<rect x="458" y="858" width="112" height="23" rx="6" fill="#FDF1E3"/>
+<text x="464" y="873" font-size="10.2" fill="#B86E29" font-weight="600">開放參觀 (剩 3)</text>
+<rect x="458" y="886" width="112" height="23" rx="6" fill="#E7F0EB"/>
+<text x="464" y="901" font-size="10.2" fill="#365848" font-weight="600">期末主題展</text>
+<line x1="576" y1="820" x2="576" y2="934" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="576" y1="820" x2="700" y2="820" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="590" y="844" font-size="12.5" fill="#2F3530" font-weight="500">31</text>
+<line x1="700" y1="820" x2="700" y2="934" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="700" y1="820" x2="824" y2="820" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="714" y="844" font-size="12.5" fill="#8A948C" font-weight="500">1</text>
+<line x1="824" y1="820" x2="824" y2="934" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="824" y1="820" x2="948" y2="820" stroke="#E5DDD0" stroke-width="0.8" stroke-linecap="round"/>
+<text x="838" y="844" font-size="12.5" fill="#8A948C" font-weight="500">2</text>
+<rect x="972" y="326" width="388" height="608" rx="20" fill="#FFFFFF" stroke="#D4E4DA" stroke-width="1.6" filter="url(#shadow-md)"/>
+<rect x="972" y="326" width="388" height="50" rx="20" fill="#E7F0EB"/>
+<rect x="972" y="356" width="388" height="20" fill="#E7F0EB"/>
+<text x="994" y="358" font-size="14" fill="#365848" font-weight="700">2026-12-30（週三）活動詳情</text>
+<rect x="994" y="394" width="123.1" height="24" rx="12" fill="#FDF1E3"/>
+<circle cx="1007" cy="406" r="3.2" fill="#E69A50"/>
+<text x="1014" y="409.9" font-size="11" fill="#B86E29" font-weight="600">參觀場次 · 已開放</text>
+<text x="994" y="448" font-size="20" fill="#2F3530" font-weight="700">校園開放參觀日（第 2 場）</text>
+<text x="994" y="480" font-size="12.5" fill="#656F67">時間：10:00 – 11:00（請提前 10 分鐘報到）</text>
+<text x="994" y="504" font-size="12.5" fill="#656F67">地點：教學大樓 1F 接待廳與戶外草坡</text>
+<text x="994" y="528" font-size="12.5" fill="#656F67">名額：已預約 5 / 8 組家庭（剩餘 3 組）</text>
+<text x="994" y="552" font-size="12.5" fill="#656F67">對象：預計入園新生家長與幼兒</text>
+<line x1="994" y1="584" x2="1338" y2="584" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<text x="994" y="612" font-size="13.5" fill="#365848" font-weight="700">關聯公告連結</text>
+<rect x="994" y="624" width="344" height="64" rx="12" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<g transform="translate(1010,644) scale(0.833)" fill="none" stroke="#4F7A65" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M19 6a8 8 0 0 1 0 12"/></g>
+<text x="1040" y="652" font-size="12.5" fill="#2F3530" font-weight="700">115 學年度春季新生參觀預約開放</text>
+<text x="1040" y="672" font-size="11" fill="#4F7A65">點此查看完整須知與下載 PDF →</text>
+<rect x="994" y="708" width="344" height="46" rx="23" fill="#E69A50" filter="url(#shadow-xs)"/>
+<g transform="translate(1067.6,723) scale(0.667)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1"/><circle cx="12" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></g>
+<text x="1089.6" y="736.0" font-size="14" fill="#FFFFFF" font-weight="600">預約此參觀場次（剩 3 組）</text>
+<line x1="994" y1="774" x2="1338" y2="774" stroke="#E5DDD0" stroke-width="1" stroke-linecap="round"/>
+<text x="994" y="802" font-size="13.5" fill="#365848" font-weight="700">同日其他活動</text>
+<rect x="994" y="814" width="344" height="92" rx="12" fill="#E7F0EB"/>
+<rect x="1010" y="830" width="63.3" height="22" rx="11" fill="#FFFFFF"/>
+<text x="1020" y="844.7" font-size="10.5" fill="#365848" font-weight="600">全園活動</text>
+<text x="1010" y="874" font-size="14" fill="#2F3530" font-weight="700">期末主題學習成果小展</text>
+<text x="1010" y="894" font-size="11.5" fill="#656F67">14:00–16:00 · 各班教室走廊開放欣賞</text>
+<rect x="80" y="962" width="628" height="294" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<text x="106" y="996" font-size="15.5" fill="#365848" font-weight="700">週檢視精簡示意 Week View（12/28–01/03）</text>
+<rect x="104" y="1016" width="76" height="30" rx="8" fill="#F4EFE6"/>
+<text x="142" y="1036" font-size="11.5" fill="#2F3530" font-weight="600" text-anchor="middle">一 28</text>
+<rect x="104" y="1054" width="76" height="174" rx="8" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="187" y="1016" width="76" height="30" rx="8" fill="#F4EFE6"/>
+<text x="225" y="1036" font-size="11.5" fill="#2F3530" font-weight="600" text-anchor="middle">二 29</text>
+<rect x="187" y="1054" width="76" height="174" rx="8" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="270" y="1016" width="76" height="30" rx="8" fill="#4F7A65"/>
+<text x="308" y="1036" font-size="11.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">三 30</text>
+<rect x="270" y="1054" width="76" height="174" rx="8" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="353" y="1016" width="76" height="30" rx="8" fill="#F4EFE6"/>
+<text x="391" y="1036" font-size="11.5" fill="#2F3530" font-weight="600" text-anchor="middle">四 31</text>
+<rect x="353" y="1054" width="76" height="174" rx="8" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="436" y="1016" width="76" height="30" rx="8" fill="#F4EFE6"/>
+<text x="474" y="1036" font-size="11.5" fill="#2F3530" font-weight="600" text-anchor="middle">五 01</text>
+<rect x="436" y="1054" width="76" height="174" rx="8" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="519" y="1016" width="76" height="30" rx="8" fill="#F4EFE6"/>
+<text x="557" y="1036" font-size="11.5" fill="#2F3530" font-weight="600" text-anchor="middle">六 02</text>
+<rect x="519" y="1054" width="76" height="174" rx="8" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="602" y="1016" width="76" height="30" rx="8" fill="#F4EFE6"/>
+<text x="640" y="1036" font-size="11.5" fill="#2F3530" font-weight="600" text-anchor="middle">日 03</text>
+<rect x="602" y="1054" width="76" height="174" rx="8" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<rect x="274" y="1072" width="68" height="62" rx="6" fill="#FDF1E3" stroke="#E69A50" stroke-width="1"/>
+<text x="308" y="1094" font-size="9.5" fill="#B86E29" font-weight="700" text-anchor="middle" class="mono">10:00</text>
+<text x="308" y="1112" font-size="10" fill="#B86E29" font-weight="600" text-anchor="middle">參觀場次</text>
+<rect x="274" y="1146" width="68" height="62" rx="6" fill="#E7F0EB" stroke="#4F7A65" stroke-width="1"/>
+<text x="308" y="1168" font-size="9.5" fill="#365848" font-weight="700" text-anchor="middle" class="mono">14:00</text>
+<text x="308" y="1186" font-size="10" fill="#365848" font-weight="600" text-anchor="middle">主題展</text>
+<rect x="523" y="1072" width="68" height="56" rx="6" fill="#FDF1E3" stroke="#E69A50" stroke-width="1"/>
+<text x="557" y="1094" font-size="9.5" fill="#B86E29" font-weight="700" text-anchor="middle" class="mono">09:30</text>
+<text x="557" y="1112" font-size="10" fill="#B86E29" font-weight="600" text-anchor="middle">開放參觀</text>
+<rect x="732" y="962" width="628" height="294" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>
+<text x="758" y="996" font-size="15.5" fill="#365848" font-weight="700">清單檢視精簡示意 List View</text>
+<rect x="756" y="1018" width="580" height="44" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="772" y="1045" font-size="12" fill="#2F3530" font-weight="600" class="mono">12/25（五）</text>
+<rect x="884" y="1029" width="41.6" height="22" rx="11" fill="#F9E8E5"/>
+<text x="894" y="1043.7" font-size="10.5" fill="#C85E4B" font-weight="600">休園</text>
+<text x="954" y="1045" font-size="13" fill="#2F3530" font-weight="700">行憲紀念日全園停課</text>
+<text x="1318" y="1045" font-size="11.5" fill="#4F7A65" font-weight="600" text-anchor="end">—</text>
+<rect x="756" y="1072" width="580" height="44" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="772" y="1099" font-size="12" fill="#2F3530" font-weight="600" class="mono">12/26（六）</text>
+<rect x="884" y="1083" width="41.6" height="22" rx="11" fill="#FCF5DF"/>
+<text x="894" y="1097.7" font-size="10.5" fill="#A87718" font-weight="600">節慶</text>
+<text x="954" y="1099" font-size="13" fill="#2F3530" font-weight="700">冬至湯圓親子共學日</text>
+<text x="1318" y="1099" font-size="11.5" fill="#4F7A65" font-weight="600" text-anchor="end">關聯公告 →</text>
+<rect x="756" y="1126" width="580" height="44" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="772" y="1153" font-size="12" fill="#2F3530" font-weight="600" class="mono">12/30（三）</text>
+<rect x="884" y="1137" width="41.6" height="22" rx="11" fill="#FDF1E3"/>
+<text x="894" y="1151.7" font-size="10.5" fill="#B86E29" font-weight="600">參觀</text>
+<text x="954" y="1153" font-size="13" fill="#2F3530" font-weight="700">校園開放參觀日（剩 3）</text>
+<text x="1318" y="1153" font-size="11.5" fill="#4F7A65" font-weight="600" text-anchor="end">立即預約 →</text>
+<rect x="756" y="1180" width="580" height="44" rx="10" fill="#FBF8F3" stroke="#E5DDD0" stroke-width="1"/>
+<text x="772" y="1207" font-size="12" fill="#2F3530" font-weight="600" class="mono">01/09（六）</text>
+<rect x="884" y="1191" width="41.6" height="22" rx="11" fill="#E6F0F7"/>
+<text x="894" y="1205.7" font-size="10.5" fill="#4A7FA5" font-weight="600">講座</text>
+<text x="954" y="1207" font-size="13" fill="#2F3530" font-weight="700">親職講座：陪孩子談情緒</text>
+<text x="1318" y="1207" font-size="11.5" fill="#4F7A65" font-weight="600" text-anchor="end">關聯公告 →</text>
+<rect x="0" y="1304" width="1440" height="176" fill="#365848"/>
+<g transform="translate(80,1338) scale(1.050)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#E7F0EB" stroke="#D4E4DA" stroke-width="1"/>
+      <g transform="translate(20,18)">
+        <ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="0" cy="9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="-9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="-6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 -6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="-6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 -6.3 6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 6.3 6.3)" opacity="0.88"/>
+        <circle cx="0" cy="0" r="5.5" fill="#365848"/>
+        <circle cx="-1.6" cy="-1.5" r="1.4" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+      <path d="M20 27 L20 35" stroke="#4F7A65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
+      <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
+    </g>
+<text x="136" y="1356" font-size="18" fill="#FFFFFF" font-weight="700">向日葵森林幼兒園</text>
+<text x="136" y="1376" font-size="12.5" fill="#CFE0D6">用自然、尊重與溫暖節奏，陪伴每顆種子發芽</text>
+<text x="80" y="1418" font-size="12" fill="#DCE8E1">地址：新竹縣竹北市森風一路 88 號（示意資料）</text>
+<text x="80" y="1440" font-size="12" fill="#CFE0D6">電話：(03) 555-0188 ｜ 信箱：hello@sunlitforest.example ｜ 服務時間：週一至週五 07:30–18:00</text>
+<text x="920" y="1352" font-size="13.5" fill="#FFFFFF" font-weight="700">快速導覽</text>
+<text x="920" y="1378" font-size="12.5" fill="#DCE8E1">教學方針與課程</text>
+<text x="920" y="1402" font-size="12.5" fill="#DCE8E1">師資團隊介紹</text>
+<text x="920" y="1426" font-size="12.5" fill="#DCE8E1">環境與教具資源</text>
+<text x="1090" y="1352" font-size="13.5" fill="#FFFFFF" font-weight="700">家長服務</text>
+<text x="1090" y="1378" font-size="12.5" fill="#DCE8E1">園務公告查詢</text>
+<text x="1090" y="1402" font-size="12.5" fill="#DCE8E1">學期行事曆</text>
+<text x="1090" y="1426" font-size="12.5" fill="#DCE8E1">預約入園參觀</text>
+<text x="1248" y="1352" font-size="13.5" fill="#FFFFFF" font-weight="700">系統入口</text>
+<text x="1248" y="1378" font-size="12.5" fill="#DCE8E1">家長聯絡簿登入</text>
+<text x="1248" y="1402" font-size="12.5" fill="#DCE8E1">老師工作台</text>
+<text x="1248" y="1426" font-size="12.5" fill="#DCE8E1">園長後台管理</text>
+<line x1="80" y1="1454" x2="1360" y2="1454" stroke="#537866" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+<text x="80" y="1470" font-size="10.5" fill="#BBD0C4">© 2026 向日葵森林幼兒園（Phase 1 暫定品牌示意 · zh-TW）</text>
+<text x="1360" y="1470" font-size="10.5" fill="#BBD0C4" text-anchor="end">隱私權保護 ｜ 幼生個資管理說明 ｜ 餐點與安全公告</text>
+  </g>
+</svg>

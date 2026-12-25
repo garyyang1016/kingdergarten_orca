@@ -1,0 +1,814 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1780" viewBox="0 0 2240 1780" role="img" aria-label="資料庫 ER 圖">
+  <title>資料庫 ER 圖</title>
+  <desc>PostgreSQL 16 完整 23 張資料表 ER 圖與 golang-migrate 計畫</desc>
+
+  <defs>
+    <filter id="shadow-xs" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#2F3530" flood-opacity="0.06"/>
+    </filter>
+    <filter id="shadow-sm" x="-8%" y="-10%" width="116%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#2F3530" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadow-md" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#2F3530" flood-opacity="0.10"/>
+    </filter>
+    <filter id="shadow-lg" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="26" flood-color="#2F3530" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="grad-sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B8972"/>
+      <stop offset="100%" stop-color="#365848"/>
+    </linearGradient>
+    <linearGradient id="grad-sage-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF5F1"/>
+      <stop offset="100%" stop-color="#E1ECE6"/>
+    </linearGradient>
+    <linearGradient id="grad-warm-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="55%" stop-color="#F7F1E5"/>
+      <stop offset="100%" stop-color="#EDF4EE"/>
+    </linearGradient>
+    <linearGradient id="grad-apricot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0AA62"/>
+      <stop offset="100%" stop-color="#DC8638"/>
+    </linearGradient>
+    <linearGradient id="grad-honey-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E8"/>
+      <stop offset="100%" stop-color="#FAEDC2"/>
+    </linearGradient>
+    <linearGradient id="grad-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D7EBF3"/>
+      <stop offset="65%" stop-color="#ECF4E9"/>
+      <stop offset="100%" stop-color="#E5F0DC"/>
+    </linearGradient>
+    <linearGradient id="grad-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0E1C8"/>
+      <stop offset="100%" stop-color="#E1C9A6"/>
+    </linearGradient>
+    <linearGradient id="grad-doc-banner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#365848"/>
+      <stop offset="65%" stop-color="#4F7A65"/>
+      <stop offset="100%" stop-color="#5D8770"/>
+    </linearGradient>
+    <pattern id="pat-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D4C9B8" opacity="0.55"/>
+    </pattern>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7A65"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#656F67"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B86E29"/>
+    </marker>
+    <marker id="arr-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A7FA5"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85E4B"/>
+    </marker>
+    <marker id="arr-success" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3D8B68"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+    .mono { font-family: Consolas, 'Cascadia Mono', 'SFMono-Regular', monospace; }
+  </style>
+  <rect x="0" y="0" width="2240" height="1780" fill="#FBF8F3"/>
+  <g class="sans">
+<rect x="0" y="0" width="2240" height="104" fill="url(#grad-doc-banner)"/>
+<circle cx="2130" cy="14" r="96" fill="#FFFFFF" opacity="0.05"/>
+<circle cx="2200" cy="88" r="62" fill="#F2C96B" opacity="0.14"/>
+<g transform="translate(40,30) scale(1.100)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#E7F0EB" stroke="#D4E4DA" stroke-width="1"/>
+      <g transform="translate(20,18)">
+        <ellipse cx="0" cy="-9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="0" cy="9" rx="3.2" ry="5.5" fill="#F2C96B"/>
+        <ellipse cx="-9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="9" cy="0" rx="5.5" ry="3.2" fill="#F2C96B"/>
+        <ellipse cx="-6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 -6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="-6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 6.3 -6.3)" opacity="0.88"/>
+        <ellipse cx="-6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(45 -6.3 6.3)" opacity="0.88"/>
+        <ellipse cx="6.3" cy="6.3" rx="3.1" ry="5.2" fill="#E69A50" transform="rotate(-45 6.3 6.3)" opacity="0.88"/>
+        <circle cx="0" cy="0" r="5.5" fill="#365848"/>
+        <circle cx="-1.6" cy="-1.5" r="1.4" fill="#FFFFFF" opacity="0.4"/>
+      </g>
+      <path d="M20 27 L20 35" stroke="#4F7A65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
+      <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
+    </g>
+<text x="100" y="44" font-size="24" fill="#FFFFFF" font-weight="700">資料庫實體關聯圖 Database ER Diagram（PostgreSQL 16 · 23 張核心資料表）</text>
+<text x="100" y="72" font-size="13.5" fill="#DCE8E1">統一 snake_case、UUID PK（建議 UUIDv7 / gen_random_uuid()）、TIMESTAMPTZ 時間戳；下方附 golang-migrate 版本計畫</text>
+<rect x="2092.3" y="38" width="107.7" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="2104.3" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">000001–000008</text>
+<rect x="2004.7" y="38" width="77.6" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="2016.7" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">23 Tables</text>
+<rect x="1907.7" y="38" width="87.0" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
+<text x="1919.7" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">SA/SD · 02</text>
+<rect x="36" y="128" width="690" height="470" rx="16" fill="#EEF5F1" stroke="#4F7A65" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.72"/>
+<text x="54" y="152" font-size="12.5" fill="#4F7A65" font-weight="700">Domain 1 · Identity &amp; RBAC (000002)</text>
+<rect x="750" y="128" width="1454" height="470" rx="16" fill="#FDF6EC" stroke="#E69A50" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.72"/>
+<text x="768" y="152" font-size="12.5" fill="#E69A50" font-weight="700">Domain 2 · School Structure &amp; N:M Relations (000003)</text>
+<rect x="36" y="618" width="690" height="434" rx="16" fill="#EEF3F7" stroke="#4A7FA5" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.72"/>
+<text x="54" y="642" font-size="12.5" fill="#4A7FA5" font-weight="700">Domain 3 · Public Content &amp; Media Assets (000004)</text>
+<rect x="750" y="618" width="1454" height="434" rx="16" fill="#FCF8EA" stroke="#A87718" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.72"/>
+<text x="768" y="642" font-size="12.5" fill="#A87718" font-weight="700">Domain 4 · Announcements, Calendar &amp; Tour Bookings (000005–000006)</text>
+<rect x="36" y="1072" width="1510" height="466" rx="16" fill="#F3EEF7" stroke="#7E6796" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.72"/>
+<text x="54" y="1096" font-size="12.5" fill="#7E6796" font-weight="700">Domain 5 · Contact Book &amp; WebSocket Realtime (000007)</text>
+<rect x="1570" y="1072" width="634" height="466" rx="16" fill="#F4EFE6" stroke="#656F67" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.72"/>
+<text x="1588" y="1096" font-size="12.5" fill="#656F67" font-weight="700">Domain 6 · Notifications &amp; Audit (000008)</text>
+<rect x="56" y="168" width="290" height="218" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="56" y="168" width="290" height="30" rx="9" fill="#365848"/>
+<rect x="56" y="189" width="290" height="9" fill="#365848"/>
+<text x="66" y="188" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">users</text>
+<text x="336" y="187" font-size="9" fill="#E7F0EB" text-anchor="end" class="mono">000002</text>
+<rect x="63" y="204" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="76" y="215" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="95" y="215.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="338" y="215.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<rect x="63" y="224" width="26" height="15" rx="3" fill="#F4EFE6"/>
+<text x="76" y="235" font-size="8.3" fill="#656F67" font-weight="700" text-anchor="middle" class="mono">UQ</text>
+<text x="95" y="235.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">email</text>
+<text x="338" y="235.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(255)</text>
+<text x="95" y="255.5" font-size="10" fill="#2F3530" class="mono">password_hash</text>
+<text x="338" y="255.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT</text>
+<text x="95" y="275.5" font-size="10" fill="#2F3530" class="mono">role</text>
+<text x="338" y="275.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">user_role ENUM</text>
+<text x="95" y="295.5" font-size="10" fill="#2F3530" class="mono">full_name</text>
+<text x="338" y="295.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(80)</text>
+<text x="95" y="315.5" font-size="10" fill="#2F3530" class="mono">phone</text>
+<text x="338" y="315.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(30)</text>
+<text x="95" y="335.5" font-size="10" fill="#2F3530" class="mono">is_active</text>
+<text x="338" y="335.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">BOOLEAN</text>
+<text x="95" y="355.5" font-size="10" fill="#2F3530" class="mono">last_login_at</text>
+<text x="338" y="355.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ?</text>
+<text x="95" y="375.5" font-size="10" fill="#2F3530" class="mono">created_at / updated_at</text>
+<text x="338" y="375.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="398" y="168" width="306" height="178" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="398" y="168" width="306" height="30" rx="9" fill="#4F7A65"/>
+<rect x="398" y="189" width="306" height="9" fill="#4F7A65"/>
+<text x="408" y="188" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">refresh_tokens</text>
+<rect x="405" y="204" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="418" y="215" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="437" y="215.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="696" y="215.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<rect x="405" y="224" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="418" y="235" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="437" y="235.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">user_id</text>
+<text x="696" y="235.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; users</text>
+<rect x="405" y="244" width="26" height="15" rx="3" fill="#F4EFE6"/>
+<text x="418" y="255" font-size="8.3" fill="#656F67" font-weight="700" text-anchor="middle" class="mono">UQ</text>
+<text x="437" y="255.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">token_hash</text>
+<text x="696" y="255.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">CHAR(64)</text>
+<text x="437" y="275.5" font-size="10" fill="#2F3530" class="mono">device_info</text>
+<text x="696" y="275.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(160)?</text>
+<text x="437" y="295.5" font-size="10" fill="#2F3530" class="mono">expires_at</text>
+<text x="696" y="295.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<text x="437" y="315.5" font-size="10" fill="#2F3530" class="mono">revoked_at</text>
+<text x="696" y="315.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ?</text>
+<text x="437" y="335.5" font-size="10" fill="#2F3530" class="mono">created_at</text>
+<text x="696" y="335.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="398" y="358" width="306" height="218" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="398" y="358" width="306" height="30" rx="9" fill="#4F7A65"/>
+<rect x="398" y="379" width="306" height="9" fill="#4F7A65"/>
+<text x="408" y="378" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">parent_invitations</text>
+<rect x="405" y="394" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="418" y="405" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="437" y="405.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="696" y="405.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<text x="437" y="425.5" font-size="10" fill="#2F3530" class="mono">email</text>
+<text x="696" y="425.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(255)</text>
+<text x="437" y="445.5" font-size="10" fill="#2F3530" class="mono">full_name / relationship</text>
+<text x="696" y="445.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(80)</text>
+<rect x="405" y="454" width="26" height="15" rx="3" fill="#F4EFE6"/>
+<text x="418" y="465" font-size="8.3" fill="#656F67" font-weight="700" text-anchor="middle" class="mono">UQ</text>
+<text x="437" y="465.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">token_hash</text>
+<text x="696" y="465.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">CHAR(64)</text>
+<text x="437" y="485.5" font-size="10" fill="#2F3530" class="mono">student_ids</text>
+<text x="696" y="485.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">JSONB (UUID[])</text>
+<text x="437" y="505.5" font-size="10" fill="#2F3530" class="mono">status</text>
+<text x="696" y="505.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">invite_status ENUM</text>
+<rect x="405" y="514" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="418" y="525" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="437" y="525.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">invited_by</text>
+<text x="696" y="525.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; users</text>
+<rect x="405" y="534" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="418" y="545" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="437" y="545.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">accepted_user_id</text>
+<text x="696" y="545.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID? -&gt; users</text>
+<text x="437" y="565.5" font-size="10" fill="#2F3530" class="mono">expires_at / accepted_at</text>
+<text x="696" y="565.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="772" y="168" width="286" height="198" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="772" y="168" width="286" height="30" rx="9" fill="#B86E29"/>
+<rect x="772" y="189" width="286" height="9" fill="#B86E29"/>
+<text x="782" y="188" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">classrooms</text>
+<rect x="779" y="204" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="792" y="215" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="811" y="215.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="1050" y="215.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<rect x="779" y="224" width="26" height="15" rx="3" fill="#F4EFE6"/>
+<text x="792" y="235" font-size="8.3" fill="#656F67" font-weight="700" text-anchor="middle" class="mono">UQ</text>
+<text x="811" y="235.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">code</text>
+<text x="1050" y="235.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(32)</text>
+<text x="811" y="255.5" font-size="10" fill="#2F3530" class="mono">name</text>
+<text x="1050" y="255.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(60)</text>
+<text x="811" y="275.5" font-size="10" fill="#2F3530" class="mono">age_group</text>
+<text x="1050" y="275.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(32)</text>
+<text x="811" y="295.5" font-size="10" fill="#2F3530" class="mono">capacity</text>
+<text x="1050" y="295.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">SMALLINT</text>
+<text x="811" y="315.5" font-size="10" fill="#2F3530" class="mono">school_year</text>
+<text x="1050" y="315.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(16)</text>
+<text x="811" y="335.5" font-size="10" fill="#2F3530" class="mono">is_active</text>
+<text x="1050" y="335.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">BOOLEAN</text>
+<text x="811" y="355.5" font-size="10" fill="#2F3530" class="mono">created_at / updated_at</text>
+<text x="1050" y="355.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="1108" y="168" width="294" height="118" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="1108" y="168" width="294" height="30" rx="9" fill="#B86E29"/>
+<rect x="1108" y="189" width="294" height="9" fill="#B86E29"/>
+<text x="1118" y="188" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">classroom_teachers</text>
+<text x="1392" y="187" font-size="9" fill="#E7F0EB" text-anchor="end" class="mono">N:M</text>
+<rect x="1115" y="204" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="1128" y="215" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="1147" y="215.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">classroom_id</text>
+<text x="1394" y="215.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; classrooms</text>
+<rect x="1115" y="224" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="1128" y="235" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="1147" y="235.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">teacher_id</text>
+<text x="1394" y="235.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; teachers</text>
+<text x="1147" y="255.5" font-size="10" fill="#2F3530" class="mono">is_lead</text>
+<text x="1394" y="255.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">BOOLEAN</text>
+<text x="1147" y="275.5" font-size="10" fill="#2F3530" class="mono">assigned_at</text>
+<text x="1394" y="275.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="1454" y="168" width="314" height="218" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="1454" y="168" width="314" height="30" rx="9" fill="#B86E29"/>
+<rect x="1454" y="189" width="314" height="9" fill="#B86E29"/>
+<text x="1464" y="188" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">teachers</text>
+<rect x="1461" y="204" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="1474" y="215" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="1493" y="215.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="1760" y="215.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<rect x="1461" y="224" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="1474" y="235" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="1493" y="235.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">user_id</text>
+<text x="1760" y="235.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID? UQ -&gt; users</text>
+<text x="1493" y="255.5" font-size="10" fill="#2F3530" class="mono">display_name</text>
+<text x="1760" y="255.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(80)</text>
+<text x="1493" y="275.5" font-size="10" fill="#2F3530" class="mono">title</text>
+<text x="1760" y="275.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(60)</text>
+<text x="1493" y="295.5" font-size="10" fill="#2F3530" class="mono">bio / credentials</text>
+<text x="1760" y="295.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT</text>
+<text x="1493" y="315.5" font-size="10" fill="#2F3530" class="mono">specialties</text>
+<text x="1760" y="315.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT[]</text>
+<rect x="1461" y="324" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="1474" y="335" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="1493" y="335.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">photo_asset_id</text>
+<text x="1760" y="335.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID? -&gt; media</text>
+<text x="1493" y="355.5" font-size="10" fill="#2F3530" class="mono">status / sort_order</text>
+<text x="1760" y="355.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">ENUM / INT</text>
+<text x="1493" y="375.5" font-size="10" fill="#2F3530" class="mono">created_at / updated_at</text>
+<text x="1760" y="375.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="772" y="376" width="304" height="198" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="772" y="376" width="304" height="30" rx="9" fill="#B86E29"/>
+<rect x="772" y="397" width="304" height="9" fill="#B86E29"/>
+<text x="782" y="396" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">students</text>
+<rect x="779" y="412" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="792" y="423" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="811" y="423.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="1068" y="423.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<rect x="779" y="432" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="792" y="443" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="811" y="443.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">classroom_id</text>
+<text x="1068" y="443.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; classrooms</text>
+<text x="811" y="463.5" font-size="10" fill="#2F3530" class="mono">full_name / nickname</text>
+<text x="1068" y="463.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(80)</text>
+<text x="811" y="483.5" font-size="10" fill="#2F3530" class="mono">birth_date</text>
+<text x="1068" y="483.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">DATE</text>
+<text x="811" y="503.5" font-size="10" fill="#2F3530" class="mono">allergies / health_note</text>
+<text x="1068" y="503.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT?</text>
+<rect x="779" y="512" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="792" y="523" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="811" y="523.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">avatar_asset_id</text>
+<text x="1068" y="523.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID? -&gt; media</text>
+<text x="811" y="543.5" font-size="10" fill="#2F3530" class="mono">is_active</text>
+<text x="1068" y="543.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">BOOLEAN</text>
+<text x="811" y="563.5" font-size="10" fill="#2F3530" class="mono">created_at / updated_at</text>
+<text x="1068" y="563.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="1134" y="376" width="320" height="158" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="1134" y="376" width="320" height="30" rx="9" fill="#B86E29"/>
+<rect x="1134" y="397" width="320" height="9" fill="#B86E29"/>
+<text x="1144" y="396" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">student_guardians</text>
+<text x="1444" y="395" font-size="9" fill="#E7F0EB" text-anchor="end" class="mono">N:M</text>
+<rect x="1141" y="412" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="1154" y="423" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="1173" y="423.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">student_id</text>
+<text x="1446" y="423.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; students</text>
+<rect x="1141" y="432" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="1154" y="443" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="1173" y="443.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">guardian_user_id</text>
+<text x="1446" y="443.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; users</text>
+<text x="1173" y="463.5" font-size="10" fill="#2F3530" class="mono">relationship</text>
+<text x="1446" y="463.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(32)</text>
+<text x="1173" y="483.5" font-size="10" fill="#2F3530" class="mono">is_primary_pickup</text>
+<text x="1446" y="483.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">BOOLEAN</text>
+<text x="1173" y="503.5" font-size="10" fill="#2F3530" class="mono">can_sign_contact_book</text>
+<text x="1446" y="503.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">BOOLEAN</text>
+<text x="1173" y="523.5" font-size="10" fill="#2F3530" class="mono">created_at</text>
+<text x="1446" y="523.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="1800" y="168" width="384" height="396" rx="12" fill="#FFFFFF" stroke="#E69A50" stroke-width="1.1"/>
+<text x="1820" y="198" font-size="12.5" fill="#B86E29" font-weight="700">關鍵約束與索引策略（Constraints &amp; Indexes）</text>
+<text x="1820" y="224" font-size="10.6" fill="#2F3530">1. users(email): UNIQUE 索引（lower(email)）</text>
+<text x="1820" y="244" font-size="10.6" fill="#2F3530">2. student_guardians: 複合 PK 防止重複綁定</text>
+<text x="1820" y="264" font-size="10.6" fill="#2F3530">   支援多監護人＋雙胞胎（多對多）</text>
+<text x="1820" y="284" font-size="10.6" fill="#2F3530">3. classroom_teachers: 複合 PK 支援雙導師制</text>
+<text x="1820" y="304" font-size="10.6" fill="#2F3530">4. tour_bookings(slot_id, status):</text>
+<text x="1820" y="324" font-size="10.6" fill="#2F3530">   部分索引 WHERE status IN (&#39;pending&#39;,&#39;confirmed&#39;)</text>
+<text x="1820" y="344" font-size="10.6" fill="#2F3530">5. contact_book_entries:</text>
+<text x="1820" y="364" font-size="10.6" fill="#2F3530">   UNIQUE (student_id, entry_date)</text>
+<text x="1820" y="384" font-size="10.6" fill="#2F3530">6. contact_threads(student_id): UNIQUE (1:1)</text>
+<text x="1820" y="404" font-size="10.6" fill="#2F3530">7. contact_messages(thread_id, seq_id DESC):</text>
+<text x="1820" y="424" font-size="10.6" fill="#2F3530">   支援高效分頁與斷線 gap 補同步</text>
+<text x="1820" y="444" font-size="10.6" fill="#2F3530">8. announcements(is_pinned DESC, published_at DESC)</text>
+<text x="1820" y="464" font-size="10.6" fill="#2F3530">9. calendar_events(starts_at, category)</text>
+<text x="1820" y="484" font-size="10.6" fill="#2F3530">10. notifications(user_id, is_read, created_at DESC)</text>
+<text x="1820" y="504" font-size="10.6" fill="#2F3530">11. audit_logs(created_at DESC, actor_id)</text>
+<text x="1820" y="524" font-size="10.6" fill="#2F3530"></text>
+<text x="1820" y="544" font-size="10.6" fill="#2F3530">※ 所有 FK 明確定義 ON DELETE RESTRICT/CASCADE</text>
+<text x="1820" y="564" font-size="10.6" fill="#2F3530">  （幼生與稽核紀錄採軟停用 is_active=false）</text>
+<rect x="56" y="658" width="314" height="218" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="56" y="658" width="314" height="30" rx="9" fill="#4A7FA5"/>
+<rect x="56" y="679" width="314" height="9" fill="#4A7FA5"/>
+<text x="66" y="678" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">media_assets</text>
+<rect x="63" y="694" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="76" y="705" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="95" y="705.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="362" y="705.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<text x="95" y="725.5" font-size="10" fill="#2F3530" class="mono">visibility</text>
+<text x="362" y="725.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">media_vis ENUM</text>
+<text x="95" y="745.5" font-size="10" fill="#2F3530" class="mono">storage_driver</text>
+<text x="362" y="745.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(16)</text>
+<rect x="63" y="754" width="26" height="15" rx="3" fill="#F4EFE6"/>
+<text x="76" y="765" font-size="8.3" fill="#656F67" font-weight="700" text-anchor="middle" class="mono">UQ</text>
+<text x="95" y="765.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">storage_key</text>
+<text x="362" y="765.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT</text>
+<text x="95" y="785.5" font-size="10" fill="#2F3530" class="mono">original_name / mime</text>
+<text x="362" y="785.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR</text>
+<text x="95" y="805.5" font-size="10" fill="#2F3530" class="mono">size_bytes</text>
+<text x="362" y="805.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">BIGINT</text>
+<text x="95" y="825.5" font-size="10" fill="#2F3530" class="mono">sha256</text>
+<text x="362" y="825.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">CHAR(64)</text>
+<rect x="63" y="834" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="76" y="845" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="95" y="845.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">uploaded_by</text>
+<text x="362" y="845.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; users</text>
+<text x="95" y="865.5" font-size="10" fill="#2F3530" class="mono">created_at</text>
+<text x="362" y="865.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="398" y="658" width="306" height="218" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="398" y="658" width="306" height="30" rx="9" fill="#4A7FA5"/>
+<rect x="398" y="679" width="306" height="9" fill="#4A7FA5"/>
+<text x="408" y="678" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">philosophy_sections</text>
+<rect x="405" y="694" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="418" y="705" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="437" y="705.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="696" y="705.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<rect x="405" y="714" width="26" height="15" rx="3" fill="#F4EFE6"/>
+<text x="418" y="725" font-size="8.3" fill="#656F67" font-weight="700" text-anchor="middle" class="mono">UQ</text>
+<text x="437" y="725.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">slug</text>
+<text x="696" y="725.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(64)</text>
+<text x="437" y="745.5" font-size="10" fill="#2F3530" class="mono">section_type</text>
+<text x="696" y="745.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(32)</text>
+<text x="437" y="765.5" font-size="10" fill="#2F3530" class="mono">title / subtitle</text>
+<text x="696" y="765.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(160)</text>
+<text x="437" y="785.5" font-size="10" fill="#2F3530" class="mono">body_md / meta_json</text>
+<text x="696" y="785.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT / JSONB</text>
+<rect x="405" y="794" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="418" y="805" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="437" y="805.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">cover_asset_id</text>
+<text x="696" y="805.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID? -&gt; media</text>
+<text x="437" y="825.5" font-size="10" fill="#2F3530" class="mono">status / sort_order</text>
+<text x="696" y="825.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">ENUM / INT</text>
+<rect x="405" y="834" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="418" y="845" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="437" y="845.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">updated_by</text>
+<text x="696" y="845.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; users</text>
+<text x="437" y="865.5" font-size="10" fill="#2F3530" class="mono">created_at / updated_at</text>
+<text x="696" y="865.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="398" y="868" width="306" height="198" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="398" y="868" width="306" height="30" rx="9" fill="#4A7FA5"/>
+<rect x="398" y="889" width="306" height="9" fill="#4A7FA5"/>
+<text x="408" y="888" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">facilities</text>
+<rect x="405" y="904" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="418" y="915" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="437" y="915.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="696" y="915.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<text x="437" y="935.5" font-size="10" fill="#2F3530" class="mono">zone</text>
+<text x="696" y="935.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">facility_zone ENUM</text>
+<text x="437" y="955.5" font-size="10" fill="#2F3530" class="mono">name / area_label</text>
+<text x="696" y="955.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(100)</text>
+<text x="437" y="975.5" font-size="10" fill="#2F3530" class="mono">description</text>
+<text x="696" y="975.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT</text>
+<text x="437" y="995.5" font-size="10" fill="#2F3530" class="mono">safety_badges</text>
+<text x="696" y="995.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">JSONB</text>
+<rect x="405" y="1004" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="418" y="1015" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="437" y="1015.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">cover_asset_id</text>
+<text x="696" y="1015.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID? -&gt; media</text>
+<text x="437" y="1035.5" font-size="10" fill="#2F3530" class="mono">status / sort_order</text>
+<text x="696" y="1035.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">ENUM / INT</text>
+<rect x="405" y="1044" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="418" y="1055" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="437" y="1055.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">updated_by</text>
+<text x="696" y="1055.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; users</text>
+<rect x="772" y="658" width="306" height="218" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="772" y="658" width="306" height="30" rx="9" fill="#9A7214"/>
+<rect x="772" y="679" width="306" height="9" fill="#9A7214"/>
+<text x="782" y="678" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">announcements</text>
+<rect x="779" y="694" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="792" y="705" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="811" y="705.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="1070" y="705.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<text x="811" y="725.5" font-size="10" fill="#2F3530" class="mono">category</text>
+<text x="1070" y="725.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">ann_category ENUM</text>
+<text x="811" y="745.5" font-size="10" fill="#2F3530" class="mono">title</text>
+<text x="1070" y="745.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(180)</text>
+<text x="811" y="765.5" font-size="10" fill="#2F3530" class="mono">summary / body_md</text>
+<text x="1070" y="765.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT</text>
+<text x="811" y="785.5" font-size="10" fill="#2F3530" class="mono">is_pinned</text>
+<text x="1070" y="785.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">BOOLEAN</text>
+<text x="811" y="805.5" font-size="10" fill="#2F3530" class="mono">status</text>
+<text x="1070" y="805.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">content_status ENUM</text>
+<text x="811" y="825.5" font-size="10" fill="#2F3530" class="mono">publish_at / unpublish_at</text>
+<text x="1070" y="825.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ?</text>
+<rect x="779" y="834" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="792" y="845" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="811" y="845.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">cover_asset_id</text>
+<text x="1070" y="845.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID? -&gt; media</text>
+<rect x="779" y="854" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="792" y="865" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="811" y="865.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">author_id</text>
+<text x="1070" y="865.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; users</text>
+<rect x="772" y="892" width="306" height="118" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="772" y="892" width="306" height="30" rx="9" fill="#9A7214"/>
+<rect x="772" y="913" width="306" height="9" fill="#9A7214"/>
+<text x="782" y="912" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">announcement_attachments</text>
+<text x="1068" y="911" font-size="9" fill="#E7F0EB" text-anchor="end" class="mono">N:M</text>
+<rect x="779" y="928" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="792" y="939" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="811" y="939.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">announcement_id</text>
+<text x="1070" y="939.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; announcements</text>
+<rect x="779" y="948" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="792" y="959" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="811" y="959.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">media_asset_id</text>
+<text x="1070" y="959.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; media_assets</text>
+<text x="811" y="979.5" font-size="10" fill="#2F3530" class="mono">display_name</text>
+<text x="1070" y="979.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(160)</text>
+<text x="811" y="999.5" font-size="10" fill="#2F3530" class="mono">sort_order</text>
+<text x="1070" y="999.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">INT</text>
+<rect x="1124" y="658" width="326" height="218" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="1124" y="658" width="326" height="30" rx="9" fill="#9A7214"/>
+<rect x="1124" y="679" width="326" height="9" fill="#9A7214"/>
+<text x="1134" y="678" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">calendar_events</text>
+<rect x="1131" y="694" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="1144" y="705" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="1163" y="705.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="1442" y="705.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<text x="1163" y="725.5" font-size="10" fill="#2F3530" class="mono">category</text>
+<text x="1442" y="725.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">event_cat ENUM</text>
+<text x="1163" y="745.5" font-size="10" fill="#2F3530" class="mono">title / location</text>
+<text x="1442" y="745.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(160)</text>
+<text x="1163" y="765.5" font-size="10" fill="#2F3530" class="mono">starts_at / ends_at</text>
+<text x="1442" y="765.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<text x="1163" y="785.5" font-size="10" fill="#2F3530" class="mono">is_all_day</text>
+<text x="1442" y="785.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">BOOLEAN</text>
+<text x="1163" y="805.5" font-size="10" fill="#2F3530" class="mono">description</text>
+<text x="1442" y="805.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT?</text>
+<rect x="1131" y="814" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="1144" y="825" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="1163" y="825.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">linked_announcement_id</text>
+<text x="1442" y="825.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID? -&gt; ann</text>
+<rect x="1131" y="834" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="1144" y="845" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="1163" y="845.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">linked_tour_slot_id</text>
+<text x="1442" y="845.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID? -&gt; slots</text>
+<rect x="1131" y="854" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="1144" y="865" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="1163" y="865.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">created_by</text>
+<text x="1442" y="865.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; users</text>
+<rect x="1498" y="658" width="302" height="198" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="1498" y="658" width="302" height="30" rx="9" fill="#B86E29"/>
+<rect x="1498" y="679" width="302" height="9" fill="#B86E29"/>
+<text x="1508" y="678" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">tour_slots</text>
+<rect x="1505" y="694" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="1518" y="705" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="1537" y="705.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="1792" y="705.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<text x="1537" y="725.5" font-size="10" fill="#2F3530" class="mono">slot_date</text>
+<text x="1792" y="725.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">DATE</text>
+<text x="1537" y="745.5" font-size="10" fill="#2F3530" class="mono">start_time / end_time</text>
+<text x="1792" y="745.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIME</text>
+<text x="1537" y="765.5" font-size="10" fill="#2F3530" class="mono">capacity</text>
+<text x="1792" y="765.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">SMALLINT (def 8)</text>
+<text x="1537" y="785.5" font-size="10" fill="#2F3530" class="mono">booked_count</text>
+<text x="1792" y="785.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">SMALLINT (sync)</text>
+<text x="1537" y="805.5" font-size="10" fill="#2F3530" class="mono">is_open</text>
+<text x="1792" y="805.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">BOOLEAN</text>
+<text x="1537" y="825.5" font-size="10" fill="#2F3530" class="mono">notes</text>
+<text x="1792" y="825.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT?</text>
+<rect x="1505" y="834" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="1518" y="845" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="1537" y="845.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">created_by</text>
+<text x="1792" y="845.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; users</text>
+<rect x="1846" y="658" width="336" height="238" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="1846" y="658" width="336" height="30" rx="9" fill="#B86E29"/>
+<rect x="1846" y="679" width="336" height="9" fill="#B86E29"/>
+<text x="1856" y="678" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">tour_bookings</text>
+<rect x="1853" y="694" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="1866" y="705" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="1885" y="705.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="2174" y="705.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<rect x="1853" y="714" width="26" height="15" rx="3" fill="#F4EFE6"/>
+<text x="1866" y="725" font-size="8.3" fill="#656F67" font-weight="700" text-anchor="middle" class="mono">UQ</text>
+<text x="1885" y="725.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">booking_code</text>
+<text x="2174" y="725.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(16)</text>
+<rect x="1853" y="734" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="1866" y="745" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="1885" y="745.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">slot_id</text>
+<text x="2174" y="745.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; tour_slots</text>
+<text x="1885" y="765.5" font-size="10" fill="#2F3530" class="mono">parent_name / phone</text>
+<text x="2174" y="765.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR</text>
+<text x="1885" y="785.5" font-size="10" fill="#2F3530" class="mono">email</text>
+<text x="2174" y="785.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(255)</text>
+<text x="1885" y="805.5" font-size="10" fill="#2F3530" class="mono">child_name / birth_date</text>
+<text x="2174" y="805.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR / DATE</text>
+<text x="1885" y="825.5" font-size="10" fill="#2F3530" class="mono">attendee_adults / kids</text>
+<text x="2174" y="825.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">SMALLINT</text>
+<text x="1885" y="845.5" font-size="10" fill="#2F3530" class="mono">status</text>
+<text x="2174" y="845.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">tour_status ENUM</text>
+<rect x="1853" y="854" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="1866" y="865" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="1885" y="865.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">reviewed_by</text>
+<text x="2174" y="865.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID? -&gt; users</text>
+<text x="1885" y="885.5" font-size="10" fill="#2F3530" class="mono">reviewed_at / admin_note</text>
+<text x="2174" y="885.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TS? / TEXT?</text>
+<rect x="1124" y="902" width="1058" height="124" rx="12" fill="#FFFFFF" stroke="#A87718" stroke-width="1"/>
+<text x="1144" y="928" font-size="12" fill="#A87718" font-weight="700">雙向連動與名額防超賣設計說明</text>
+<text x="1144" y="952" font-size="10.5" fill="#2F3530">• 公告 ↔ 行事曆 ↔ 參觀場次：calendar_events 透過 nullable FK linked_announcement_id 與 linked_tour_slot_id 關聯，前台詳情 Drawer 可雙向跳轉並直連預約表單。</text>
+<text x="1144" y="970" font-size="10.5" fill="#2F3530">• 參觀名額防超賣：建立預約時以 PostgreSQL 事務執行 SELECT ... FROM tour_slots WHERE id = $1 FOR UPDATE，檢查 booked_count &lt; capacity 後再 INSERT 並累加。</text>
+<text x="1144" y="988" font-size="10.5" fill="#2F3530">• 狀態機：pending → confirmed → completed / no_show；pending/confirmed 可轉 cancelled（同事務遞減 booked_count）；所有異動寫入 audit_logs。</text>
+<text x="1144" y="1006" font-size="10.5" fill="#2F3530">• 預約查詢碼格式：SF-YYYY-XXXX（高熵英數），公開查詢端點強制同時驗證 booking_code 與手機後 4 碼（並限流防枚舉）。</text>
+<rect x="56" y="1112" width="306" height="318" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="56" y="1112" width="306" height="30" rx="9" fill="#7E6796"/>
+<rect x="56" y="1133" width="306" height="9" fill="#7E6796"/>
+<text x="66" y="1132" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">contact_book_entries</text>
+<rect x="63" y="1148" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="76" y="1159" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="95" y="1159.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="354" y="1159.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<rect x="63" y="1168" width="26" height="15" rx="3" fill="#F4EFE6"/>
+<text x="76" y="1179" font-size="8.3" fill="#656F67" font-weight="700" text-anchor="middle" class="mono">UQ</text>
+<text x="95" y="1179.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">student_id</text>
+<text x="354" y="1179.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; students</text>
+<rect x="63" y="1188" width="26" height="15" rx="3" fill="#F4EFE6"/>
+<text x="76" y="1199" font-size="8.3" fill="#656F67" font-weight="700" text-anchor="middle" class="mono">UQ</text>
+<text x="95" y="1199.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">entry_date</text>
+<text x="354" y="1199.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">DATE</text>
+<rect x="63" y="1208" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="76" y="1219" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="95" y="1219.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">classroom_id</text>
+<text x="354" y="1219.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; classrooms</text>
+<text x="95" y="1239.5" font-size="10" fill="#2F3530" class="mono">status</text>
+<text x="354" y="1239.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">entry_status ENUM</text>
+<text x="95" y="1259.5" font-size="10" fill="#2F3530" class="mono">meals_json / water_ml</text>
+<text x="354" y="1259.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">JSONB / INT</text>
+<text x="95" y="1279.5" font-size="10" fill="#2F3530" class="mono">nap_start / end / quality</text>
+<text x="354" y="1279.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIME / VARCHAR</text>
+<text x="95" y="1299.5" font-size="10" fill="#2F3530" class="mono">temperatures_json</text>
+<text x="354" y="1299.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">JSONB</text>
+<text x="95" y="1319.5" font-size="10" fill="#2F3530" class="mono">mood_tags / health_note</text>
+<text x="354" y="1319.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT[] / TEXT</text>
+<text x="95" y="1339.5" font-size="10" fill="#2F3530" class="mono">pickup_info / teacher_note</text>
+<text x="354" y="1339.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT</text>
+<rect x="63" y="1348" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="76" y="1359" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="95" y="1359.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">author_teacher_id</text>
+<text x="354" y="1359.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; users</text>
+<rect x="63" y="1368" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="76" y="1379" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="95" y="1379.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">ack_by_user_id</text>
+<text x="354" y="1379.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID? -&gt; users</text>
+<text x="95" y="1399.5" font-size="10" fill="#2F3530" class="mono">ack_note / ack_at</text>
+<text x="354" y="1399.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT? / TS?</text>
+<text x="95" y="1419.5" font-size="10" fill="#2F3530" class="mono">published_at</text>
+<text x="354" y="1419.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ?</text>
+<rect x="398" y="1112" width="266" height="138" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="398" y="1112" width="266" height="30" rx="9" fill="#7E6796"/>
+<rect x="398" y="1133" width="266" height="9" fill="#7E6796"/>
+<text x="408" y="1132" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">contact_book_attachments</text>
+<rect x="405" y="1148" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="418" y="1159" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="437" y="1159.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="656" y="1159.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<rect x="405" y="1168" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="418" y="1179" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="437" y="1179.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">entry_id</text>
+<text x="656" y="1179.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; entries</text>
+<rect x="405" y="1188" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="418" y="1199" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="437" y="1199.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">media_asset_id</text>
+<text x="656" y="1199.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; media</text>
+<text x="437" y="1219.5" font-size="10" fill="#2F3530" class="mono">caption</text>
+<text x="656" y="1219.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(120)?</text>
+<text x="437" y="1239.5" font-size="10" fill="#2F3530" class="mono">sort_order</text>
+<text x="656" y="1239.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">INT</text>
+<rect x="398" y="1272" width="266" height="138" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="398" y="1272" width="266" height="30" rx="9" fill="#7E6796"/>
+<rect x="398" y="1293" width="266" height="9" fill="#7E6796"/>
+<text x="408" y="1292" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">contact_threads</text>
+<text x="654" y="1291" font-size="9" fill="#E7F0EB" text-anchor="end" class="mono">1:1</text>
+<rect x="405" y="1308" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="418" y="1319" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="437" y="1319.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="656" y="1319.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<rect x="405" y="1328" width="26" height="15" rx="3" fill="#F4EFE6"/>
+<text x="418" y="1339" font-size="8.3" fill="#656F67" font-weight="700" text-anchor="middle" class="mono">UQ</text>
+<text x="437" y="1339.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">student_id</text>
+<text x="656" y="1339.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; students</text>
+<text x="437" y="1359.5" font-size="10" fill="#2F3530" class="mono">last_message_at</text>
+<text x="656" y="1359.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ?</text>
+<text x="437" y="1379.5" font-size="10" fill="#2F3530" class="mono">last_seq_id</text>
+<text x="656" y="1379.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">BIGINT (def 0)</text>
+<text x="437" y="1399.5" font-size="10" fill="#2F3530" class="mono">created_at</text>
+<text x="656" y="1399.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="706" y="1112" width="376" height="218" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="706" y="1112" width="376" height="30" rx="9" fill="#7E6796"/>
+<rect x="706" y="1133" width="376" height="9" fill="#7E6796"/>
+<text x="716" y="1132" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">contact_messages</text>
+<rect x="713" y="1148" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="726" y="1159" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="745" y="1159.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="1074" y="1159.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<rect x="713" y="1168" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="726" y="1179" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="745" y="1179.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">thread_id</text>
+<text x="1074" y="1179.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; threads</text>
+<rect x="713" y="1188" width="26" height="15" rx="3" fill="#F4EFE6"/>
+<text x="726" y="1199" font-size="8.3" fill="#656F67" font-weight="700" text-anchor="middle" class="mono">UQ</text>
+<text x="745" y="1199.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">client_msg_id</text>
+<text x="1074" y="1199.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(64) (冪等)</text>
+<text x="745" y="1219.5" font-size="10" fill="#2F3530" class="mono">seq_id</text>
+<text x="1074" y="1219.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">BIGINT (thread 遞增)</text>
+<rect x="713" y="1228" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="726" y="1239" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="745" y="1239.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">sender_id</text>
+<text x="1074" y="1239.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; users</text>
+<text x="745" y="1259.5" font-size="10" fill="#2F3530" class="mono">sender_role</text>
+<text x="1074" y="1259.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">user_role ENUM</text>
+<text x="745" y="1279.5" font-size="10" fill="#2F3530" class="mono">body</text>
+<text x="1074" y="1279.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT</text>
+<rect x="713" y="1288" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="726" y="1299" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="745" y="1299.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">attachment_asset_id</text>
+<text x="1074" y="1299.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID? -&gt; media</text>
+<text x="745" y="1319.5" font-size="10" fill="#2F3530" class="mono">created_at</text>
+<text x="1074" y="1319.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="1132" y="1112" width="384" height="98" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="1132" y="1112" width="384" height="30" rx="9" fill="#7E6796"/>
+<rect x="1132" y="1133" width="384" height="9" fill="#7E6796"/>
+<text x="1142" y="1132" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">message_read_receipts</text>
+<text x="1506" y="1131" font-size="9" fill="#E7F0EB" text-anchor="end" class="mono">N:M</text>
+<rect x="1139" y="1148" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="1152" y="1159" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="1171" y="1159.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">message_id</text>
+<text x="1508" y="1159.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; contact_messages</text>
+<rect x="1139" y="1168" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="1152" y="1179" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="1171" y="1179.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">user_id</text>
+<text x="1508" y="1179.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; users</text>
+<text x="1171" y="1199.5" font-size="10" fill="#2F3530" class="mono">read_at</text>
+<text x="1508" y="1199.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="706" y="1344" width="810" height="168" rx="12" fill="#FFFFFF" stroke="#7E6796" stroke-width="1"/>
+<text x="726" y="1372" font-size="12" fill="#7E6796" font-weight="700">聯絡簿與私密附件安全設計備註</text>
+<text x="726" y="1398" font-size="10.6" fill="#2F3530">• 冪等性保證：contact_messages 採 UNIQUE(thread_id, sender_id, client_msg_id)，防止 WS 重傳產生重複訊息。</text>
+<text x="726" y="1418" font-size="10.6" fill="#2F3530">• 斷線補同步：每條 thread 維護遞增 seq_id，重連時帶 since_seq_id / since_message_id 精準拉取漏掉的訊息。</text>
+<text x="726" y="1438" font-size="10.6" fill="#2F3530">• 已讀回條：可同時記錄單筆訊息已讀或群組「全部標記已讀 up to seq_id」，回推 WS 事件 read.updated。</text>
+<text x="726" y="1458" font-size="10.6" fill="#2F3530">• 私密附件：media_assets.visibility=&#39;private&#39; 的照片/檔案絕不暴露於靜態目錄，須經 Authz 驗證或短效簽名 URL（TTL 300s）。</text>
+<rect x="1592" y="1112" width="286" height="198" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="1592" y="1112" width="286" height="30" rx="9" fill="#656F67"/>
+<rect x="1592" y="1133" width="286" height="9" fill="#656F67"/>
+<text x="1602" y="1132" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">notifications</text>
+<rect x="1599" y="1148" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="1612" y="1159" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="1631" y="1159.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="1870" y="1159.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<rect x="1599" y="1168" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="1612" y="1179" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="1631" y="1179.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">user_id</text>
+<text x="1870" y="1179.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID -&gt; users</text>
+<text x="1631" y="1199.5" font-size="10" fill="#2F3530" class="mono">kind</text>
+<text x="1870" y="1199.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">notif_kind ENUM</text>
+<text x="1631" y="1219.5" font-size="10" fill="#2F3530" class="mono">title</text>
+<text x="1870" y="1219.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(160)</text>
+<text x="1631" y="1239.5" font-size="10" fill="#2F3530" class="mono">body</text>
+<text x="1870" y="1239.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TEXT</text>
+<text x="1631" y="1259.5" font-size="10" fill="#2F3530" class="mono">payload_json</text>
+<text x="1870" y="1259.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">JSONB</text>
+<text x="1631" y="1279.5" font-size="10" fill="#2F3530" class="mono">is_read</text>
+<text x="1870" y="1279.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">BOOLEAN</text>
+<text x="1631" y="1299.5" font-size="10" fill="#2F3530" class="mono">read_at / created_at</text>
+<text x="1870" y="1299.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="1900" y="1112" width="286" height="218" rx="9" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1.2" filter="url(#shadow-xs)"/>
+<rect x="1900" y="1112" width="286" height="30" rx="9" fill="#2F3530"/>
+<rect x="1900" y="1133" width="286" height="9" fill="#2F3530"/>
+<text x="1910" y="1132" font-size="11.5" fill="#FFFFFF" font-weight="700" class="mono">audit_logs</text>
+<rect x="1907" y="1148" width="26" height="15" rx="3" fill="#FCF5DF"/>
+<text x="1920" y="1159" font-size="8.3" fill="#A87718" font-weight="700" text-anchor="middle" class="mono">PK</text>
+<text x="1939" y="1159.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">id</text>
+<text x="2178" y="1159.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID</text>
+<rect x="1907" y="1168" width="26" height="15" rx="3" fill="#E6F0F7"/>
+<text x="1920" y="1179" font-size="8.3" fill="#4A7FA5" font-weight="700" text-anchor="middle" class="mono">FK</text>
+<text x="1939" y="1179.5" font-size="10" fill="#2F3530" font-weight="600" class="mono">actor_id</text>
+<text x="2178" y="1179.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID? -&gt; users</text>
+<text x="1939" y="1199.5" font-size="10" fill="#2F3530" class="mono">actor_role</text>
+<text x="2178" y="1199.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(24)</text>
+<text x="1939" y="1219.5" font-size="10" fill="#2F3530" class="mono">action</text>
+<text x="2178" y="1219.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(64)</text>
+<text x="1939" y="1239.5" font-size="10" fill="#2F3530" class="mono">entity_type</text>
+<text x="2178" y="1239.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">VARCHAR(48)</text>
+<text x="1939" y="1259.5" font-size="10" fill="#2F3530" class="mono">entity_id</text>
+<text x="2178" y="1259.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">UUID?</text>
+<text x="1939" y="1279.5" font-size="10" fill="#2F3530" class="mono">diff_json</text>
+<text x="2178" y="1279.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">JSONB?</text>
+<text x="1939" y="1299.5" font-size="10" fill="#2F3530" class="mono">ip_addr / user_agent</text>
+<text x="2178" y="1299.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">INET / TEXT</text>
+<text x="1939" y="1319.5" font-size="10" fill="#2F3530" class="mono">created_at</text>
+<text x="2178" y="1319.5" font-size="9.2" fill="#656F67" text-anchor="end" class="mono">TIMESTAMPTZ</text>
+<rect x="1592" y="1344" width="594" height="168" rx="12" fill="#FFFFFF" stroke="#D2C7B5" stroke-width="1"/>
+<text x="1612" y="1372" font-size="12" fill="#2F3530" font-weight="700">通知與稽核設計原則</text>
+<text x="1612" y="1398" font-size="10.6" fill="#656F67">• notifications：所有重要事件（聯絡簿發布、新訊息、預約審核、</text>
+<text x="1612" y="1418" font-size="10.6" fill="#656F67">  公告提醒）統一寫入並即時透過 WS notification.new 推播。</text>
+<text x="1612" y="1438" font-size="10.6" fill="#656F67">• audit_logs：僅允許 APPEND（不開放 DELETE/UPDATE API），</text>
+<text x="1612" y="1458" font-size="10.6" fill="#656F67">  記錄後台 CRUD、預約審核、家長邀請以及園長跨班檢閱聯絡簿。</text>
+<text x="1612" y="1478" font-size="10.6" fill="#656F67">• Email 通知紀錄可寫入 payload_json 或未來拆 notification_deliveries。</text>
+<path d="M 346 205 L 398 205" fill="none" stroke="#4F7A65" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 346 410 L 398 410" fill="none" stroke="#4F7A65" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 1058 208 L 1108 208" fill="none" stroke="#B86E29" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 1454 208 L 1402 208" fill="none" stroke="#B86E29" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 915 352 L 915 376" fill="none" stroke="#B86E29" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 1076 414 L 1134 414" fill="none" stroke="#B86E29" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 370 700 L 398 700" fill="none" stroke="#4A7FA5" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 370 904 L 398 904" fill="none" stroke="#4A7FA5" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 915 860 L 915 892" fill="none" stroke="#9A7214" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 1078 796 L 1124 796" fill="none" stroke="#9A7214" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 1498 796 L 1450 796" fill="none" stroke="#B86E29" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 1800 720 L 1846 720" fill="none" stroke="#B86E29" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 362 1152 L 398 1152" fill="none" stroke="#7E6796" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 664 1320 L 706 1164" fill="none" stroke="#7E6796" stroke-width="2" marker-end="url(#arr-muted)"/>
+<path d="M 1082 1152 L 1132 1152" fill="none" stroke="#7E6796" stroke-width="2" marker-end="url(#arr-muted)"/>
+<rect x="36" y="1558" width="2168" height="178" rx="16" fill="#FFFFFF" stroke="#D4E4DA" stroke-width="1.5" filter="url(#shadow-sm)"/>
+<text x="60" y="1590" font-size="15" fill="#365848" font-weight="700">golang-migrate SQL Migration 版本計畫（migrations/000001..000008_*.up/down.sql）</text>
+<rect x="60" y="1612" width="252" height="102" rx="10" fill="#E7F0EB" stroke="#D2C7B5" stroke-width="1"/>
+<rect x="72" y="1624" width="56" height="20" rx="10" fill="#365848"/>
+<text x="82" y="1637.5" font-size="10" fill="#FFFFFF" font-weight="600" class="mono">000001</text>
+<text x="72" y="1666" font-size="10.5" fill="#365848" font-weight="700" class="mono">init_extensions_and_enums</text>
+<text x="72" y="1690" font-size="10" fill="#656F67">pgcrypto · 7 個 ENUM · updated_at trigger</text>
+<rect x="325" y="1612" width="252" height="102" rx="10" fill="#FBF8F3" stroke="#D2C7B5" stroke-width="1"/>
+<rect x="337" y="1624" width="56" height="20" rx="10" fill="#365848"/>
+<text x="347" y="1637.5" font-size="10" fill="#FFFFFF" font-weight="600" class="mono">000002</text>
+<text x="337" y="1666" font-size="10.5" fill="#365848" font-weight="700" class="mono">identity_and_rbac</text>
+<text x="337" y="1690" font-size="10" fill="#656F67">users · refresh_tokens · parent_invitations</text>
+<rect x="590" y="1612" width="252" height="102" rx="10" fill="#E7F0EB" stroke="#D2C7B5" stroke-width="1"/>
+<rect x="602" y="1624" width="56" height="20" rx="10" fill="#365848"/>
+<text x="612" y="1637.5" font-size="10" fill="#FFFFFF" font-weight="600" class="mono">000003</text>
+<text x="602" y="1666" font-size="10.5" fill="#365848" font-weight="700" class="mono">school_structure</text>
+<text x="602" y="1690" font-size="10" fill="#656F67">classrooms · teachers · students · N:M 關聯</text>
+<rect x="855" y="1612" width="252" height="102" rx="10" fill="#FBF8F3" stroke="#D2C7B5" stroke-width="1"/>
+<rect x="867" y="1624" width="56" height="20" rx="10" fill="#365848"/>
+<text x="877" y="1637.5" font-size="10" fill="#FFFFFF" font-weight="600" class="mono">000004</text>
+<text x="867" y="1666" font-size="10.5" fill="#365848" font-weight="700" class="mono">media_and_public_content</text>
+<text x="867" y="1690" font-size="10" fill="#656F67">media_assets · philosophy_sections · facilities</text>
+<rect x="1120" y="1612" width="252" height="102" rx="10" fill="#E7F0EB" stroke="#D2C7B5" stroke-width="1"/>
+<rect x="1132" y="1624" width="56" height="20" rx="10" fill="#365848"/>
+<text x="1142" y="1637.5" font-size="10" fill="#FFFFFF" font-weight="600" class="mono">000005</text>
+<text x="1132" y="1666" font-size="10.5" fill="#365848" font-weight="700" class="mono">announcements_and_calendar</text>
+<text x="1132" y="1690" font-size="10" fill="#656F67">announcements · attachments · calendar_events</text>
+<rect x="1385" y="1612" width="252" height="102" rx="10" fill="#FBF8F3" stroke="#D2C7B5" stroke-width="1"/>
+<rect x="1397" y="1624" width="56" height="20" rx="10" fill="#365848"/>
+<text x="1407" y="1637.5" font-size="10" fill="#FFFFFF" font-weight="600" class="mono">000006</text>
+<text x="1397" y="1666" font-size="10.5" fill="#365848" font-weight="700" class="mono">tour_bookings</text>
+<text x="1397" y="1690" font-size="10" fill="#656F67">tour_slots · tour_bookings · 部分索引</text>
+<rect x="1650" y="1612" width="252" height="102" rx="10" fill="#E7F0EB" stroke="#D2C7B5" stroke-width="1"/>
+<rect x="1662" y="1624" width="56" height="20" rx="10" fill="#365848"/>
+<text x="1672" y="1637.5" font-size="10" fill="#FFFFFF" font-weight="600" class="mono">000007</text>
+<text x="1662" y="1666" font-size="10.5" fill="#365848" font-weight="700" class="mono">contact_book_and_realtime</text>
+<text x="1662" y="1690" font-size="10" fill="#656F67">entries · threads · msgs · receipts</text>
+<rect x="1915" y="1612" width="252" height="102" rx="10" fill="#FBF8F3" stroke="#D2C7B5" stroke-width="1"/>
+<rect x="1927" y="1624" width="56" height="20" rx="10" fill="#365848"/>
+<text x="1937" y="1637.5" font-size="10" fill="#FFFFFF" font-weight="600" class="mono">000008</text>
+<text x="1927" y="1666" font-size="10.5" fill="#365848" font-weight="700" class="mono">notifications_and_audit</text>
+<text x="1927" y="1690" font-size="10" fill="#656F67">notifications · audit_logs（append-only）</text>
+<text x="36" y="1762" font-size="11.5" fill="#656F67">完整欄位型別、NULL/DEFAULT、CHECK 約束與 SQL DDL 範例請參照 specs/db-schema.md。</text>
+<text x="2204" y="1762" font-size="11" fill="#8A948C" text-anchor="end" class="mono">05-sasd/db-er-diagram.svg · 2240×1780</text>
+  </g>
+</svg>
