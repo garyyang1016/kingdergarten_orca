@@ -18,7 +18,7 @@ import { adminApi, isAbortError, toursApi } from '../../api';
 import { ApiError } from '../../types/api';
 import type { TourBooking, TourSlot, TourStatus } from '../../types/entities';
 import { formatDateWithWeekday, formatTimeShort } from '../../utils/date';
-import { getRemainingSeats } from '../../utils/format';
+import { getRemainingSeats, mergeDefined } from '../../utils/format';
 import { useI18n } from '../../i18n';
 
 const STATUS_TABS: Array<{ value: '' | TourStatus; label: string }> = [
@@ -116,7 +116,7 @@ export function AdminToursPage() {
         notify_parent: notifyParent,
       });
       toast.success(`已更新為「${t.tourStatus[nextStatus]}」`);
-      setSelected(updated);
+      setSelected((prev) => (prev ? mergeDefined(prev, updated) : updated));
       void load();
     } catch (err) {
       toast.error('狀態更新失敗', err instanceof Error ? err.message : '請稍後再試');

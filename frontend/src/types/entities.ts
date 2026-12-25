@@ -41,14 +41,13 @@ export interface WsTicketResponse {
 }
 
 export interface InvitationVerifyResponse {
-  valid: boolean;
   masked_email?: string;
   full_name: string;
   relationship: string;
   expires_at?: string;
   students: Array<{
     id: string;
-    full_name: string;
+    display_name: string;
     classroom_name?: string;
   }>;
 }
@@ -72,6 +71,14 @@ export interface PhilosophySection {
   updated_at?: string;
 }
 
+export interface ClassroomTeacherSummary {
+  id: string;
+  name?: string;
+  display_name?: string;
+  title?: string;
+  is_lead?: boolean;
+}
+
 export interface Classroom {
   id: string;
   code: string;
@@ -84,12 +91,16 @@ export interface Classroom {
   student_count?: number;
   published_today_count?: number;
   acked_today_count?: number;
-  teachers?: Array<{
-    id: string;
-    display_name: string;
-    title?: string;
-    is_lead?: boolean;
-  }>;
+  teachers?: ClassroomTeacherSummary[];
+}
+
+export interface TeacherClassroomRef {
+  classroom_id?: string;
+  id?: string;
+  name?: string;
+  classroom_name?: string;
+  age_group?: string;
+  is_lead?: boolean;
 }
 
 export interface Teacher {
@@ -105,12 +116,7 @@ export interface Teacher {
   photo_url?: string | null;
   status: ContentStatus;
   sort_order: number;
-  classrooms?: Array<{
-    id: string;
-    name: string;
-    age_group?: string;
-    is_lead?: boolean;
-  }>;
+  classrooms?: TeacherClassroomRef[];
   updated_at?: string;
 }
 
@@ -141,7 +147,7 @@ export interface MediaAsset {
 }
 
 export interface SignedUrlResponse {
-  url: string;
+  signed_url: string;
   expires_in_sec: number;
 }
 
@@ -255,7 +261,9 @@ export interface TourBooking {
 
 export interface GuardianInfo {
   user_id: string;
+  display_name?: string;
   full_name?: string;
+  email?: string;
   relationship: string;
   is_primary_pickup?: boolean;
   can_sign_contact_book?: boolean;
@@ -272,7 +280,7 @@ export interface StudentSummary {
   allergies?: string | null;
   health_note?: string | null;
   is_active?: boolean;
-  today_entry_status?: EntryStatus | 'missing' | null;
+  today_entry_status?: EntryStatus | null;
   today_acked?: boolean;
   unread_count?: number;
   lead_teacher_name?: string | null;
@@ -370,6 +378,13 @@ export interface ContactMessage {
   }>;
 }
 
+export interface ContactMessagesResponse {
+  thread_id: string | null;
+  student_id: string;
+  last_seq_id: number;
+  messages: ContactMessage[];
+}
+
 export interface AppNotification {
   id: string;
   kind: NotifKind;
@@ -407,7 +422,7 @@ export interface ParentInvitationItem {
   student_ids: string[];
   status: InviteStatus;
   expires_at: string;
-  token?: string;
+  invitation_token?: string;
   created_at?: string;
 }
 

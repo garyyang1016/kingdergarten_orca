@@ -18,7 +18,7 @@ import { isAbortError, toursApi } from '../../api';
 import { ApiError } from '../../types/api';
 import type { TourBooking, TourSlot } from '../../types/entities';
 import { formatDateWithWeekday, formatTimeShort } from '../../utils/date';
-import { getRemainingSeats } from '../../utils/format';
+import { getRemainingSeats, mergeDefined } from '../../utils/format';
 import { isValidEmail, isValidPhoneLast4, isValidTaiwanPhone } from '../../utils/validation';
 import { useI18n } from '../../i18n';
 
@@ -160,7 +160,7 @@ export function TourBookingPage() {
     setCancelling(true);
     try {
       const updated = await toursApi.cancelBooking(lookupResult.booking_code, lookupLast4);
-      setLookupResult(updated);
+      setLookupResult((prev) => (prev ? mergeDefined(prev, updated) : updated));
       toast.success('預約已取消', '名額已釋放，如需再次參觀歡迎重新預約。');
       void loadSlots();
     } catch (err) {

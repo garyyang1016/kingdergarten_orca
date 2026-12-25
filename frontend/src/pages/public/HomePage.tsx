@@ -242,7 +242,7 @@ export function HomePage() {
             <div className="stack-4">
               <div className="section__header" style={{ marginBottom: 0 }}>
                 <h2 className="section__title">最新置頂公告</h2>
-                <Link to="/announcements" className="text-primary" style={{ fontSize: 13, fontWeight: 700 }}>
+                <Link to="/announcements" className="text-primary inline-action-link" style={{ fontSize: 13, fontWeight: 700 }}>
                   檢視全部公告 →
                 </Link>
               </div>
@@ -284,7 +284,7 @@ export function HomePage() {
             <div className="stack-4">
               <div className="section__header" style={{ marginBottom: 0 }}>
                 <h2 className="section__title">近期行事曆活動</h2>
-                <Link to="/calendar" className="text-primary" style={{ fontSize: 13, fontWeight: 700 }}>
+                <Link to="/calendar" className="text-primary inline-action-link" style={{ fontSize: 13, fontWeight: 700 }}>
                   前往行事曆 →
                 </Link>
               </div>
@@ -357,7 +357,7 @@ export function HomePage() {
                 <div className="stack-4">
                   <div className="section__header" style={{ marginBottom: 0 }}>
                     <h2 className="section__title">師資團隊預覽</h2>
-                    <Link to="/teachers" className="text-primary" style={{ fontSize: 13, fontWeight: 700 }}>
+                    <Link to="/teachers" className="text-primary inline-action-link" style={{ fontSize: 13, fontWeight: 700 }}>
                       全部師資 →
                     </Link>
                   </div>
@@ -395,7 +395,7 @@ export function HomePage() {
                 <div className="stack-4">
                   <div className="section__header" style={{ marginBottom: 0 }}>
                     <h2 className="section__title">環境空間預覽</h2>
-                    <Link to="/facilities" className="text-primary" style={{ fontSize: 13, fontWeight: 700 }}>
+                    <Link to="/facilities" className="text-primary inline-action-link" style={{ fontSize: 13, fontWeight: 700 }}>
                       全部空間 →
                     </Link>
                   </div>

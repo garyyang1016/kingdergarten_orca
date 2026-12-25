@@ -3,6 +3,7 @@ import { buildQueryString } from '../utils/format';
 import type {
   ContactBookEntry,
   ContactMessage,
+  ContactMessagesResponse,
   StudentSummary,
   UpsertContactEntryRequest,
 } from '../types/entities';
@@ -37,19 +38,25 @@ export const contactBookApi = {
     });
   },
 
-  listMessages(
+  async listMessages(
     studentId: string,
     params?: { since_seq_id?: number; limit?: number },
     signal?: AbortSignal,
-  ): Promise<ContactMessage[]> {
+  ): Promise<ContactMessagesResponse> {
     const qs = buildQueryString({
       since_seq_id: params?.since_seq_id,
       limit: params?.limit ?? 50,
     });
-    return requestData<ContactMessage[]>(
+    const res = await requestData<ContactMessagesResponse>(
       `/contact-book/threads/${encodeURIComponent(studentId)}/messages${qs}`,
       { signal },
     );
+    return {
+      thread_id: res?.thread_id ?? null,
+      student_id: res?.student_id ?? studentId,
+      last_seq_id: typeof res?.last_seq_id === 'number' ? res.last_seq_id : 0,
+      messages: Array.isArray(res?.messages) ? res.messages : [],
+    };
   },
 
   sendMessageRest(

@@ -105,7 +105,7 @@ export function AdminDashboardPage() {
         <div className="kpi-card">
           <span className="text-muted" style={{ fontSize: 12.5 }}>待審核參觀預約</span>
           <strong className="kpi-card__value tabular-nums">{pendingTotal} 組</strong>
-          <Link to="/admin/tours" className="text-accent" style={{ fontSize: 12, fontWeight: 600 }}>
+          <Link to="/admin/tours" className="text-accent inline-action-link" style={{ fontSize: 12, fontWeight: 600 }}>
             立即處理 →
           </Link>
         </div>
@@ -119,14 +119,14 @@ export function AdminDashboardPage() {
         <div className="kpi-card">
           <span className="text-muted" style={{ fontSize: 12.5 }}>有效公開公告數</span>
           <strong className="kpi-card__value tabular-nums">{announcementTotal} 則</strong>
-          <Link to="/admin/announcements-calendar" className="text-primary" style={{ fontSize: 12, fontWeight: 600 }}>
+          <Link to="/admin/announcements-calendar" className="text-primary inline-action-link" style={{ fontSize: 12, fontWeight: 600 }}>
             管理公告 →
           </Link>
         </div>
         <div className="kpi-card">
           <span className="text-muted" style={{ fontSize: 12.5 }}>本月行事曆活動</span>
           <strong className="kpi-card__value tabular-nums">{calendarTotal} 場</strong>
-          <Link to="/calendar" className="text-primary" style={{ fontSize: 12, fontWeight: 600 }}>
+          <Link to="/calendar" className="text-primary inline-action-link" style={{ fontSize: 12, fontWeight: 600 }}>
             檢視行事曆 →
           </Link>
         </div>
@@ -140,7 +140,7 @@ export function AdminDashboardPage() {
           <Card className="stack-4">
             <div className="row-between">
               <h2 style={{ fontSize: 17, fontWeight: 700 }}>待審核預約清單（前 5 筆）</h2>
-              <Link to="/admin/tours" className="text-primary" style={{ fontSize: 12.5, fontWeight: 600 }}>
+              <Link to="/admin/tours" className="text-primary inline-action-link" style={{ fontSize: 12.5, fontWeight: 600 }}>
                 全部預約 <ArrowRight size={13} style={{ display: 'inline' }} />
               </Link>
             </div>
@@ -221,7 +221,7 @@ export function AdminDashboardPage() {
       <Card className="stack-4">
         <div className="row-between">
           <h2 style={{ fontSize: 17, fontWeight: 700 }}>近期系統動態與稽核摘要（audit_logs）</h2>
-          <Link to="/admin/accounts-classes?tab=audit" className="text-primary" style={{ fontSize: 12.5, fontWeight: 600 }}>
+          <Link to="/admin/accounts-classes?tab=audit" className="text-primary inline-action-link" style={{ fontSize: 12.5, fontWeight: 600 }}>
             完整稽核紀錄 →
           </Link>
         </div>

@@ -332,6 +332,15 @@
   border: 1px solid transparent;
 }
 
+@media (max-width: 767px) {
+  .calendar-event-pill {
+    min-height: var(--touch-target);
+    display: flex;
+    align-items: center;
+    padding: 6px 8px;
+  }
+}
+
 .calendar-event-pill--school_event {
   background: var(--color-primary-soft);
   color: var(--color-primary-dark);

@@ -16,20 +16,30 @@ import {
   TextInput,
   useToast,
 } from '../../components';
-import { adminApi, isAbortError, publicApi } from '../../api';
+import { adminApi, isAbortError } from '../../api';
+import type { TeacherClassroomAssignment } from '../../api/admin';
 import { ApiError } from '../../types/api';
-import type { ContentStatus, Facility, FacilityZone, PhilosophySection, Teacher } from '../../types/entities';
+import type { Classroom, ContentStatus, Facility, FacilityZone, PhilosophySection, Teacher } from '../../types/entities';
 import { useI18n } from '../../i18n';
 
 type TabKey = 'philosophy' | 'teachers' | 'facilities';
+
+const STATUS_FILTERS: Array<{ value: '' | ContentStatus; label: string }> = [
+  { value: '', label: '全部狀態' },
+  { value: 'published', label: '已發布' },
+  { value: 'draft', label: '草稿' },
+  { value: 'archived', label: '已下架' },
+];
 
 export function AdminContentPage() {
   const { t } = useI18n();
   const toast = useToast();
   const [tab, setTab] = useState<TabKey>('teachers');
+  const [statusFilter, setStatusFilter] = useState<'' | ContentStatus>('');
   const [philosophy, setPhilosophy] = useState<PhilosophySection[]>([]);
   const [teachers, setTeachers] = useState<Teacher[]>([]);
   const [facilities, setFacilities] = useState<Facility[]>([]);
+  const [classrooms, setClassrooms] = useState<Classroom[]>([]);
   const [loading, setLoading] = useState(true);
   const [offline, setOffline] = useState(false);
 
@@ -54,6 +64,7 @@ export function AdminContentPage() {
   const [teSpec, setTeSpec] = useState('');
   const [teYears, setTeYears] = useState(3);
   const [tePhotoId, setTePhotoId] = useState<string | null>(null);
+  const [teClassrooms, setTeClassrooms] = useState<TeacherClassroomAssignment[]>([]);
 
   // Facility fields
   const [faZone, setFaZone] = useState<FacilityZone>('classroom');
@@ -66,25 +77,31 @@ export function AdminContentPage() {
   const [status, setStatus] = useState<ContentStatus>('published');
   const [sortOrder, setSortOrder] = useState(0);
 
-  const load = useCallback(async (signal?: AbortSignal) => {
-    setLoading(true);
-    setOffline(false);
-    const results = await Promise.allSettled([
-      publicApi.getPhilosophy(signal),
-      publicApi.getTeachers(undefined, signal),
-      publicApi.getFacilities(undefined, signal),
-    ]);
-    if (signal?.aborted) return;
-    let anyOffline = false;
-    if (results[0].status === 'fulfilled') setPhilosophy(results[0].value);
-    else if (!isAbortError(results[0].reason) && results[0].reason instanceof ApiError && results[0].reason.isOffline) anyOffline = true;
-    if (results[1].status === 'fulfilled') setTeachers(results[1].value);
-    else if (!isAbortError(results[1].reason) && results[1].reason instanceof ApiError && results[1].reason.isOffline) anyOffline = true;
-    if (results[2].status === 'fulfilled') setFacilities(results[2].value);
-    else if (!isAbortError(results[2].reason) && results[2].reason instanceof ApiError && results[2].reason.isOffline) anyOffline = true;
-    setOffline(anyOffline);
-    setLoading(false);
-  }, []);
+  const load = useCallback(
+    async (signal?: AbortSignal) => {
+      setLoading(true);
+      setOffline(false);
+      const st = statusFilter || undefined;
+      const results = await Promise.allSettled([
+        adminApi.listPhilosophy(st, signal),
+        adminApi.listTeachers(st, signal),
+        adminApi.listFacilities(st, signal),
+        adminApi.listClassrooms(signal),
+      ]);
+      if (signal?.aborted) return;
+      let anyOffline = false;
+      if (results[0].status === 'fulfilled') setPhilosophy(results[0].value);
+      else if (!isAbortError(results[0].reason) && results[0].reason instanceof ApiError && results[0].reason.isOffline) anyOffline = true;
+      if (results[1].status === 'fulfilled') setTeachers(results[1].value);
+      else if (!isAbortError(results[1].reason) && results[1].reason instanceof ApiError && results[1].reason.isOffline) anyOffline = true;
+      if (results[2].status === 'fulfilled') setFacilities(results[2].value);
+      else if (!isAbortError(results[2].reason) && results[2].reason instanceof ApiError && results[2].reason.isOffline) anyOffline = true;
+      if (results[3].status === 'fulfilled') setClassrooms(results[3].value);
+      setOffline(anyOffline);
+      setLoading(false);
+    },
+    [statusFilter],
+  );
 
   useEffect(() => {
     const controller = new AbortController();
@@ -109,6 +126,7 @@ export function AdminContentPage() {
     setTeSpec('');
     setTeYears(3);
     setTePhotoId(null);
+    setTeClassrooms([]);
     setFaZone('classroom');
     setFaName('');
     setFaArea('');
@@ -142,6 +160,14 @@ export function AdminContentPage() {
     setTeSpec((item.specialties || []).join(', '));
     setTeYears(item.years_experience);
     setTePhotoId(item.photo_asset_id || null);
+    setTeClassrooms(
+      (item.classrooms ?? [])
+        .map((c) => {
+          const classroomId = c.classroom_id ?? c.id ?? '';
+          return classroomId ? { classroom_id: classroomId, is_lead: Boolean(c.is_lead) } : null;
+        })
+        .filter((x): x is TeacherClassroomAssignment => x !== null),
+    );
     setStatus(item.status);
     setSortOrder(item.sort_order);
     setDrawerOpen(true);
@@ -159,6 +185,20 @@ export function AdminContentPage() {
     setStatus(item.status);
     setSortOrder(item.sort_order);
     setDrawerOpen(true);
+  };
+
+  const toggleTeacherClassroom = (classroomId: string) => {
+    setTeClassrooms((prev) => {
+      const exists = prev.some((c) => c.classroom_id === classroomId);
+      if (exists) return prev.filter((c) => c.classroom_id !== classroomId);
+      return [...prev, { classroom_id: classroomId, is_lead: false }];
+    });
+  };
+
+  const toggleTeacherClassroomLead = (classroomId: string) => {
+    setTeClassrooms((prev) =>
+      prev.map((c) => (c.classroom_id === classroomId ? { ...c, is_lead: !c.is_lead } : c)),
+    );
   };
 
   const handleSave = async () => {
@@ -186,6 +226,10 @@ export function AdminContentPage() {
           specialties: teSpec.split(',').map((s) => s.trim()).filter(Boolean),
           years_experience: teYears,
           photo_asset_id: tePhotoId,
+          classrooms: teClassrooms.map((c) => ({
+            classroom_id: c.classroom_id,
+            is_lead: c.is_lead,
+          })),
           status,
           sort_order: sortOrder,
         };
@@ -253,6 +297,8 @@ export function AdminContentPage() {
     }
   };
 
+  const classroomNameMap = new Map(classrooms.map((c) => [c.id, c.name]));
+
   return (
     <div className="stack-5">
       <div className="row-between">
@@ -261,7 +307,7 @@ export function AdminContentPage() {
             內容維護管理
           </h1>
           <p className="text-muted" style={{ fontSize: 13.5 }}>
-            集中維護官網教學方針、師資介紹、環境與教具資源之上下架、排序與公開圖片
+            集中維護官網教學方針、師資介紹、環境與教具資源（含草稿／已下架）之上下架、排序與公開圖片
           </p>
         </div>
         <Button variant="primary" onClick={openCreate}>
@@ -293,11 +339,24 @@ export function AdminContentPage() {
         ))}
       </div>
 
+      <div className="chip-bar" role="group" aria-label="內容狀態篩選">
+        {STATUS_FILTERS.map((sf) => (
+          <button
+            key={sf.value || 'all'}
+            type="button"
+            className={`chip${statusFilter === sf.value ? ' is-active' : ''}`}
+            onClick={() => setStatusFilter(sf.value)}
+          >
+            {sf.label}
+          </button>
+        ))}
+      </div>
+
       {loading ? (
         <LoadingSkeleton rows={4} height={60} />
       ) : tab === 'philosophy' ? (
         philosophy.length === 0 ? (
-          <EmptyState title="尚無教學方針內容" action={<Button variant="soft" onClick={openCreate}>立即新增</Button>} />
+          <EmptyState title="尚無符合條件的教學方針內容" action={<Button variant="soft" onClick={openCreate}>立即新增</Button>} />
         ) : (
           <Card style={{ padding: 0, overflow: 'hidden' }}>
             <div className="table-wrap" style={{ border: 'none' }}>
@@ -324,7 +383,7 @@ export function AdminContentPage() {
                       </td>
                       <td><Badge tone="neutral">{item.section_type}</Badge></td>
                       <td style={{ fontWeight: 600 }}>{item.title}</td>
-                      <td><Badge tone={item.status === 'published' ? 'success' : 'warning'}>{t.contentStatus[item.status]}</Badge></td>
+                      <td><Badge tone={item.status === 'published' ? 'success' : item.status === 'draft' ? 'warning' : 'neutral'}>{t.contentStatus[item.status]}</Badge></td>
                       <td><Switch checked={item.status === 'published'} label="" onChange={() => void togglePublish('philosophy', item.id, item.status)} /></td>
                       <td>
                         <div className="row">
@@ -341,7 +400,7 @@ export function AdminContentPage() {
         )
       ) : tab === 'teachers' ? (
         teachers.length === 0 ? (
-          <EmptyState title="尚無師資資料" action={<Button variant="soft" onClick={openCreate}>立即新增</Button>} />
+          <EmptyState title="尚無符合條件的師資資料" action={<Button variant="soft" onClick={openCreate}>立即新增</Button>} />
         ) : (
           <Card style={{ padding: 0, overflow: 'hidden' }}>
             <div className="table-wrap" style={{ border: 'none' }}>
@@ -367,8 +426,22 @@ export function AdminContentPage() {
                         </div>
                       </td>
                       <td><strong>{item.display_name}</strong> · <span className="text-muted">{item.title}</span></td>
-                      <td>{item.classrooms?.map((c) => c.name).join('、') || '—'}</td>
-                      <td><Badge tone={item.status === 'published' ? 'success' : 'warning'}>{t.contentStatus[item.status]}</Badge></td>
+                      <td>
+                        {item.classrooms && item.classrooms.length > 0
+                          ? item.classrooms
+                              .map((c) => {
+                                const name =
+                                  c.name ||
+                                  c.classroom_name ||
+                                  classroomNameMap.get(c.classroom_id ?? c.id ?? '') ||
+                                  c.classroom_id ||
+                                  c.id;
+                                return `${name}${c.is_lead ? '（主導師）' : ''}`;
+                              })
+                              .join('、')
+                          : '—'}
+                      </td>
+                      <td><Badge tone={item.status === 'published' ? 'success' : item.status === 'draft' ? 'warning' : 'neutral'}>{t.contentStatus[item.status]}</Badge></td>
                       <td><Switch checked={item.status === 'published'} label="" onChange={() => void togglePublish('teachers', item.id, item.status)} /></td>
                       <td>
                         <div className="row">
@@ -384,7 +457,7 @@ export function AdminContentPage() {
           </Card>
         )
       ) : facilities.length === 0 ? (
-        <EmptyState title="尚無環境資源資料" action={<Button variant="soft" onClick={openCreate}>立即新增</Button>} />
+        <EmptyState title="尚無符合條件的環境資源資料" action={<Button variant="soft" onClick={openCreate}>立即新增</Button>} />
       ) : (
         <Card style={{ padding: 0, overflow: 'hidden' }}>
           <div className="table-wrap" style={{ border: 'none' }}>
@@ -411,7 +484,7 @@ export function AdminContentPage() {
                     </td>
                     <td><Badge tone="primary">{t.facilityZones[item.zone]}</Badge></td>
                     <td style={{ fontWeight: 600 }}>{item.name}</td>
-                    <td><Badge tone={item.status === 'published' ? 'success' : 'warning'}>{t.contentStatus[item.status]}</Badge></td>
+                    <td><Badge tone={item.status === 'published' ? 'success' : item.status === 'draft' ? 'warning' : 'neutral'}>{t.contentStatus[item.status]}</Badge></td>
                     <td><Switch checked={item.status === 'published'} label="" onChange={() => void togglePublish('facilities', item.id, item.status)} /></td>
                     <td>
                       <div className="row">
@@ -479,6 +552,40 @@ export function AdminContentPage() {
                 <FieldWrapper id="te-years" label="教學年資">
                   <TextInput id="te-years" type="number" min={0} value={teYears} onChange={(e) => setTeYears(Number(e.target.value) || 0)} />
                 </FieldWrapper>
+              </div>
+              <div className="stack-2">
+                <span className="field__label">負責班級指派（N:M · classroom_teachers）</span>
+                {classrooms.length === 0 ? (
+                  <p className="text-muted" style={{ fontSize: 12.5 }}>目前尚無班級清單。</p>
+                ) : (
+                  <div className="stack-2">
+                    {classrooms.map((cls) => {
+                      const assigned = teClassrooms.find((c) => c.classroom_id === cls.id);
+                      return (
+                        <div key={cls.id} className="row-between" style={{ padding: '6px 10px', borderRadius: 10, background: 'var(--color-bg)', border: '1px solid var(--color-border)' }}>
+                          <label className="checkbox-row">
+                            <input
+                              type="checkbox"
+                              checked={Boolean(assigned)}
+                              onChange={() => toggleTeacherClassroom(cls.id)}
+                            />
+                            <span>{cls.name}（{cls.age_group}）</span>
+                          </label>
+                          {assigned ? (
+                            <label className="checkbox-row">
+                              <input
+                                type="checkbox"
+                                checked={assigned.is_lead}
+                                onChange={() => toggleTeacherClassroomLead(cls.id)}
+                              />
+                              <span style={{ fontSize: 12 }}>主導師</span>
+                            </label>
+                          ) : null}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
               <FieldWrapper id="te-cred" label="學歷與證照">
                 <TextArea id="te-cred" value={teCred} onChange={(e) => setTeCred(e.target.value)} />

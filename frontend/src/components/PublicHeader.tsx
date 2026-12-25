@@ -25,7 +25,7 @@ export function PublicHeader() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link to="/" aria-label={t.brand.name}>
+        <Link to="/" className="site-header__brand-link" aria-label={t.brand.name}>
           <BrandLogo />
         </Link>
 

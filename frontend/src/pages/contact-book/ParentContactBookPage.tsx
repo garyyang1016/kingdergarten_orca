@@ -18,6 +18,7 @@ import { useWsEvent } from '../../ws/useWs';
 import { ApiError } from '../../types/api';
 import type { ContactBookEntry, StudentSummary } from '../../types/entities';
 import { addDays, calcNapMinutes, formatDateTimeTaipei, formatDateWithWeekday, getTodayISO, parseISODate, toISODate } from '../../utils/date';
+import { mergeDefined } from '../../utils/format';
 import { ChatThreadPanel } from './ChatThreadPanel';
 
 export function ParentContactBookPage() {
@@ -104,7 +105,8 @@ export function ParentContactBookPage() {
     setAcking(true);
     try {
       const updated = await contactBookApi.ackEntry(entry.id, ackNote.trim() || undefined);
-      setEntry(updated);
+      setEntry((prev) => (prev ? mergeDefined(prev, updated) : updated));
+      void loadEntry(selectedStudentId, entryDate);
       toast.success('已完成確認簽名', '老師與其他共同監護人將同步看到已確認狀態。');
     } catch (err) {
       toast.error('簽名失敗', err instanceof Error ? err.message : '請稍後再試');

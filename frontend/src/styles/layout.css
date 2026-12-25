@@ -128,12 +128,22 @@
   }
 }
 
+.site-header__brand-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  flex-shrink: 0;
+}
+
 .site-header__menu-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: var(--touch-target);
   height: var(--touch-target);
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  flex-shrink: 0;
   border-radius: var(--radius-md);
   color: var(--color-primary-dark);
   background: var(--color-surface);
@@ -267,6 +277,18 @@
   transition: color var(--duration-fast);
 }
 
+@media (max-width: 767px) {
+  .site-footer__links {
+    gap: 0;
+  }
+
+  .site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+}
+
 .site-footer__links a:hover {
   color: var(--color-primary-dark);
 }
@@ -305,7 +327,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
   padding: var(--space-2) var(--space-4);
   max-width: 1440px;
   margin: 0 auto;
@@ -313,6 +336,7 @@
 
 @media (min-width: 768px) {
   .cb-header__inner {
+    flex-wrap: nowrap;
     padding-inline: var(--space-6);
   }
 }
@@ -321,8 +345,16 @@
 .cb-header__right {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  gap: var(--space-2);
   min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .cb-header__right button.badge {
+    min-height: var(--touch-target);
+    padding-inline: 12px;
+  }
 }
 
 .cb-main {
@@ -531,28 +563,51 @@
   }
 }
 
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > *,
+.grid-5 > * {
+  min-width: 0;
+}
+
 .stack-2 {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  min-width: 0;
 }
 
 .stack-3 {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  min-width: 0;
 }
 
 .stack-4 {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  min-width: 0;
 }
 
 .stack-6 {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
+  min-width: 0;
+}
+
+.inline-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 767px) {
+  .inline-action-link {
+    min-height: var(--touch-target);
+  }
 }
 
 .row {

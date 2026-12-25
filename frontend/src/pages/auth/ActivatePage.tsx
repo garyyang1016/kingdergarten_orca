@@ -148,7 +148,7 @@ export function ActivatePage() {
                   <span className="text-muted" style={{ fontSize: 12.5 }}>綁定幼生：</span>
                   {inviteInfo.students.map((st) => (
                     <Badge key={st.id} tone="primary">
-                      {st.full_name}{st.classroom_name ? `（${st.classroom_name}）` : ''}
+                      {st.display_name}{st.classroom_name ? `（${st.classroom_name}）` : ''}
                     </Badge>
                   ))}
                 </div>

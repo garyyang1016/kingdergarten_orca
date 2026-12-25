@@ -72,15 +72,20 @@ export function ChatThreadPanel({ studentId, title, subtitle, readOnly = false }
       if (!sinceSeqId) setLoading(true);
       setError(null);
       try {
-        const list = await contactBookApi.listMessages(
+        const res = await contactBookApi.listMessages(
           studentId,
           { since_seq_id: sinceSeqId, limit: 50 },
           signal,
         );
         if (signal?.aborted) return;
+        const incoming = Array.isArray(res.messages) ? res.messages : [];
+        const responseLastSeq = typeof res.last_seq_id === 'number' ? res.last_seq_id : 0;
         setMessages((prev) => {
-          const merged = sinceSeqId ? mergeMessages(prev, list) : mergeMessages([], list);
-          const maxSeq = merged.reduce((max, m) => Math.max(max, m.seq_id || 0), lastSeqRef.current);
+          const merged = sinceSeqId ? mergeMessages(prev, incoming) : mergeMessages([], incoming);
+          const maxSeq = merged.reduce(
+            (max, m) => Math.max(max, m.seq_id || 0),
+            Math.max(lastSeqRef.current, responseLastSeq),
+          );
           lastSeqRef.current = maxSeq;
           manager.updateLastSeqId(studentId, maxSeq);
           return merged;

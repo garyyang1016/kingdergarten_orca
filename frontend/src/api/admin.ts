@@ -23,8 +23,17 @@ import type {
 } from '../types/entities';
 import type { PagedResult } from '../types/api';
 
+export interface TeacherClassroomAssignment {
+  classroom_id: string;
+  is_lead: boolean;
+}
+
 export const adminApi = {
   /* Philosophy */
+  listPhilosophy(status?: ContentStatus, signal?: AbortSignal): Promise<PhilosophySection[]> {
+    const qs = buildQueryString({ status });
+    return requestData<PhilosophySection[]>(`/admin/philosophy${qs}`, { signal });
+  },
   createPhilosophy(payload: Partial<PhilosophySection>): Promise<PhilosophySection> {
     return requestData<PhilosophySection>('/admin/philosophy', { method: 'POST', body: payload });
   },
@@ -39,10 +48,19 @@ export const adminApi = {
   },
 
   /* Teachers */
-  createTeacher(payload: Partial<Teacher> & { classroom_ids?: string[] }): Promise<Teacher> {
+  listTeachers(status?: ContentStatus, signal?: AbortSignal): Promise<Teacher[]> {
+    const qs = buildQueryString({ status });
+    return requestData<Teacher[]>(`/admin/teachers${qs}`, { signal });
+  },
+  createTeacher(
+    payload: Omit<Partial<Teacher>, 'classrooms'> & { classrooms?: TeacherClassroomAssignment[] },
+  ): Promise<Teacher> {
     return requestData<Teacher>('/admin/teachers', { method: 'POST', body: payload });
   },
-  updateTeacher(id: string, payload: Partial<Teacher> & { classroom_ids?: string[] }): Promise<Teacher> {
+  updateTeacher(
+    id: string,
+    payload: Omit<Partial<Teacher>, 'classrooms'> & { classrooms?: TeacherClassroomAssignment[] },
+  ): Promise<Teacher> {
     return requestData<Teacher>(`/admin/teachers/${encodeURIComponent(id)}`, {
       method: 'PATCH',
       body: payload,
@@ -53,6 +71,10 @@ export const adminApi = {
   },
 
   /* Facilities */
+  listFacilities(status?: ContentStatus, signal?: AbortSignal): Promise<Facility[]> {
+    const qs = buildQueryString({ status });
+    return requestData<Facility[]>(`/admin/facilities${qs}`, { signal });
+  },
   createFacility(payload: Partial<Facility> & { zone: FacilityZone }): Promise<Facility> {
     return requestData<Facility>('/admin/facilities', { method: 'POST', body: payload });
   },
@@ -67,6 +89,17 @@ export const adminApi = {
   },
 
   /* Announcements */
+  listAnnouncements(
+    params: { status?: ContentStatus; page?: number; page_size?: number } = {},
+    signal?: AbortSignal,
+  ): Promise<PagedResult<Announcement>> {
+    const qs = buildQueryString({
+      status: params.status,
+      page: params.page ?? 1,
+      page_size: params.page_size ?? 50,
+    });
+    return requestPaged<Announcement>(`/admin/announcements${qs}`, { signal });
+  },
   createAnnouncement(payload: {
     category: AnnouncementCategory;
     title: string;
@@ -79,6 +112,27 @@ export const adminApi = {
   }): Promise<Announcement> {
     return requestData<Announcement>('/admin/announcements', { method: 'POST', body: payload });
   },
+  updateAnnouncement(
+    id: string,
+    payload: Partial<{
+      category: AnnouncementCategory;
+      title: string;
+      summary: string;
+      body_md: string;
+      is_pinned: boolean;
+      status: ContentStatus;
+      publish_at: string | null;
+      unpublish_at: string | null;
+    }>,
+  ): Promise<Announcement> {
+    return requestData<Announcement>(`/admin/announcements/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: payload,
+    });
+  },
+  deleteAnnouncement(id: string): Promise<void> {
+    return requestData<void>(`/admin/announcements/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  },
   updateAnnouncementStatus(id: string, status: ContentStatus): Promise<Announcement> {
     return requestData<Announcement>(`/admin/announcements/${encodeURIComponent(id)}/status`, {
       method: 'PATCH',
@@ -87,6 +141,17 @@ export const adminApi = {
   },
 
   /* Calendar Events */
+  listCalendarEvents(
+    params: { status?: ContentStatus; from?: string; to?: string } = {},
+    signal?: AbortSignal,
+  ): Promise<CalendarEvent[]> {
+    const qs = buildQueryString({
+      status: params.status,
+      from: params.from,
+      to: params.to,
+    });
+    return requestData<CalendarEvent[]>(`/admin/calendar/events${qs}`, { signal });
+  },
   createCalendarEvent(payload: {
     category: EventCategory;
     title: string;
@@ -118,6 +183,9 @@ export const adminApi = {
       method: 'PATCH',
       body: payload,
     });
+  },
+  deleteCalendarEvent(id: string): Promise<void> {
+    return requestData<void>(`/admin/calendar/events/${encodeURIComponent(id)}`, { method: 'DELETE' });
   },
 
   /* Tour Slots & Bookings */
