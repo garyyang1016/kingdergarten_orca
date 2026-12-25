@@ -1,0 +1,21 @@
+# Environment & secrets (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+
+# Rust build artifacts
+/target/
+target/
+Cargo.lock.bak
+
+# Local runtime uploads (private & public media)
+/data/
+data/uploads/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
