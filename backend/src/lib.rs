@@ -201,16 +201,21 @@ pub fn build_router(state: Arc<AppState>) -> Router {
             get(routes::admin::list_announcements).post(routes::admin::create_announcement),
         )
         .route(
+            "/admin/announcements/{id}",
+            patch(routes::admin::update_announcement).delete(routes::admin::delete_announcement),
+        )
+        .route(
             "/admin/announcements/{id}/status",
             patch(routes::admin::update_announcement_status),
         )
         .route(
             "/admin/calendar/events",
-            post(routes::admin::create_calendar_event),
+            get(routes::admin::list_calendar_events).post(routes::admin::create_calendar_event),
         )
         .route(
             "/admin/calendar/events/{id}",
-            patch(routes::admin::update_calendar_event),
+            patch(routes::admin::update_calendar_event)
+                .delete(routes::admin::delete_calendar_event),
         )
         .route("/admin/tour-slots", post(routes::admin::create_tour_slot))
         .route(

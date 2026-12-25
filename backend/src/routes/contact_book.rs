@@ -20,7 +20,7 @@ use crate::security::auth_extractor::{
 use crate::services::contact_book::{
     ensure_thread, mark_thread_read, send_contact_message, SendMessageError,
 };
-use crate::ws::protocol::{EntryPublishedData, NotificationNewData, WsEnvelope};
+use crate::ws::protocol::{taipei_today, EntryPublishedData, NotificationNewData, WsEnvelope};
 use crate::AppState;
 
 #[derive(Debug, Deserialize)]
@@ -91,6 +91,9 @@ pub async fn list_accessible_students(
     headers: HeaderMap,
     user: AuthUser,
 ) -> ApiResult<impl IntoResponse> {
+    let today_tpe = taipei_today();
+    let is_parent = user.role == UserRole::Parent;
+
     let rows = match user.role {
         UserRole::Admin => {
             record_audit(
@@ -107,30 +110,79 @@ pub async fn list_accessible_students(
             sqlx::query(
                 "SELECT s.id, s.full_name, s.nickname, s.birth_date, s.allergies, s.health_note, \
                         s.classroom_id, c.name AS classroom_name, c.age_group, \
-                        COALESCE(t.last_seq_id, 0) AS last_seq_id, t.last_message_at \
+                        COALESCE(t.last_seq_id, 0) AS last_seq_id, t.last_message_at, \
+                        COALESCE(( \
+                            SELECT json_agg(json_build_object( \
+                                'user_id', u.id, \
+                                'display_name', u.full_name, \
+                                'email', u.email, \
+                                'relationship', sg2.relationship \
+                            ) ORDER BY sg2.is_primary_pickup DESC, u.full_name ASC) \
+                            FROM student_guardians sg2 \
+                            JOIN users u ON u.id = sg2.guardian_user_id \
+                            WHERE sg2.student_id = s.id \
+                        ), '[]'::json) AS guardians, \
+                        ( \
+                            SELECT te2.display_name \
+                            FROM classroom_teachers ct2 \
+                            JOIN teachers te2 ON te2.id = ct2.teacher_id \
+                            WHERE ct2.classroom_id = s.classroom_id AND ct2.is_lead = TRUE \
+                            ORDER BY te2.sort_order ASC, te2.display_name ASC \
+                            LIMIT 1 \
+                        ) AS lead_teacher_name, \
+                        e.status::text AS today_entry_status, \
+                        (e.ack_at IS NOT NULL) AS today_acked \
                  FROM students s \
                  JOIN classrooms c ON c.id = s.classroom_id \
                  LEFT JOIN contact_threads t ON t.student_id = s.id \
+                 LEFT JOIN contact_book_entries e ON e.student_id = s.id AND e.entry_date = $1 \
                  WHERE s.is_active = TRUE \
                  ORDER BY c.sort_order, s.full_name",
             )
+            .bind(today_tpe)
             .fetch_all(&state.pool)
             .await
         }
         UserRole::Teacher => {
             sqlx::query(
-                "SELECT DISTINCT s.id, s.full_name, s.nickname, s.birth_date, s.allergies, s.health_note, \
+                "SELECT s.id, s.full_name, s.nickname, s.birth_date, s.allergies, s.health_note, \
                         s.classroom_id, c.name AS classroom_name, c.age_group, \
-                        COALESCE(t.last_seq_id, 0) AS last_seq_id, t.last_message_at \
+                        COALESCE(t.last_seq_id, 0) AS last_seq_id, t.last_message_at, \
+                        COALESCE(( \
+                            SELECT json_agg(json_build_object( \
+                                'user_id', u.id, \
+                                'display_name', u.full_name, \
+                                'email', u.email, \
+                                'relationship', sg2.relationship \
+                            ) ORDER BY sg2.is_primary_pickup DESC, u.full_name ASC) \
+                            FROM student_guardians sg2 \
+                            JOIN users u ON u.id = sg2.guardian_user_id \
+                            WHERE sg2.student_id = s.id \
+                        ), '[]'::json) AS guardians, \
+                        ( \
+                            SELECT te2.display_name \
+                            FROM classroom_teachers ct2 \
+                            JOIN teachers te2 ON te2.id = ct2.teacher_id \
+                            WHERE ct2.classroom_id = s.classroom_id AND ct2.is_lead = TRUE \
+                            ORDER BY te2.sort_order ASC, te2.display_name ASC \
+                            LIMIT 1 \
+                        ) AS lead_teacher_name, \
+                        e.status::text AS today_entry_status, \
+                        (e.ack_at IS NOT NULL) AS today_acked \
                  FROM students s \
                  JOIN classrooms c ON c.id = s.classroom_id \
-                 JOIN classroom_teachers ct ON ct.classroom_id = s.classroom_id \
-                 JOIN teachers te ON te.id = ct.teacher_id \
                  LEFT JOIN contact_threads t ON t.student_id = s.id \
-                 WHERE s.is_active = TRUE AND te.user_id = $1 \
+                 LEFT JOIN contact_book_entries e ON e.student_id = s.id AND e.entry_date = $2 \
+                 WHERE s.is_active = TRUE \
+                   AND EXISTS ( \
+                       SELECT 1 FROM classroom_teachers ct \
+                       JOIN teachers te ON te.id = ct.teacher_id \
+                       WHERE ct.classroom_id = s.classroom_id AND te.user_id = $1 \
+                   ) \
                  ORDER BY s.full_name",
             )
             .bind(user.id)
+            .bind(today_tpe)
             .fetch_all(&state.pool)
             .await
         }
@@ -138,15 +190,38 @@ pub async fn list_accessible_students(
             sqlx::query(
                 "SELECT s.id, s.full_name, s.nickname, s.birth_date, s.allergies, s.health_note, \
                         s.classroom_id, c.name AS classroom_name, c.age_group, \
-                        COALESCE(t.last_seq_id, 0) AS last_seq_id, t.last_message_at \
+                        COALESCE(t.last_seq_id, 0) AS last_seq_id, t.last_message_at, \
+                        COALESCE(( \
+                            SELECT json_agg(json_build_object( \
+                                'user_id', u.id, \
+                                'display_name', u.full_name, \
+                                'email', u.email, \
+                                'relationship', sg2.relationship \
+                            ) ORDER BY sg2.is_primary_pickup DESC, u.full_name ASC) \
+                            FROM student_guardians sg2 \
+                            JOIN users u ON u.id = sg2.guardian_user_id \
+                            WHERE sg2.student_id = s.id \
+                        ), '[]'::json) AS guardians, \
+                        ( \
+                            SELECT te2.display_name \
+                            FROM classroom_teachers ct2 \
+                            JOIN teachers te2 ON te2.id = ct2.teacher_id \
+                            WHERE ct2.classroom_id = s.classroom_id AND ct2.is_lead = TRUE \
+                            ORDER BY te2.sort_order ASC, te2.display_name ASC \
+                            LIMIT 1 \
+                        ) AS lead_teacher_name, \
+                        CASE WHEN e.status = 'published' THEN 'published' ELSE NULL END AS today_entry_status, \
+                        (e.status = 'published' AND e.ack_at IS NOT NULL) AS today_acked \
                  FROM students s \
                  JOIN classrooms c ON c.id = s.classroom_id \
                  JOIN student_guardians sg ON sg.student_id = s.id \
                  LEFT JOIN contact_threads t ON t.student_id = s.id \
+                 LEFT JOIN contact_book_entries e ON e.student_id = s.id AND e.entry_date = $2 \
                  WHERE s.is_active = TRUE AND sg.guardian_user_id = $1 \
                  ORDER BY s.full_name",
             )
             .bind(user.id)
+            .bind(today_tpe)
             .fetch_all(&state.pool)
             .await
         }
@@ -156,6 +231,13 @@ pub async fn list_accessible_students(
     let items: Vec<_> = rows
         .into_iter()
         .map(|r| {
+            let today_entry_status: Option<String> = r.get("today_entry_status");
+            let today_acked: Option<bool> = r.get("today_acked");
+            let safe_status = if is_parent && today_entry_status.as_deref() != Some("published") {
+                None
+            } else {
+                today_entry_status
+            };
             json!({
                 "id": r.get::<Uuid, _>("id"),
                 "full_name": r.get::<String, _>("full_name"),
@@ -168,6 +250,10 @@ pub async fn list_accessible_students(
                 "age_group": r.get::<String, _>("age_group"),
                 "last_seq_id": r.get::<i64, _>("last_seq_id"),
                 "last_message_at": r.get::<Option<DateTime<Utc>>, _>("last_message_at"),
+                "guardians": r.get::<Value, _>("guardians"),
+                "lead_teacher_name": r.get::<Option<String>, _>("lead_teacher_name"),
+                "today_entry_status": safe_status,
+                "today_acked": today_acked.unwrap_or(false),
                 "read_only": user.role == UserRole::Admin,
             })
         })

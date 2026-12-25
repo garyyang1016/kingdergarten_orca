@@ -1,11 +1,22 @@
-use chrono::{FixedOffset, Utc};
+use chrono::{DateTime, FixedOffset, NaiveDate, Utc};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use uuid::Uuid;
 
+pub fn taipei_offset() -> FixedOffset {
+    FixedOffset::east_opt(8 * 3600).expect("valid +08:00 offset")
+}
+
+pub fn format_taipei_rfc3339(dt: DateTime<Utc>) -> String {
+    dt.with_timezone(&taipei_offset()).to_rfc3339()
+}
+
+pub fn taipei_today() -> NaiveDate {
+    Utc::now().with_timezone(&taipei_offset()).date_naive()
+}
+
 pub fn now_taipei_rfc3339() -> String {
-    let offset = FixedOffset::east_opt(8 * 3600).expect("valid +08:00 offset");
-    Utc::now().with_timezone(&offset).to_rfc3339()
+    format_taipei_rfc3339(Utc::now())
 }
 
 pub fn make_event_id(prefix: &str) -> String {
