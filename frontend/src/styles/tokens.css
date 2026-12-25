@@ -1,0 +1,115 @@
+/* 向日葵森林幼兒園 · Design Tokens
+ * Translated from ui-design/01-design-system/design-system.svg
+ * Warm Nordic / Storybook Softness
+ */
+
+:root {
+  /* Core palette */
+  --color-bg: #fbf8f3;
+  --color-surface: #ffffff;
+  --color-surface-warm: #f4efe6;
+  --color-surface-soft: #efe8db;
+
+  --color-primary: #4f7a65;
+  --color-primary-hover: #426855;
+  --color-primary-dark: #365848;
+  --color-primary-soft: #e7f0eb;
+  --color-primary-line: #d4e4da;
+  --color-primary-sage-mid: #78a382;
+
+  --color-accent: #e69a50;
+  --color-accent-hover: #d8873c;
+  --color-accent-dark: #b86e29;
+  --color-accent-soft: #fdf1e3;
+
+  --color-honey: #f2c96b;
+  --color-honey-soft: #fcf5df;
+  --color-honey-dark: #a87718;
+
+  --color-text: #2f3530;
+  --color-muted: #656f67;
+  --color-subtle: #8a948c;
+
+  --color-border: #e5ddd0;
+  --color-border-strong: #d2c7b5;
+
+  /* Semantic states */
+  --color-success: #3d8b68;
+  --color-success-soft: #e5f3ec;
+  --color-warning: #d6902e;
+  --color-warning-soft: #fcf1df;
+  --color-danger: #c85e4b;
+  --color-danger-soft: #f9e8e5;
+  --color-info: #4a7fa5;
+  --color-info-soft: #e6f0f7;
+
+  /* Gradients */
+  --grad-sage: linear-gradient(135deg, #5b8972 0%, #365848 100%);
+  --grad-warm-hero: linear-gradient(135deg, #fffdf8 0%, #f7f1e5 55%, #edf4ee 100%);
+  --grad-apricot: linear-gradient(135deg, #f0aa62 0%, #dc8638 100%);
+  --grad-honey-soft: linear-gradient(135deg, #fff9e8 0%, #faedc2 100%);
+  --grad-sky: linear-gradient(180deg, #d7ebf3 0%, #ecf4e9 65%, #e5f0dc 100%);
+
+  /* Typography */
+  --font-sans: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', 'Hiragino Sans GB', system-ui, -apple-system, sans-serif;
+  --font-mono: Consolas, 'Cascadia Mono', 'SFMono-Regular', ui-monospace, monospace;
+
+  --text-hero: clamp(1.875rem, 3.2vw, 2.25rem); /* 30px -> 36px */
+  --lh-hero: 1.33;
+  --text-h1: clamp(1.5rem, 2.4vw, 1.75rem);     /* 24px -> 28px */
+  --lh-h1: 1.36;
+  --text-h2: clamp(1.2rem, 1.8vw, 1.375rem);    /* 19px -> 22px */
+  --lh-h2: 1.45;
+  --text-h3: 1rem;                              /* 16px */
+  --lh-h3: 1.5;
+  --text-body: 0.875rem;                        /* 14px */
+  --lh-body: 1.6;
+  --text-sm: 0.8125rem;                         /* 13px */
+  --text-caption: 0.75rem;                      /* 12px */
+  --lh-caption: 1.5;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(47, 53, 48, 0.06);
+  --shadow-sm: 0 3px 10px rgba(47, 53, 48, 0.07);
+  --shadow-md: 0 8px 22px rgba(47, 53, 48, 0.1);
+  --shadow-lg: 0 14px 34px rgba(47, 53, 48, 0.14);
+
+  /* Layout dimensions */
+  --container-max: 1280px;
+  --header-height: 72px;
+  --bottom-nav-height: 64px;
+  --admin-sidebar-width: 248px;
+  --touch-target: 44px;
+
+  /* Z-index layers */
+  --z-header: 40;
+  --z-bottom-nav: 45;
+  --z-backdrop: 60;
+  --z-drawer: 70;
+  --z-modal: 80;
+  --z-toast: 100;
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+}
