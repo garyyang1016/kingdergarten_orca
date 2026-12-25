@@ -253,7 +253,7 @@
         <span class="hero-badge">Phase 1 · v1.0</span>
         <span class="hero-badge">2026-12-25</span>
         <span class="hero-badge">暫定品牌（假設）</span>
-        <span class="hero-badge">Rust 1.101.0 · React 19.3</span>
+        <span class="hero-badge">rustc/cargo 1.101.0 · sqlx · React 19.3</span>
       </div>
     </div>
 
@@ -261,7 +261,7 @@
       <div class="metric"><strong id="stat-svgs">23</strong><span>獨立 SVG 設計稿與規格圖</span></div>
       <div class="metric"><strong>8 大模組</strong><span>完整覆蓋前／後台與聯絡簿</span></div>
       <div class="metric"><strong>4 份規格檔</strong><span>Schema / OpenAPI 3.1 / WS / 假設</span></div>
-      <div class="metric"><strong>23 張資料表</strong><span>PostgreSQL 16 + golang-migrate</span></div>
+      <div class="metric"><strong>23 張資料表</strong><span>PostgreSQL + sqlx Migration</span></div>
     </div>
   </div>
 </header>
@@ -287,7 +287,7 @@
       <article class="spec-card">
         <span class="ext">MARKDOWN</span>
         <h3>db-schema.md</h3>
-        <p>完整 23 張 PostgreSQL 16 資料表欄位型別、主鍵/外鍵、CHECK 約束、索引策略、`golang-migrate`（000001–000008）分版與關鍵交易 SQL 範例。</p>
+        <p>完整 23 張 PostgreSQL 16 資料表欄位型別、主鍵/外鍵、CHECK 約束、索引策略、<code>sqlx</code> Migration（<code>/backend/migrations/</code> 000001–000008）與關鍵交易 SQL 範例。</p>
         <a href="specs/db-schema.md" target="_blank" rel="noopener">開啟 specs/db-schema.md →</a>
       </article>
       <article class="spec-card">
@@ -324,7 +324,8 @@
           <li><strong>多對多結構</strong>：幼生 ↔ 監護人 N:M（支援爸媽/阿公/雙胞胎），班級 ↔ 老師 N:M（雙導師制）。</li>
           <li><strong>預約參觀</strong>：週三/五/六固定場次，上限 8 組家庭，免登入憑「查詢碼＋手機後 4 碼」查狀態；通知採站內＋Email 抽象（Dev Mock）。</li>
           <li><strong>媒體與儲存</strong>：<code>StorageBackend</code> 抽象（Dev 本機 <code>/data/uploads</code>、未來 S3/R2）；聯絡簿私密附件採短效簽名 URL（TTL 300s）。</li>
-          <li><strong>推薦預設棧</strong>：Rust 1.101.0（建議 <code>axum + tokio + sqlx</code>）、PostgreSQL 16（Docker Compose，Phase 2 建立）、React v19.3 + Vite v8.4.4。</li>
+          <li><strong>正式技術規格（輕量純 Web）</strong>：後端 Rust（<code>rustc/cargo 1.101.0</code>，<code>/backend/</code>）＋ PostgreSQL ＋ <strong><code>sqlx</code></strong> 統一客戶端與 Migration（<code>/backend/migrations/</code>，<code>axum + tokio</code> 為輕量建議預設），即時通訊統一採 WebSocket；前端 React v19.3 + Vite v8.4.4（<code>/frontend/</code>），純 Web 瀏覽器 RWD（無原生行動端 App）。</li>
+          <li><strong>設計產出原則</strong>：所有設計稿與 SA/SD 圖表皆為離線 SVG（<code>/ui-design/</code>），由本頁離線索引預覽；<code>specs/</code> 為 100% 同步之文字參考規格。</li>
         </ul>
         <div class="note">提醒：本階段僅建立 <code>/ui-design/</code> 內之設計稿與規格檔，未建立後端、前端或 Docker Compose 程式碼。</div>
       </div>
@@ -337,7 +338,7 @@
           <li><strong>照片保存政策</strong>：私密聯絡簿照片保存期限、畢業後封存規則與單檔/單日上限（預設 10MB/檔）。</li>
           <li><strong>園長代理權限</strong>：目前設定園長唯讀稽核聯絡簿並寫 <code>audit_logs</code>；是否需允許代班教師代發布或回覆？</li>
           <li><strong>延伸模組時程</strong>：「委託接送授權」「數位托藥單」與雙語切換排入 Phase 2 或 Phase 3？</li>
-          <li><strong>部署環境</strong>：確認採用建議的 <code>axum + tokio + sqlx</code> 組合與目標雲端/主機架構。</li>
+          <li><strong>Rust 輕量框架與部署環境</strong>：<code>sqlx</code> 已依正式規格定案；待確認輕量 Web 框架選項（如建議的 <code>axum + tokio</code> 或更輕量方案）與目標雲端/主機架構。</li>
         </ul>
         <div class="note">完整條目請見 <a href="specs/assumptions.md" target="_blank" rel="noopener" style="color:var(--accent-dark);font-weight:700;">specs/assumptions.md</a>。</div>
       </div>
@@ -386,10 +387,10 @@
     { cat: "public", catLabel: "前台官網", file: "02-public-web/public-tour-booking.svg", title: "預約參觀頁", dim: "1440×1420", desc: "場次日曆與名額卡片、雙欄預約填寫表單、送出完成憑證與「預約查詢碼＋手機後 4 碼」查詢狀態卡片。" },
     { cat: "public", catLabel: "前台官網", file: "02-public-web/public-announcements.svg", title: "公告系統頁", dim: "1440×1460", desc: "分類篩選 Tab、置頂公告高亮、關鍵字搜尋、分頁控制與右側公告詳情檢視（含附件下載與關聯行事曆）。" },
     { cat: "public", catLabel: "前台官網", file: "02-public-web/public-calendar.svg", title: "行事曆頁", dim: "1440×1480", desc: "月檢視主體、月/週/清單切換 Tab、五類活動色塊圖例、活動詳情 Drawer（連動公告與預約場次）及週/清單精簡示意。" },
-    { cat: "public", catLabel: "前台官網", file: "02-public-web/public-mobile-rwd.svg", title: "手機端 RWD 設計稿（三視窗）", dim: "1440×990", desc: "並排展示 390px 首頁 RWD、預約參觀 RWD 與行事曆清單 RWD，標註折疊選單與 ≥44px 觸控友善尺寸。" },
+    { cat: "public", catLabel: "前台官網", file: "02-public-web/public-mobile-rwd.svg", title: "Web RWD 手機寬度視角（三視窗）", dim: "1440×990", desc: "純 Web 瀏覽器 RWD 手機寬度視角（無原生行動端 App）：並排展示 390px 首頁、預約參觀與行事曆清單，標註折疊選單與 ≥44px 觸控友善尺寸。" },
     // 03 Contact Book
     { cat: "contact", catLabel: "聯絡簿系統", file: "03-contact-book/contact-login.svg", title: "統一登入與邀請碼啟用頁", dim: "1440×920", desc: "家長／老師／管理員角色分流引導、JWT + Refresh Cookie 說明與家長邀請碼啟用帳號視窗示意。" },
-    { cat: "contact", catLabel: "聯絡簿系統", file: "03-contact-book/contact-parent.svg", title: "家長端聯絡簿（桌面＋手機）", dim: "1440×1220", desc: "多寶貝切換、飲食/午睡/體溫/情緒/接送紀錄、私密簽名照片、確認簽名，與 WS 雙向即時對話及通知抽屜。" },
+    { cat: "contact", catLabel: "聯絡簿系統", file: "03-contact-book/contact-parent.svg", title: "家長端聯絡簿（桌面＋Web RWD 390px）", dim: "1440×1220", desc: "純 Web RWD（無原生 App）：多寶貝切換、飲食/午睡/體溫/情緒/接送紀錄、私密簽名照片、確認簽名，與 WS 雙向即時對話及通知抽屜。" },
     { cat: "contact", catLabel: "聯絡簿系統", file: "03-contact-book/contact-teacher.svg", title: "老師端聯絡簿工作台", dim: "1440×1140", desc: "班級切換、幼生狀態與未讀徽章列表、快捷標籤作息表單、照片上傳進度，與右側即時對話及已讀回條明細。" },
     // 04 Admin
     { cat: "admin", catLabel: "後台管理系統", file: "04-admin/admin-dashboard.svg", title: "後台總覽儀表板", dim: "1440×1040", desc: "KPI 統計卡片、待審核預約清單、各班今日聯絡簿發布率與家長簽名率長條圖、近期系統動態稽核摘要。" },
@@ -398,8 +399,8 @@
     { cat: "admin", catLabel: "後台管理系統", file: "04-admin/admin-tours.svg", title: "預約參觀管理", dim: "1440×1120", desc: "固定場次名額與開放開關卡片、預約審核狀態篩選與批次操作表、詳情與 NotificationAdapter 紀錄側欄。" },
     { cat: "admin", catLabel: "後台管理系統", file: "04-admin/admin-accounts-classes.svg", title: "帳號、班級與幼生管理", dim: "1440×1200", desc: "三角色帳號清單、建立家長邀請彈窗、幼生↔監護人與班級↔老師多對多圖卡，以及園長唯讀稽核聯絡簿視圖。" },
     // 05 SA/SD
-    { cat: "sasd", catLabel: "SA/SD 技術規格", file: "05-sasd/system-architecture-rbac.svg", title: "系統架構與 RBAC 權限矩陣", dim: "1440×1200", desc: "React 19.3 ↔ Reverse Proxy ↔ Rust 1.101.0 ↔ PG16 / StorageBackend / NotificationAdapter 架構圖與 4×8 權限矩陣。" },
-    { cat: "sasd", catLabel: "SA/SD 技術規格", file: "05-sasd/db-er-diagram.svg", title: "資料庫 ER 圖（23 張資料表）", dim: "2240×1780", desc: "涵蓋 6 大領域完整實體、PK/FK、PostgreSQL 型別、關鍵約束索引與 golang-migrate 000001–000008 版本計畫。" },
+    { cat: "sasd", catLabel: "SA/SD 技術規格", file: "05-sasd/system-architecture-rbac.svg", title: "系統架構與 RBAC 權限矩陣", dim: "1440×1200", desc: "純 Web RWD React 19.3 ↔ Reverse Proxy ↔ Rust 1.101.0 (/backend/ · sqlx) ↔ PG16 / StorageBackend / NotificationAdapter 架構圖與 4×8 權限矩陣。" },
+    { cat: "sasd", catLabel: "SA/SD 技術規格", file: "05-sasd/db-er-diagram.svg", title: "資料庫 ER 圖（23 張資料表）", dim: "2240×1780", desc: "涵蓋 6 大領域完整實體、PK/FK、PostgreSQL 型別、關鍵約束索引與 sqlx Migration（/backend/migrations/ 000001–000008）版本計畫。" },
     { cat: "sasd", catLabel: "SA/SD 技術規格", file: "05-sasd/api-spec-public-auth.svg", title: "API 規格（一）：Auth 與公開模組", dim: "1640×1560", desc: "REST 共通規範、統一 JSON Envelope、Auth/邀請/公開內容/公告/行事曆/預約參觀端點表與請求回應範例。" },
     { cat: "sasd", catLabel: "SA/SD 技術規格", file: "05-sasd/api-spec-contact-admin.svg", title: "API 規格（二）：聯絡簿與後台", dim: "1640×1540", desc: "聯絡簿、私密媒體簽名 URL、通知中心與後台 CRUD/審核/帳號/稽核端點表、JSON 範例與安全提醒。" },
     { cat: "sasd", catLabel: "SA/SD 技術規格", file: "05-sasd/websocket-spec-sequence.svg", title: "WebSocket 規格與循序圖", dim: "1640×1650", desc: "短效 ws-ticket 握手、心跳、指數退避重連、Room 授權、完整事件總表、Envelope 範例與收發/已讀/補同步循序圖。" },

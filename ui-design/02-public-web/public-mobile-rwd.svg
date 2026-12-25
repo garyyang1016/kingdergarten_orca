@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="990" viewBox="0 0 1440 990" role="img" aria-label="手機端 RWD 設計稿">
-  <title>手機端 RWD 設計稿</title>
-  <desc>首頁、預約參觀、行事曆清單 390px 手機版並排預覽</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="990" viewBox="0 0 1440 990" role="img" aria-label="純 Web RWD 手機寬度視角設計稿">
+  <title>純 Web RWD 手機寬度視角設計稿</title>
+  <desc>首頁、預約參觀、行事曆清單 390px 純 Web 瀏覽器 RWD 視角預覽（無原生行動端 App）</desc>
 
   <defs>
     <filter id="shadow-xs" x="-8%" y="-12%" width="116%" height="132%">
@@ -100,8 +100,8 @@
       <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
       <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
     </g>
-<text x="100" y="44" font-size="24" fill="#FFFFFF" font-weight="700">手機端 RWD 設計稿 Mobile Responsive Views（390px 基準）</text>
-<text x="100" y="72" font-size="13.5" fill="#DCE8E1">展示首頁、預約參觀、行事曆清單於行動裝置的折疊選單、單欄流式排版與 ≥ 44px 觸控尺寸</text>
+<text x="100" y="44" font-size="22.5" fill="#FFFFFF" font-weight="700">Web RWD 手機寬度視角 Mobile Web Views（390px · 無原生 App）</text>
+<text x="100" y="72" font-size="13" fill="#DCE8E1">純 Web 瀏覽器響應式排版（React v19.3 + Vite v8.4.4 · 無原生行動端 App）：折疊選單、單欄流式排版與 ≥ 44px 觸控尺寸</text>
 <rect x="1296.2" y="38" width="103.8" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
 <text x="1308.2" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">Phase 1 · v1.0</text>
 <rect x="1179.2" y="38" width="107.0" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
@@ -364,7 +364,7 @@
 <text x="1208.8" y="882" font-size="10.5" fill="#365848" font-weight="700" text-anchor="middle">行事曆</text>
 <g transform="translate(1289.2,846) scale(0.917)" fill="none" stroke="#8A948C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
 <text x="1300.2" y="882" font-size="10.5" fill="#8A948C" text-anchor="middle">聯絡簿</text>
-<text x="48" y="966" font-size="11.5" fill="#656F67">設計原則：手機端所有主要按鈕高度 44–48px，欄位標籤固定上方，避免雙欄擁擠並優先顯示清單檢視。</text>
+<text x="48" y="966" font-size="11.2" fill="#656F67">設計原則：純 Web 瀏覽器 RWD 手機寬度體驗（無原生行動端 App）；主要按鈕高度 44–48px，欄位標籤固定上方並優先顯示清單檢視。</text>
 <text x="1392" y="966" font-size="11" fill="#8A948C" text-anchor="end" class="mono">02-public-web/public-mobile-rwd.svg · 1440×990</text>
   </g>
 </svg>

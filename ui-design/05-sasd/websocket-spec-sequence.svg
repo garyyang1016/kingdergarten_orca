@@ -239,7 +239,7 @@
 <line x1="170" y1="862" x2="170" y2="1468" stroke="#D2C7B5" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 5"/>
 <rect x="444" y="810" width="192" height="52" rx="12" fill="#E7F0EB" stroke="#365848" stroke-width="1.5"/>
 <text x="540" y="833" font-size="12.5" fill="#365848" font-weight="700" text-anchor="middle">Rust WS Hub</text>
-<text x="540" y="850" font-size="10" fill="#656F67" text-anchor="middle" class="mono">Axum / Tokio</text>
+<text x="540" y="850" font-size="10" fill="#656F67" text-anchor="middle" class="mono">Axum/Tokio (建議)</text>
 <line x1="540" y1="862" x2="540" y2="1468" stroke="#D2C7B5" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 5"/>
 <rect x="824" y="810" width="192" height="52" rx="12" fill="#FCF5DF" stroke="#A87718" stroke-width="1.5"/>
 <text x="920" y="833" font-size="12.5" fill="#A87718" font-weight="700" text-anchor="middle">PostgreSQL 16</text>

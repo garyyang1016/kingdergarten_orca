@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1780" viewBox="0 0 2240 1780" role="img" aria-label="資料庫 ER 圖">
   <title>資料庫 ER 圖</title>
-  <desc>PostgreSQL 16 完整 23 張資料表 ER 圖與 golang-migrate 計畫</desc>
+  <desc>PostgreSQL 16 完整 23 張資料表 ER 圖與 sqlx Migration 計畫（/backend/migrations/）</desc>
 
   <defs>
     <filter id="shadow-xs" x="-8%" y="-12%" width="116%" height="132%">
@@ -101,7 +101,7 @@
       <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
     </g>
 <text x="100" y="44" font-size="24" fill="#FFFFFF" font-weight="700">資料庫實體關聯圖 Database ER Diagram（PostgreSQL 16 · 23 張核心資料表）</text>
-<text x="100" y="72" font-size="13.5" fill="#DCE8E1">統一 snake_case、UUID PK（建議 UUIDv7 / gen_random_uuid()）、TIMESTAMPTZ 時間戳；下方附 golang-migrate 版本計畫</text>
+<text x="100" y="72" font-size="13.5" fill="#DCE8E1">統一 snake_case、UUID PK（建議 UUIDv7 / gen_random_uuid()）、TIMESTAMPTZ 時間戳；下方附 sqlx Migration 版本計畫（/backend/migrations/）</text>
 <rect x="2092.3" y="38" width="107.7" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
 <text x="2104.3" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">000001–000008</text>
 <rect x="2004.7" y="38" width="77.6" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
@@ -767,7 +767,7 @@
 <path d="M 664 1320 L 706 1164" fill="none" stroke="#7E6796" stroke-width="2" marker-end="url(#arr-muted)"/>
 <path d="M 1082 1152 L 1132 1152" fill="none" stroke="#7E6796" stroke-width="2" marker-end="url(#arr-muted)"/>
 <rect x="36" y="1558" width="2168" height="178" rx="16" fill="#FFFFFF" stroke="#D4E4DA" stroke-width="1.5" filter="url(#shadow-sm)"/>
-<text x="60" y="1590" font-size="15" fill="#365848" font-weight="700">golang-migrate SQL Migration 版本計畫（migrations/000001..000008_*.up/down.sql）</text>
+<text x="60" y="1590" font-size="15" fill="#365848" font-weight="700">sqlx SQL Migration 版本計畫（/backend/migrations/000001..000008_*.up/down.sql · _sqlx_migrations · SHA-384 checksum）</text>
 <rect x="60" y="1612" width="252" height="102" rx="10" fill="#E7F0EB" stroke="#D2C7B5" stroke-width="1"/>
 <rect x="72" y="1624" width="56" height="20" rx="10" fill="#365848"/>
 <text x="82" y="1637.5" font-size="10" fill="#FFFFFF" font-weight="600" class="mono">000001</text>
@@ -808,7 +808,7 @@
 <text x="1937" y="1637.5" font-size="10" fill="#FFFFFF" font-weight="600" class="mono">000008</text>
 <text x="1927" y="1666" font-size="10.5" fill="#365848" font-weight="700" class="mono">notifications_and_audit</text>
 <text x="1927" y="1690" font-size="10" fill="#656F67">notifications · audit_logs（append-only）</text>
-<text x="36" y="1762" font-size="11.5" fill="#656F67">完整欄位型別、NULL/DEFAULT、CHECK 約束與 SQL DDL 範例請參照 specs/db-schema.md。</text>
+<text x="36" y="1762" font-size="11.5" fill="#656F67">sqlx (github.com/transact-rs/sqlx)：啟動執行 sqlx::migrate!("./migrations").run(&amp;pool).await? ｜ CLI：sqlx migrate run / revert / info ｜ 詳見 specs/db-schema.md。</text>
 <text x="2204" y="1762" font-size="11" fill="#8A948C" text-anchor="end" class="mono">05-sasd/db-er-diagram.svg · 2240×1780</text>
   </g>
 </svg>

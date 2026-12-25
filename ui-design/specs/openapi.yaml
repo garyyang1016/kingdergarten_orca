@@ -3,8 +3,8 @@ info:
   title: 向日葵森林幼兒園 API 規格（Sunlit Forest Kindergarten）
   version: 1.0.0
   description: |
-    Phase 1 暫定 API 契約，對齊 `/ui-design/05-sasd/api-spec-*.svg` 與 `specs/db-schema.md`。
-    目標後端：Rust 1.101.0（建議預設 Axum + Tokio + SQLx）+ PostgreSQL 16 + WebSocket。
+    Phase 1 暫定 API 契約（v1.1），對齊 `/ui-design/05-sasd/api-spec-*.svg` 與 `specs/db-schema.md`。
+    目標後端：Rust（rustc/cargo 1.101.0，輕量架構原則；axum + tokio 為建議選項）+ PostgreSQL + sqlx（統一客戶端與 Migration，/backend/migrations/）+ WebSocket；前端為純 Web 瀏覽器 RWD（React v19.3 + Vite v8.4.4，無原生 App）。
     所有時間欄位為 RFC 3339（UTC 或 +08:00），所有成功/錯誤回應統一包裝 Envelope。
 servers:
   - url: http://localhost:8080/api/v1

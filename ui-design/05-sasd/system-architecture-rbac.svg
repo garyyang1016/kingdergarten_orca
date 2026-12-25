@@ -101,7 +101,7 @@
       <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
     </g>
 <text x="100" y="44" font-size="24" fill="#FFFFFF" font-weight="700">系統架構與 RBAC 權限矩陣 System Architecture &amp; RBAC</text>
-<text x="100" y="72" font-size="13.5" fill="#DCE8E1">Rust 1.101.0 + PostgreSQL 16 + React 19.3 + Vite 8.4.4 + WebSocket（未鎖定之框架套件已標註為建議預設值）</text>
+<text x="100" y="72" font-size="13" fill="#DCE8E1">Rust (rustc/cargo 1.101.0) + PostgreSQL + sqlx + React 19.3 + Vite 8.4.4 + WebSocket（純 Web RWD · 無原生 App）</text>
 <rect x="1295.5" y="38" width="104.5" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
 <text x="1307.5" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">4 角色 × 8 模組</text>
 <rect x="1202.3" y="38" width="83.2" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
@@ -113,7 +113,7 @@
 <rect x="80" y="210" width="240" height="286" rx="16" fill="#FFFFFF" stroke="#4A7FA5" stroke-width="1.8" filter="url(#shadow-sm)"/>
 <rect x="80" y="210" width="240" height="42" rx="16" fill="#E6F0F7"/>
 <rect x="80" y="234" width="240" height="18" fill="#E6F0F7"/>
-<text x="200" y="236" font-size="13.5" fill="#4A7FA5" font-weight="700" text-anchor="middle">Browser / Client</text>
+<text x="200" y="236" font-size="12.5" fill="#4A7FA5" font-weight="700" text-anchor="middle">Browser / Client（純 Web RWD）</text>
 <rect x="98" y="272" width="204" height="56" rx="10" fill="#E7F0EB"/>
 <text x="200" y="296" font-size="11.5" fill="#365848" font-weight="700" text-anchor="middle">公開官網（訪客 / SEO）</text>
 <text x="200" y="315" font-size="10" fill="#656F67" text-anchor="middle" class="mono">React v19.3 · Vite v8.4.4</text>
@@ -140,7 +140,7 @@
 <rect x="618" y="198" width="392" height="310" rx="16" fill="#FFFFFF" stroke="#4F7A65" stroke-width="2" filter="url(#shadow-sm)"/>
 <rect x="618" y="198" width="392" height="46" rx="16" fill="#365848"/>
 <rect x="618" y="226" width="392" height="18" fill="#365848"/>
-<text x="814" y="227" font-size="12.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Rust 1.101.0 Backend（Axum + Tokio + SQLx 建議預設）</text>
+<text x="814" y="227" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Rust 1.101.0 (/backend/) · sqlx · axum/tokio 建議</text>
 <rect x="638" y="262" width="352" height="44" rx="10" fill="#E7F0EB"/>
 <text x="654" y="281" font-size="11.5" fill="#2F3530" font-weight="700">Auth / RBAC 中介層</text>
 <text x="654" y="297" font-size="10" fill="#656F67">JWT 15m · Refresh Cookie · ws-ticket</text>
@@ -161,8 +161,8 @@
 <g transform="translate(1094,214) scale(1.000)" fill="none" stroke="#365848" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.5"/><path d="M4 12v6.5c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V12"/></g>
 <text x="1126" y="228" font-size="13" fill="#365848" font-weight="700">PostgreSQL 16（Docker）</text>
 <text x="1096" y="252" font-size="10.5" fill="#656F67">• 23 張核心資料表（UUID PK）</text>
-<text x="1096" y="270" font-size="10.5" fill="#656F67">• golang-migrate: 000001–000008</text>
-<text x="1096" y="288" font-size="10.5" fill="#656F67">• 事務行鎖保護參觀名額防超賣</text>
+<text x="1096" y="270" font-size="10.2" fill="#656F67">• sqlx: /backend/migrations/ 000001–000008</text>
+<text x="1096" y="288" font-size="10.2" fill="#656F67">• _sqlx_migrations · 事務行鎖防超賣</text>
 <rect x="1078" y="314" width="286" height="94" rx="14" fill="#FFFFFF" stroke="#4A7FA5" stroke-width="1.6" filter="url(#shadow-xs)"/>
 <g transform="translate(1094,330) scale(0.917)" fill="none" stroke="#4A7FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.8-2.5h6.4L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13.5" r="3.5"/></g>
 <text x="1124" y="344" font-size="13" fill="#4A7FA5" font-weight="700">StorageBackend（抽象）</text>
@@ -177,7 +177,7 @@
 <text x="1096" y="506" font-size="10.5" fill="#656F67">• Prod：可替換 SMTP / Resend / SES</text>
 <rect x="80" y="526" width="1284" height="54" rx="12" fill="#F4EFE6"/>
 <text x="100" y="549" font-size="11.5" fill="#365848" font-weight="700">開發期假設與技術邊界：</text>
-<text x="260" y="549" font-size="11.5" fill="#2F3530">PostgreSQL 16 以 Docker Compose 啟動（Phase 2 建立）；Axum/Tokio/SQLx/Nginx 為建議預設值，非強制鎖定。</text>
+<text x="260" y="549" font-size="11" fill="#2F3530">sqlx（統一 PG 與 Migration）已定案；axum/tokio/Nginx 為輕量建議預設。目錄採 /backend/ 與 /frontend/，純 Web 瀏覽器 RWD（無原生行動端 App）。</text>
 <text x="100" y="568" font-size="11" fill="#656F67">多語系彈性：前端文案採 i18n Key 預留結構，資料庫文字欄位預留未來多語擴充；Phase 1 聚焦繁體中文（zh-TW）。</text>
 <text x="48" y="642" font-size="18" fill="#365848" font-weight="700">02 RBAC 角色權限矩陣（4 角色 × 8 核心模組 ＋ 媒體／稽核）</text>
 <rect x="48" y="660" width="1344" height="492" rx="18" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1" filter="url(#shadow-sm)"/>

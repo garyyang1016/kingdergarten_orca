@@ -1,7 +1,7 @@
 # 產品預設假設與待確認事項（Assumptions & Open Decisions）
 
-> **文件狀態**：Phase 1 · v1.0（2026-12-25）  
-> **目的**：明確標註本設計與 SA/SD 中採用的暫定假設、推薦技術預設值，以及 Phase 2 開工前需請業主確認的決策項目。
+> **文件狀態**：Phase 1 · v1.1（2026-12-25，對齊正式技術規格）  
+> **目的**：明確標註本設計與 SA/SD 中採用的暫定假設、正式已定案之技術規範、輕量建議預設值，以及 Phase 2 開工前需請業主確認的決策項目。
 
 ---
 
@@ -23,17 +23,17 @@
 
 ---
 
-## 2. 技術堆疊預設建議（未鎖定之套件已標記為「建議預設」）
+## 2. 正式技術規格與輕量建議預設（對齊正式目錄結構）
 
-| 層級 | 鎖定 / 目標版本 | 建議預設值（可依團隊偏好調整） |
+| 層級 | 正式鎖定 / 目標版本 | 說明與輕量建議預設（非強制套件已標註） |
 | --- | --- | --- |
-| Backend Runtime | **Rust `1.101.0`** | HTTP/WS 框架：`axum` + `tokio` + `sqlx` + `serde` + `tracing` |
-| Database | **PostgreSQL** | 建議 **PostgreSQL 16**（開發期以 Docker Compose 啟動，Phase 2 建立） |
-| Migrations | **`golang-migrate`** | `migrations/000001..000008_*.up/down.sql` |
+| Backend Runtime | **Rust（`rustc 1.101.0`、`cargo 1.101.0`）** | 採輕量架構原則（目錄 `/backend/`，避免過重框架）；建議輕量選項 `axum` + `tokio` + `serde` + `tracing` |
+| Database & Migrations | **PostgreSQL + [`sqlx`](https://github.com/transact-rs/sqlx)** | 已依正式規格定案統一使用 `sqlx` 作為 PG 客戶端與 Schema Migration 工具；建議 PostgreSQL 16（Docker Compose，Phase 2 建立）；腳本置於 `/backend/migrations/`（`000001..000008_*.up.sql` / `.down.sql`，由 `_sqlx_migrations` 與 SHA-384 checksum 追蹤；啟動執行 `sqlx::migrate!("./migrations").run(&pool).await?` 或使用 `sqlx-cli`: `sqlx migrate run` / `revert` / `info`；若使用 `sqlx migrate add -r <name>` 則預設採時間戳前綴） |
 | Password Hash | — | 建議 `argon2`（Argon2id） |
-| Frontend | **React `v19.3` + Vite `v8.4.4`** | 建議 TypeScript + CSS Custom Properties 對應 Design Tokens（不強制 Tailwind） |
+| Frontend（純 Web） | **React.js `v19.3` + Vite `v8.4.4`** | 目錄 `/frontend/`；**僅限純 Web 瀏覽器響應式 RWD（無原生行動端 App）**；建議 TypeScript + CSS Custom Properties 對應 Design Tokens（不強制 Tailwind） |
 | Reverse Proxy | — | 建議 Nginx 或 Caddy 負責 TLS 終止與 `/api/v1/ws` Upgrade |
-| Realtime | **WebSocket** | 短效單次 `ws-ticket` 握手、25s Ping/Pong、單調 `seq_id` 斷線補同步 |
+| Realtime | **WebSocket** | 統一即時通訊協定；短效單次 `ws-ticket` 握手、25s Ping/Pong、單調 `seq_id` 斷線補同步 |
+| Design Deliverables | **SVG + 離線 HTML 索引** | 所有 UI/UX 線框稿、視覺稿與 SA/SD 圖表皆採 SVG 格式置於 `/ui-design/`，由 `/ui-design/index.html` 離線預覽；`specs/` 為 100% 同步之文字參考規格 |
 
 > **註**：本階段（Phase 1）僅產出 `/ui-design/` 內之 SVG 設計稿、預覽入口與規格文件，不建立 `/backend/`、`/frontend/` 或 `docker-compose.yml`。
 
@@ -48,4 +48,4 @@
 5. **園長稽核聯絡簿權限**：目前設計為「唯讀稽核且自動寫入 `audit_logs`」，請確認是否需要允許園長在老師請假時「代理發布」聯絡簿或回覆家長訊息？
 6. **接送授權與托藥單**：是否需要將「臨時委託接送人」或「數位托藥單」納入 Phase 2 或後續 Phase 3 擴充範圍？
 7. **多語系時程**：是否於 Phase 2 即啟用英/雙語切換，或維持 `zh-TW` 單語優先、保留 i18n 結構即可？
-8. **Rust 框架與部署環境**：確認是否採用建議的 `axum + tokio + sqlx` 組合與目標部署平台（VPS Docker Compose / Cloud Run / Kubernetes）。
+8. **Rust 輕量框架與部署環境**：`sqlx`（PostgreSQL 客戶端與 Migration）已依正式規格定案；待確認後端輕量 Web 框架選項（如建議的 `axum + tokio` 或更輕量方案）與目標部署平台（VPS Docker Compose / Cloud Run / Kubernetes）。

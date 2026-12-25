@@ -1,8 +1,8 @@
-# 資料庫 Schema 規格（PostgreSQL 16 + golang-migrate）
+# 資料庫 Schema 規格（PostgreSQL 16 + sqlx Migration）
 
 > **對齊圖稿**：`05-sasd/db-er-diagram.svg` · `05-sasd/system-architecture-rbac.svg`  
-> **版本**：Phase 1 · v1.0（2026-12-25）  
-> **技術基準**：PostgreSQL 16（Docker Compose 啟動，Phase 2 建立）、Rust `1.101.0` + `sqlx`（建議預設）、`golang-migrate` SQL Migrations。
+> **版本**：Phase 1 · v1.1（2026-12-25，對齊正式技術規格）  
+> **技術基準**：PostgreSQL 16（Docker Compose 啟動，Phase 2 建立）、Rust（`rustc 1.101.0` / `cargo 1.101.0`）+ **[`sqlx`](https://github.com/transact-rs/sqlx)**（統一資料庫客戶端與 Schema Migration 工具，已依正式規格定案）。
 
 ## 1. 全域命名與慣例
 
@@ -15,7 +15,22 @@
 
 ---
 
-## 2. `golang-migrate` 版本計畫（`000001`–`000008`）
+## 2. `sqlx` Migration 版本計畫（`/backend/migrations/`，`000001`–`000008`）
+
+本專案統一採用 **[`sqlx`](https://github.com/transact-rs/sqlx)** 作為 PostgreSQL 客戶端與 Schema Migration 工具，腳本存放於 **`/backend/migrations/`**，並由 PostgreSQL 內建的 **`_sqlx_migrations`** 資料表追蹤已套用版本與 **SHA-384 checksum**。
+
+### 執行方式
+- **應用程式啟動內嵌執行（推薦）**：
+  ```rust
+  sqlx::migrate!("./migrations").run(&pool).await?;
+  ```
+- **`sqlx-cli` 手動管理指令**：
+  ```sh
+  sqlx migrate run      # 套用尚未執行的 migration
+  sqlx migrate revert   # 回滾最近一筆可逆 migration（.down.sql）
+  sqlx migrate info     # 檢視各版本狀態與 checksum
+  ```
+- **命名與可逆規則**：以下保留 `000001_<name>.up.sql` / `000001_<name>.down.sql` 循序可逆命名（`sqlx::migrate!()` 原生支援）；若未來偏好以時間戳管理，亦可使用 `sqlx migrate add -r <name>` 產生預設時間戳前綴的可逆 `.up.sql` / `.down.sql` 配對檔。
 
 | 版本 | 檔案名稱（`.up.sql` / `.down.sql`） | 涵蓋物件 |
 | --- | --- | --- |

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1220" viewBox="0 0 1440 1220" role="img" aria-label="家長端聯絡簿雙視角">
   <title>家長端聯絡簿雙視角</title>
-  <desc>家長端桌面版與手機版聯絡簿、每日作息與即時對話</desc>
+  <desc>家長端桌面版與 390px Web RWD 視角聯絡簿、每日作息與即時對話（無原生行動端 App）</desc>
 
   <defs>
     <filter id="shadow-xs" x="-8%" y="-12%" width="116%" height="132%">
@@ -100,7 +100,7 @@
       <path d="M20 32 Q12 31 11 26 Q16 26 20 31" fill="#4F7A65"/>
       <path d="M20 33 Q28 32 29 27 Q24 27 20 32" fill="#78A382"/>
     </g>
-<text x="100" y="44" font-size="24" fill="#FFFFFF" font-weight="700">家長端聯絡簿系統 Parent Contact Book（桌面主視角 ＋ 手機即時預覽）</text>
+<text x="100" y="44" font-size="22.5" fill="#FFFFFF" font-weight="700">家長端聯絡簿系統 Parent Contact Book（桌面主視角 ＋ Web RWD 預覽）</text>
 <text x="100" y="72" font-size="13.5" fill="#DCE8E1">支援多寶貝切換、每日作息與體溫紀錄、私密照片、確認簽名，以及 WebSocket 雙向即時對話與已讀回條</text>
 <rect x="1279.6" y="38" width="120.4" height="28" rx="14" fill="#466F5B" stroke="#88AB9A" stroke-width="1"/>
 <text x="1291.6" y="56.0" font-size="11.5" fill="#FFFFFF" font-weight="600">桌面 + 390px 預覽</text>
@@ -392,7 +392,7 @@
 <g transform="translate(1350,152) scale(0.583)" fill="none" stroke="#2F3530" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0M6 12.5a9.5 9.5 0 0 1 12 0M9.5 16a4.5 4.5 0 0 1 5 0"/><circle cx="12" cy="19" r="1"/></g>
 <rect x="1370" y="155" width="18" height="9" rx="2" fill="none" stroke="#2F3530" stroke-width="1.2"/>
 <rect x="1372" y="157" width="12" height="5" rx="1" fill="#3D8B68"/>
-<text x="1213" y="1152" font-size="13" fill="#656F67" font-weight="600" text-anchor="middle">家長手機端 390px 預覽</text>
+<text x="1213" y="1152" font-size="12.5" fill="#656F67" font-weight="600" text-anchor="middle">Web RWD 390px 視角（無原生 App）</text>
 <rect x="1030" y="174" width="366" height="52" fill="#FFFFFF"/>
 <text x="1046" y="206" font-size="15.5" fill="#365848" font-weight="700">林小禾 · 聯絡簿</text>
 <circle cx="1322" cy="200" r="4.5" fill="#3D8B68"/>
@@ -480,6 +480,6 @@
 <text x="1258.8" y="1096" font-size="10.5" fill="#8A948C" text-anchor="middle">通知</text>
 <g transform="translate(1339.2,1060) scale(0.917)" fill="none" stroke="#8A948C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1"/><circle cx="12" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></g>
 <text x="1350.2" y="1096" font-size="10.5" fill="#8A948C" text-anchor="middle">行事曆</text>
-<text x="32" y="1202" font-size="11" fill="#8A948C" class="mono">03-contact-book/contact-parent.svg · 1440×1220 ｜ 桌面版 954px ＋ 手機版 390px 預覽</text>
+<text x="32" y="1202" font-size="10.8" fill="#8A948C" class="mono">03-contact-book/contact-parent.svg · 1440×1220 ｜ 純 Web RWD（無原生 App）：桌面 954px ＋ 390px 視角</text>
   </g>
 </svg>

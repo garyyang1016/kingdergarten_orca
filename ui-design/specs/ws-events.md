@@ -1,7 +1,8 @@
 # WebSocket 即時通訊協定規格（Contact Book Realtime）
 
 > **對齊圖稿**：`05-sasd/websocket-spec-sequence.svg` · `03-contact-book/contact-parent.svg` · `03-contact-book/contact-teacher.svg`  
-> **版本**：Phase 1 · v1.0（2026-12-25）
+> **版本**：Phase 1 · v1.1（2026-12-25，對齊正式技術規格）  
+> **技術基準**：Rust（`rustc/cargo 1.101.0`，`/backend/`，輕量架構原則）+ PostgreSQL + `sqlx` + 統一 WebSocket 即時通道；純 Web 瀏覽器 RWD（`/frontend/`，無原生 App）。
 
 ## 1. 端點與短效 Ticket 握手
 
