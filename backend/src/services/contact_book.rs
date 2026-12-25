@@ -10,7 +10,8 @@ use crate::security::auth_extractor::{
 };
 use crate::ws::hub::WsHub;
 use crate::ws::protocol::{
-    AttachmentSummary, MessageNewData, NotificationNewData, ReadUpdatedData, WsEnvelope,
+    format_taipei_rfc3339, AttachmentSummary, MessageNewData, NotificationNewData, ReadUpdatedData,
+    WsEnvelope,
 };
 
 pub const MAX_MESSAGE_BODY_CHARS: usize = 2000;
@@ -229,7 +230,7 @@ pub async fn send_contact_message(
             sender_role: sender_role.as_str().to_string(),
             body: trimmed_body.clone(),
             attachment: attachment_summary.clone(),
-            created_at: created_at.to_rfc3339(),
+            created_at: format_taipei_rfc3339(created_at),
         },
     );
     if let Ok(payload) = event.to_json_string() {
@@ -348,7 +349,7 @@ pub async fn mark_thread_read(
             user_id,
             user_name: user_name.to_string(),
             up_to_seq_id: safe_seq,
-            read_at: now.to_rfc3339(),
+            read_at: format_taipei_rfc3339(now),
         },
     );
     if let Ok(payload) = evt.to_json_string() {

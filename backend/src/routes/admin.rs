@@ -17,7 +17,33 @@ use crate::security::auth_extractor::AuthUser;
 use crate::security::tokens::{generate_opaque_token, sha256_hex};
 use crate::services::contact_book::ensure_thread;
 use crate::services::tours::{is_valid_tour_status_transition, status_occupies_seat};
+use crate::ws::protocol::taipei_today;
 use crate::AppState;
+
+/// Deserializes a JSON field into `Option<Option<T>>` to distinguish:
+/// - omitted field (`#[serde(default)]`) => `None` (preserve existing DB column)
+/// - explicit `null`                     => `Some(None)` (set DB column to `NULL`)
+/// - explicit value                      => `Some(Some(v))` (update DB column to `v`)
+pub fn deserialize_nullable<'de, T, D>(deserializer: D) -> Result<Option<Option<T>>, D::Error>
+where
+    T: Deserialize<'de>,
+    D: serde::Deserializer<'de>,
+{
+    Option::<T>::deserialize(deserializer).map(Some)
+}
+
+pub fn parse_optional_content_status(raw: Option<&str>) -> Result<Option<&str>, &'static str> {
+    match raw.map(str::trim).filter(|s| !s.is_empty()) {
+        None => Ok(None),
+        Some(s) if validate_content_status(s) => Ok(Some(s)),
+        Some(_) => Err("無效的狀態參數，僅支援 draft、published 或 archived"),
+    }
+}
+
+#[derive(Debug, Deserialize)]
+pub struct StatusFilterQuery {
+    pub status: Option<String>,
+}
 
 // ---------------------------------------------------------------------------
 // Philosophy
@@ -41,10 +67,13 @@ pub struct CreatePhilosophyRequest {
 pub struct UpdatePhilosophyRequest {
     pub section_type: Option<String>,
     pub title: Option<String>,
-    pub subtitle: Option<String>,
-    pub body_md: Option<String>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub subtitle: Option<Option<String>>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub body_md: Option<Option<String>>,
     pub meta_json: Option<Value>,
-    pub cover_asset_id: Option<Uuid>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub cover_asset_id: Option<Option<Uuid>>,
     pub status: Option<String>,
     pub sort_order: Option<i32>,
 }
@@ -57,16 +86,27 @@ pub async fn list_philosophy(
     State(state): State<Arc<AppState>>,
     Extension(req_id): Extension<RequestId>,
     user: AuthUser,
+    Query(filter): Query<StatusFilterQuery>,
 ) -> ApiResult<impl IntoResponse> {
     user.require_admin(&req_id.0)?;
-    let rows = sqlx::query(
+    let status_filter = parse_optional_content_status(filter.status.as_deref())
+        .map_err(|m| error_with_req(&req_id.0, AppError::bad_request("INVALID_STATUS", m)))?;
+
+    let mut qb = QueryBuilder::new(
         "SELECT id, slug, section_type, title, subtitle, body_md, meta_json, \
                 cover_asset_id, status::text AS status, sort_order, created_at, updated_at \
-         FROM philosophy_sections ORDER BY sort_order ASC, created_at ASC",
-    )
-    .fetch_all(&state.pool)
-    .await
-    .map_err(|e| error_with_req(&req_id.0, e.into()))?;
+         FROM philosophy_sections ",
+    );
+    if let Some(status) = status_filter {
+        qb.push(" WHERE status = ").push_bind(status).push("::content_status ");
+    }
+    qb.push(" ORDER BY sort_order ASC, created_at ASC");
+
+    let rows = qb
+        .build()
+        .fetch_all(&state.pool)
+        .await
+        .map_err(|e| error_with_req(&req_id.0, e.into()))?;
 
     let items: Vec<_> = rows
         .into_iter()
@@ -164,34 +204,45 @@ pub async fn update_philosophy(
             return Err(error_with_req(&req_id.0, AppError::bad_request("INVALID_STATUS", "無效的狀態")));
         }
     }
-    let row = sqlx::query(
-        "UPDATE philosophy_sections SET \
-            section_type = COALESCE($2, section_type), \
-            title = COALESCE($3, title), \
-            subtitle = COALESCE($4, subtitle), \
-            body_md = COALESCE($5, body_md), \
-            meta_json = COALESCE($6, meta_json), \
-            cover_asset_id = COALESCE($7, cover_asset_id), \
-            status = COALESCE($8::content_status, status), \
-            sort_order = COALESCE($9, sort_order), \
-            updated_by = $10 \
-         WHERE id = $1 \
-         RETURNING id, slug, title, status::text AS status, sort_order, updated_at",
-    )
-    .bind(id)
-    .bind(body.section_type.as_deref())
-    .bind(body.title.as_deref())
-    .bind(body.subtitle.as_deref())
-    .bind(body.body_md.as_deref())
-    .bind(body.meta_json)
-    .bind(body.cover_asset_id)
-    .bind(body.status.as_deref())
-    .bind(body.sort_order)
-    .bind(user.id)
-    .fetch_optional(&state.pool)
-    .await
-    .map_err(|e| error_with_req(&req_id.0, e.into()))?
-    .ok_or_else(|| error_with_req(&req_id.0, AppError::not_found("NOT_FOUND", "查無此教學方針區塊")))?;
+    let mut qb = QueryBuilder::new("UPDATE philosophy_sections SET updated_by = ");
+    qb.push_bind(user.id);
+    if let Some(v) = body.section_type.as_deref() {
+        qb.push(", section_type = ").push_bind(v.trim().to_string());
+    }
+    if let Some(v) = body.title.as_deref() {
+        qb.push(", title = ").push_bind(v.trim().to_string());
+    }
+    if let Some(v) = body.subtitle {
+        qb.push(", subtitle = ").push_bind(v);
+    }
+    if let Some(v) = body.body_md {
+        qb.push(", body_md = ").push_bind(v);
+    }
+    if let Some(v) = body.meta_json {
+        qb.push(", meta_json = ").push_bind(v);
+    }
+    if let Some(v) = body.cover_asset_id {
+        qb.push(", cover_asset_id = ").push_bind(v);
+    }
+    if let Some(v) = body.status.as_deref() {
+        qb.push(", status = ").push_bind(v).push("::content_status");
+    }
+    if let Some(v) = body.sort_order {
+        qb.push(", sort_order = ").push_bind(v);
+    }
+    qb.push(" WHERE id = ")
+        .push_bind(id)
+        .push(
+            " RETURNING id, slug, title, subtitle, body_md, cover_asset_id, \
+              status::text AS status, sort_order, updated_at",
+        );
+
+    let row = qb
+        .build()
+        .fetch_optional(&state.pool)
+        .await
+        .map_err(|e| error_with_req(&req_id.0, e.into()))?
+        .ok_or_else(|| error_with_req(&req_id.0, AppError::not_found("NOT_FOUND", "查無此教學方針區塊")))?;
 
     record_audit(
         &state.pool,
@@ -211,6 +262,9 @@ pub async fn update_philosophy(
             "id": row.get::<Uuid, _>("id"),
             "slug": row.get::<String, _>("slug"),
             "title": row.get::<String, _>("title"),
+            "subtitle": row.get::<Option<String>, _>("subtitle"),
+            "body_md": row.get::<Option<String>, _>("body_md"),
+            "cover_asset_id": row.get::<Option<Uuid>, _>("cover_asset_id"),
             "status": row.get::<String, _>("status"),
             "sort_order": row.get::<i32, _>("sort_order"),
             "updated_at": row.get::<DateTime<Utc>, _>("updated_at"),
@@ -280,11 +334,14 @@ pub struct CreateTeacherRequest {
 pub struct UpdateTeacherRequest {
     pub display_name: Option<String>,
     pub title: Option<String>,
-    pub credentials: Option<String>,
-    pub bio: Option<String>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub credentials: Option<Option<String>>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub bio: Option<Option<String>>,
     pub specialties: Option<Vec<String>>,
     pub years_experience: Option<i16>,
-    pub photo_asset_id: Option<Uuid>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub photo_asset_id: Option<Option<Uuid>>,
     pub status: Option<String>,
     pub sort_order: Option<i32>,
     pub classrooms: Option<Vec<TeacherClassroomAssignment>>,
@@ -294,9 +351,13 @@ pub async fn list_teachers(
     State(state): State<Arc<AppState>>,
     Extension(req_id): Extension<RequestId>,
     user: AuthUser,
+    Query(filter): Query<StatusFilterQuery>,
 ) -> ApiResult<impl IntoResponse> {
     user.require_admin(&req_id.0)?;
-    let rows = sqlx::query(
+    let status_filter = parse_optional_content_status(filter.status.as_deref())
+        .map_err(|m| error_with_req(&req_id.0, AppError::bad_request("INVALID_STATUS", m)))?;
+
+    let mut qb = QueryBuilder::new(
         "SELECT t.id, t.user_id, t.display_name, t.title, t.credentials, t.bio, t.specialties, \
                 t.years_experience, t.photo_asset_id, t.status::text AS status, t.sort_order, \
                 COALESCE(json_agg(DISTINCT jsonb_build_object(\
@@ -304,12 +365,18 @@ pub async fn list_teachers(
                 )) FILTER (WHERE c.id IS NOT NULL), '[]'::json) AS classrooms \
          FROM teachers t \
          LEFT JOIN classroom_teachers ct ON ct.teacher_id = t.id \
-         LEFT JOIN classrooms c ON c.id = ct.classroom_id \
-         GROUP BY t.id ORDER BY t.sort_order ASC, t.display_name ASC",
-    )
-    .fetch_all(&state.pool)
-    .await
-    .map_err(|e| error_with_req(&req_id.0, e.into()))?;
+         LEFT JOIN classrooms c ON c.id = ct.classroom_id ",
+    );
+    if let Some(status) = status_filter {
+        qb.push(" WHERE t.status = ").push_bind(status).push("::content_status ");
+    }
+    qb.push(" GROUP BY t.id ORDER BY t.sort_order ASC, t.display_name ASC");
+
+    let rows = qb
+        .build()
+        .fetch_all(&state.pool)
+        .await
+        .map_err(|e| error_with_req(&req_id.0, e.into()))?;
 
     let items: Vec<_> = rows
         .into_iter()
@@ -414,34 +481,47 @@ pub async fn update_teacher(
     }
 
     let mut tx = state.pool.begin().await.map_err(|e| error_with_req(&req_id.0, e.into()))?;
-    let row = sqlx::query(
-        "UPDATE teachers SET \
-            display_name = COALESCE($2, display_name), \
-            title = COALESCE($3, title), \
-            credentials = COALESCE($4, credentials), \
-            bio = COALESCE($5, bio), \
-            specialties = COALESCE($6, specialties), \
-            years_experience = COALESCE($7, years_experience), \
-            photo_asset_id = COALESCE($8, photo_asset_id), \
-            status = COALESCE($9::content_status, status), \
-            sort_order = COALESCE($10, sort_order) \
-         WHERE id = $1 \
-         RETURNING id, user_id, display_name, status::text AS status, updated_at",
-    )
-    .bind(id)
-    .bind(body.display_name.as_deref())
-    .bind(body.title.as_deref())
-    .bind(body.credentials.as_deref())
-    .bind(body.bio.as_deref())
-    .bind(body.specialties)
-    .bind(body.years_experience)
-    .bind(body.photo_asset_id)
-    .bind(body.status.as_deref())
-    .bind(body.sort_order)
-    .fetch_optional(&mut *tx)
-    .await
-    .map_err(|e| error_with_req(&req_id.0, e.into()))?
-    .ok_or_else(|| error_with_req(&req_id.0, AppError::not_found("NOT_FOUND", "查無此師資")))?;
+    let mut qb = QueryBuilder::new("UPDATE teachers SET updated_at = NOW()");
+    if let Some(v) = body.display_name.as_deref() {
+        qb.push(", display_name = ").push_bind(v.trim().to_string());
+    }
+    if let Some(v) = body.title.as_deref() {
+        qb.push(", title = ").push_bind(v.trim().to_string());
+    }
+    if let Some(v) = body.credentials {
+        qb.push(", credentials = ").push_bind(v);
+    }
+    if let Some(v) = body.bio {
+        qb.push(", bio = ").push_bind(v);
+    }
+    if let Some(v) = body.specialties {
+        qb.push(", specialties = ").push_bind(v);
+    }
+    if let Some(v) = body.years_experience {
+        qb.push(", years_experience = ").push_bind(v);
+    }
+    if let Some(v) = body.photo_asset_id {
+        qb.push(", photo_asset_id = ").push_bind(v);
+    }
+    if let Some(v) = body.status.as_deref() {
+        qb.push(", status = ").push_bind(v).push("::content_status");
+    }
+    if let Some(v) = body.sort_order {
+        qb.push(", sort_order = ").push_bind(v);
+    }
+    qb.push(" WHERE id = ")
+        .push_bind(id)
+        .push(
+            " RETURNING id, user_id, display_name, credentials, bio, photo_asset_id, \
+              status::text AS status, updated_at",
+        );
+
+    let row = qb
+        .build()
+        .fetch_optional(&mut *tx)
+        .await
+        .map_err(|e| error_with_req(&req_id.0, e.into()))?
+        .ok_or_else(|| error_with_req(&req_id.0, AppError::not_found("NOT_FOUND", "查無此師資")))?;
 
     let teacher_user_id: Option<Uuid> = row.get("user_id");
 
@@ -513,6 +593,9 @@ pub async fn update_teacher(
         json!({
             "id": row.get::<Uuid, _>("id"),
             "display_name": row.get::<String, _>("display_name"),
+            "credentials": row.get::<Option<String>, _>("credentials"),
+            "bio": row.get::<Option<String>, _>("bio"),
+            "photo_asset_id": row.get::<Option<Uuid>, _>("photo_asset_id"),
             "status": row.get::<String, _>("status"),
             "updated_at": row.get::<DateTime<Utc>, _>("updated_at"),
         }),
@@ -570,10 +653,12 @@ pub struct CreateFacilityRequest {
 pub struct UpdateFacilityRequest {
     pub zone: Option<String>,
     pub name: Option<String>,
-    pub area_label: Option<String>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub area_label: Option<Option<String>>,
     pub description: Option<String>,
     pub safety_badges: Option<Value>,
-    pub cover_asset_id: Option<Uuid>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub cover_asset_id: Option<Option<Uuid>>,
     pub status: Option<String>,
     pub sort_order: Option<i32>,
 }
@@ -582,16 +667,27 @@ pub async fn list_facilities(
     State(state): State<Arc<AppState>>,
     Extension(req_id): Extension<RequestId>,
     user: AuthUser,
+    Query(filter): Query<StatusFilterQuery>,
 ) -> ApiResult<impl IntoResponse> {
     user.require_admin(&req_id.0)?;
-    let rows = sqlx::query(
+    let status_filter = parse_optional_content_status(filter.status.as_deref())
+        .map_err(|m| error_with_req(&req_id.0, AppError::bad_request("INVALID_STATUS", m)))?;
+
+    let mut qb = QueryBuilder::new(
         "SELECT id, zone::text AS zone, name, area_label, description, safety_badges, \
                 cover_asset_id, status::text AS status, sort_order, updated_at \
-         FROM facilities ORDER BY sort_order ASC, name ASC",
-    )
-    .fetch_all(&state.pool)
-    .await
-    .map_err(|e| error_with_req(&req_id.0, e.into()))?;
+         FROM facilities ",
+    );
+    if let Some(status) = status_filter {
+        qb.push(" WHERE status = ").push_bind(status).push("::content_status ");
+    }
+    qb.push(" ORDER BY sort_order ASC, name ASC");
+
+    let rows = qb
+        .build()
+        .fetch_all(&state.pool)
+        .await
+        .map_err(|e| error_with_req(&req_id.0, e.into()))?;
 
     let items: Vec<_> = rows
         .into_iter()
@@ -675,34 +771,58 @@ pub async fn update_facility(
     Json(body): Json<UpdateFacilityRequest>,
 ) -> ApiResult<impl IntoResponse> {
     user.require_admin(&req_id.0)?;
-    let row = sqlx::query(
-        "UPDATE facilities SET \
-            zone = COALESCE($2::facility_zone, zone), \
-            name = COALESCE($3, name), \
-            area_label = COALESCE($4, area_label), \
-            description = COALESCE($5, description), \
-            safety_badges = COALESCE($6, safety_badges), \
-            cover_asset_id = COALESCE($7, cover_asset_id), \
-            status = COALESCE($8::content_status, status), \
-            sort_order = COALESCE($9, sort_order), \
-            updated_by = $10 \
-         WHERE id = $1 \
-         RETURNING id, name, status::text AS status, updated_at",
-    )
-    .bind(id)
-    .bind(body.zone.as_deref())
-    .bind(body.name.as_deref())
-    .bind(body.area_label.as_deref())
-    .bind(body.description.as_deref())
-    .bind(body.safety_badges)
-    .bind(body.cover_asset_id)
-    .bind(body.status.as_deref())
-    .bind(body.sort_order)
-    .bind(user.id)
-    .fetch_optional(&state.pool)
-    .await
-    .map_err(|e| error_with_req(&req_id.0, e.into()))?
-    .ok_or_else(|| error_with_req(&req_id.0, AppError::not_found("NOT_FOUND", "查無此環境資源")))?;
+    if let Some(z) = body.zone.as_deref() {
+        if !matches!(
+            z,
+            "classroom" | "outdoor" | "library" | "montessori" | "garden" | "safety"
+        ) {
+            return Err(error_with_req(&req_id.0, AppError::bad_request("INVALID_ZONE", "無效的環境分區")));
+        }
+    }
+    if let Some(s) = body.status.as_deref() {
+        if !validate_content_status(s) {
+            return Err(error_with_req(&req_id.0, AppError::bad_request("INVALID_STATUS", "無效的狀態")));
+        }
+    }
+
+    let mut qb = QueryBuilder::new("UPDATE facilities SET updated_by = ");
+    qb.push_bind(user.id);
+    if let Some(v) = body.zone.as_deref() {
+        qb.push(", zone = ").push_bind(v).push("::facility_zone");
+    }
+    if let Some(v) = body.name.as_deref() {
+        qb.push(", name = ").push_bind(v.trim().to_string());
+    }
+    if let Some(v) = body.area_label {
+        qb.push(", area_label = ").push_bind(v);
+    }
+    if let Some(v) = body.description.as_deref() {
+        qb.push(", description = ").push_bind(v.trim().to_string());
+    }
+    if let Some(v) = body.safety_badges {
+        qb.push(", safety_badges = ").push_bind(v);
+    }
+    if let Some(v) = body.cover_asset_id {
+        qb.push(", cover_asset_id = ").push_bind(v);
+    }
+    if let Some(v) = body.status.as_deref() {
+        qb.push(", status = ").push_bind(v).push("::content_status");
+    }
+    if let Some(v) = body.sort_order {
+        qb.push(", sort_order = ").push_bind(v);
+    }
+    qb.push(" WHERE id = ")
+        .push_bind(id)
+        .push(
+            " RETURNING id, name, area_label, cover_asset_id, status::text AS status, updated_at",
+        );
+
+    let row = qb
+        .build()
+        .fetch_optional(&state.pool)
+        .await
+        .map_err(|e| error_with_req(&req_id.0, e.into()))?
+        .ok_or_else(|| error_with_req(&req_id.0, AppError::not_found("NOT_FOUND", "查無此環境資源")))?;
 
     record_audit(
         &state.pool,
@@ -721,6 +841,8 @@ pub async fn update_facility(
         json!({
             "id": row.get::<Uuid, _>("id"),
             "name": row.get::<String, _>("name"),
+            "area_label": row.get::<Option<String>, _>("area_label"),
+            "cover_asset_id": row.get::<Option<Uuid>, _>("cover_asset_id"),
             "status": row.get::<String, _>("status"),
             "updated_at": row.get::<DateTime<Utc>, _>("updated_at"),
         }),
@@ -786,39 +908,71 @@ pub struct CreateAnnouncementRequest {
 }
 
 #[derive(Debug, Deserialize)]
+pub struct UpdateAnnouncementRequest {
+    pub category: Option<String>,
+    pub title: Option<String>,
+    pub summary: Option<String>,
+    pub body_md: Option<String>,
+    pub is_pinned: Option<bool>,
+    pub status: Option<String>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub publish_at: Option<Option<DateTime<Utc>>>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub unpublish_at: Option<Option<DateTime<Utc>>>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub cover_asset_id: Option<Option<Uuid>>,
+    pub attachments: Option<Vec<AnnouncementAttachmentInput>>,
+}
+
+#[derive(Debug, Deserialize)]
 pub struct UpdateAnnouncementStatusRequest {
     pub status: String,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct PagedQuery {
+pub struct PagedStatusQuery {
     pub page: Option<i64>,
     pub page_size: Option<i64>,
+    pub status: Option<String>,
 }
 
 pub async fn list_announcements(
     State(state): State<Arc<AppState>>,
     Extension(req_id): Extension<RequestId>,
     user: AuthUser,
-    Query(query): Query<PagedQuery>,
+    Query(query): Query<PagedStatusQuery>,
 ) -> ApiResult<impl IntoResponse> {
     user.require_admin(&req_id.0)?;
+    let status_filter = parse_optional_content_status(query.status.as_deref())
+        .map_err(|m| error_with_req(&req_id.0, AppError::bad_request("INVALID_STATUS", m)))?;
     let (page, page_size, offset) = sanitize_pagination(query.page, query.page_size);
-    let total: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM announcements")
+
+    let mut count_qb = QueryBuilder::new("SELECT COUNT(*) FROM announcements");
+    let mut data_qb = QueryBuilder::new(
+        "SELECT id, category::text AS category, title, summary, is_pinned, status::text AS status, \
+                publish_at, unpublish_at, cover_asset_id, view_count, created_at, updated_at \
+         FROM announcements",
+    );
+    if let Some(status) = status_filter {
+        count_qb.push(" WHERE status = ").push_bind(status).push("::content_status");
+        data_qb.push(" WHERE status = ").push_bind(status).push("::content_status");
+    }
+    data_qb
+        .push(" ORDER BY is_pinned DESC, created_at DESC LIMIT ")
+        .push_bind(page_size)
+        .push(" OFFSET ")
+        .push_bind(offset);
+
+    let total: i64 = count_qb
+        .build_query_scalar()
         .fetch_one(&state.pool)
         .await
         .map_err(|e| error_with_req(&req_id.0, e.into()))?;
-    let rows = sqlx::query(
-        "SELECT id, category::text AS category, title, summary, is_pinned, status::text AS status, \
-                publish_at, unpublish_at, view_count, created_at, updated_at \
-         FROM announcements \
-         ORDER BY is_pinned DESC, created_at DESC LIMIT $1 OFFSET $2",
-    )
-    .bind(page_size)
-    .bind(offset)
-    .fetch_all(&state.pool)
-    .await
-    .map_err(|e| error_with_req(&req_id.0, e.into()))?;
+    let rows = data_qb
+        .build()
+        .fetch_all(&state.pool)
+        .await
+        .map_err(|e| error_with_req(&req_id.0, e.into()))?;
 
     let items: Vec<_> = rows
         .into_iter()
@@ -832,6 +986,7 @@ pub async fn list_announcements(
                 "status": r.get::<String, _>("status"),
                 "publish_at": r.get::<Option<DateTime<Utc>>, _>("publish_at"),
                 "unpublish_at": r.get::<Option<DateTime<Utc>>, _>("unpublish_at"),
+                "cover_asset_id": r.get::<Option<Uuid>, _>("cover_asset_id"),
                 "view_count": r.get::<i32, _>("view_count"),
                 "created_at": r.get::<DateTime<Utc>, _>("created_at"),
                 "updated_at": r.get::<DateTime<Utc>, _>("updated_at"),
@@ -915,6 +1070,181 @@ pub async fn create_announcement(
     Ok(created(&req_id, json!({ "id": id, "title": body.title.trim(), "status": status, "publish_at": publish_at })))
 }
 
+pub async fn update_announcement(
+    State(state): State<Arc<AppState>>,
+    Extension(req_id): Extension<RequestId>,
+    headers: HeaderMap,
+    user: AuthUser,
+    Path(id): Path<Uuid>,
+    Json(body): Json<UpdateAnnouncementRequest>,
+) -> ApiResult<impl IntoResponse> {
+    user.require_admin(&req_id.0)?;
+    if let Some(cat) = body.category.as_deref() {
+        if !matches!(cat, "general" | "event" | "curriculum" | "health" | "admission") {
+            return Err(error_with_req(&req_id.0, AppError::bad_request("INVALID_CATEGORY", "無效的公告分類")));
+        }
+    }
+    if let Some(s) = body.status.as_deref() {
+        if !validate_content_status(s) {
+            return Err(error_with_req(&req_id.0, AppError::bad_request("INVALID_STATUS", "無效的公告狀態")));
+        }
+    }
+
+    let mut tx = state.pool.begin().await.map_err(|e| error_with_req(&req_id.0, e.into()))?;
+    let mut qb = QueryBuilder::new("UPDATE announcements SET updated_at = NOW()");
+    if let Some(v) = body.category.as_deref() {
+        qb.push(", category = ").push_bind(v).push("::ann_category");
+    }
+    if let Some(v) = body.title.as_deref() {
+        qb.push(", title = ").push_bind(v.trim().to_string());
+    }
+    if let Some(v) = body.summary.as_deref() {
+        qb.push(", summary = ").push_bind(v.to_string());
+    }
+    if let Some(v) = body.body_md.as_deref() {
+        qb.push(", body_md = ").push_bind(v.trim().to_string());
+    }
+    if let Some(v) = body.is_pinned {
+        qb.push(", is_pinned = ").push_bind(v);
+    }
+    if let Some(v) = body.status.as_deref() {
+        qb.push(", status = ").push_bind(v).push("::content_status");
+    }
+    match body.publish_at {
+        Some(v) => {
+            qb.push(", publish_at = ").push_bind(v);
+        }
+        None => {
+            if body.status.as_deref() == Some("published") {
+                qb.push(", publish_at = CASE WHEN publish_at IS NULL THEN NOW() ELSE publish_at END");
+            }
+        }
+    }
+    if let Some(v) = body.unpublish_at {
+        qb.push(", unpublish_at = ").push_bind(v);
+    }
+    if let Some(v) = body.cover_asset_id {
+        qb.push(", cover_asset_id = ").push_bind(v);
+    }
+    qb.push(" WHERE id = ")
+        .push_bind(id)
+        .push(
+            " RETURNING id, category::text AS category, title, summary, body_md, is_pinned, \
+              status::text AS status, publish_at, unpublish_at, cover_asset_id, updated_at",
+        );
+
+    let row = qb
+        .build()
+        .fetch_optional(&mut *tx)
+        .await
+        .map_err(|e| error_with_req(&req_id.0, e.into()))?
+        .ok_or_else(|| error_with_req(&req_id.0, AppError::not_found("NOT_FOUND", "查無此公告")))?;
+
+    if let Some(atts) = body.attachments {
+        sqlx::query("DELETE FROM announcement_attachments WHERE announcement_id = $1")
+            .bind(id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|e| error_with_req(&req_id.0, e.into()))?;
+        for att in atts {
+            sqlx::query(
+                "INSERT INTO announcement_attachments (announcement_id, media_asset_id, display_name, sort_order) \
+                 VALUES ($1, $2, $3, $4)",
+            )
+            .bind(id)
+            .bind(att.media_asset_id)
+            .bind(att.display_name.trim())
+            .bind(att.sort_order)
+            .execute(&mut *tx)
+            .await
+            .map_err(|e| error_with_req(&req_id.0, e.into()))?;
+        }
+    }
+
+    tx.commit().await.map_err(|e| error_with_req(&req_id.0, e.into()))?;
+
+    record_audit(
+        &state.pool,
+        Some(user.id),
+        user.role.as_str(),
+        "ANNOUNCEMENT_UPDATED",
+        "announcements",
+        Some(id),
+        Some(json!({ "status": row.get::<String, _>("status") })),
+        Some(&headers),
+    )
+    .await;
+
+    Ok(ok(
+        &req_id,
+        json!({
+            "id": row.get::<Uuid, _>("id"),
+            "category": row.get::<String, _>("category"),
+            "title": row.get::<String, _>("title"),
+            "summary": row.get::<String, _>("summary"),
+            "body_md": row.get::<String, _>("body_md"),
+            "is_pinned": row.get::<bool, _>("is_pinned"),
+            "status": row.get::<String, _>("status"),
+            "publish_at": row.get::<Option<DateTime<Utc>>, _>("publish_at"),
+            "unpublish_at": row.get::<Option<DateTime<Utc>>, _>("unpublish_at"),
+            "cover_asset_id": row.get::<Option<Uuid>, _>("cover_asset_id"),
+            "updated_at": row.get::<DateTime<Utc>, _>("updated_at"),
+        }),
+    ))
+}
+
+pub async fn delete_announcement(
+    State(state): State<Arc<AppState>>,
+    Extension(req_id): Extension<RequestId>,
+    headers: HeaderMap,
+    user: AuthUser,
+    Path(id): Path<Uuid>,
+) -> ApiResult<impl IntoResponse> {
+    user.require_admin(&req_id.0)?;
+
+    let mut tx = state.pool.begin().await.map_err(|e| error_with_req(&req_id.0, e.into()))?;
+    // Explicitly unlink calendar events first (mirrors ON DELETE SET NULL) so we can report the count.
+    let unlinked = sqlx::query(
+        "UPDATE calendar_events SET linked_announcement_id = NULL WHERE linked_announcement_id = $1",
+    )
+    .bind(id)
+    .execute(&mut *tx)
+    .await
+    .map_err(|e| error_with_req(&req_id.0, e.into()))?
+    .rows_affected();
+
+    let res = sqlx::query("DELETE FROM announcements WHERE id = $1")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .map_err(|e| error_with_req(&req_id.0, e.into()))?;
+    if res.rows_affected() == 0 {
+        return Err(error_with_req(&req_id.0, AppError::not_found("NOT_FOUND", "查無此公告")));
+    }
+    tx.commit().await.map_err(|e| error_with_req(&req_id.0, e.into()))?;
+
+    record_audit(
+        &state.pool,
+        Some(user.id),
+        user.role.as_str(),
+        "ANNOUNCEMENT_DELETED",
+        "announcements",
+        Some(id),
+        Some(json!({ "unlinked_calendar_events": unlinked })),
+        Some(&headers),
+    )
+    .await;
+
+    Ok(ok(
+        &req_id,
+        json!({
+            "deleted": true,
+            "id": id,
+            "unlinked_calendar_events": unlinked,
+        }),
+    ))
+}
+
 pub async fn update_announcement_status(
     State(state): State<Arc<AppState>>,
     Extension(req_id): Extension<RequestId>,
@@ -989,14 +1319,68 @@ pub struct CreateCalendarEventRequest {
 pub struct UpdateCalendarEventRequest {
     pub category: Option<String>,
     pub title: Option<String>,
-    pub location: Option<String>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub location: Option<Option<String>>,
     pub starts_at: Option<DateTime<Utc>>,
     pub ends_at: Option<DateTime<Utc>>,
     pub is_all_day: Option<bool>,
-    pub description: Option<String>,
-    pub linked_announcement_id: Option<Uuid>,
-    pub linked_tour_slot_id: Option<Uuid>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub description: Option<Option<String>>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub linked_announcement_id: Option<Option<Uuid>>,
+    #[serde(default, deserialize_with = "deserialize_nullable")]
+    pub linked_tour_slot_id: Option<Option<Uuid>>,
     pub status: Option<String>,
+}
+
+pub async fn list_calendar_events(
+    State(state): State<Arc<AppState>>,
+    Extension(req_id): Extension<RequestId>,
+    user: AuthUser,
+    Query(filter): Query<StatusFilterQuery>,
+) -> ApiResult<impl IntoResponse> {
+    user.require_admin(&req_id.0)?;
+    let status_filter = parse_optional_content_status(filter.status.as_deref())
+        .map_err(|m| error_with_req(&req_id.0, AppError::bad_request("INVALID_STATUS", m)))?;
+
+    let mut qb = QueryBuilder::new(
+        "SELECT id, category::text AS category, title, location, starts_at, ends_at, \
+                is_all_day, description, linked_announcement_id, linked_tour_slot_id, \
+                status::text AS status, created_at, updated_at \
+         FROM calendar_events ",
+    );
+    if let Some(status) = status_filter {
+        qb.push(" WHERE status = ").push_bind(status).push("::content_status ");
+    }
+    qb.push(" ORDER BY starts_at ASC");
+
+    let rows = qb
+        .build()
+        .fetch_all(&state.pool)
+        .await
+        .map_err(|e| error_with_req(&req_id.0, e.into()))?;
+
+    let items: Vec<_> = rows
+        .into_iter()
+        .map(|r| {
+            json!({
+                "id": r.get::<Uuid, _>("id"),
+                "category": r.get::<String, _>("category"),
+                "title": r.get::<String, _>("title"),
+                "location": r.get::<Option<String>, _>("location"),
+                "starts_at": r.get::<DateTime<Utc>, _>("starts_at"),
+                "ends_at": r.get::<DateTime<Utc>, _>("ends_at"),
+                "is_all_day": r.get::<bool, _>("is_all_day"),
+                "description": r.get::<Option<String>, _>("description"),
+                "linked_announcement_id": r.get::<Option<Uuid>, _>("linked_announcement_id"),
+                "linked_tour_slot_id": r.get::<Option<Uuid>, _>("linked_tour_slot_id"),
+                "status": r.get::<String, _>("status"),
+                "created_at": r.get::<DateTime<Utc>, _>("created_at"),
+                "updated_at": r.get::<DateTime<Utc>, _>("updated_at"),
+            })
+        })
+        .collect();
+    Ok(ok(&req_id, items))
 }
 
 pub async fn create_calendar_event(
@@ -1082,37 +1466,65 @@ pub async fn update_calendar_event(
     Json(body): Json<UpdateCalendarEventRequest>,
 ) -> ApiResult<impl IntoResponse> {
     user.require_admin(&req_id.0)?;
-    let row = sqlx::query(
-        "UPDATE calendar_events SET \
-            category = COALESCE($2::event_category, category), \
-            title = COALESCE($3, title), \
-            location = COALESCE($4, location), \
-            starts_at = COALESCE($5, starts_at), \
-            ends_at = COALESCE($6, ends_at), \
-            is_all_day = COALESCE($7, is_all_day), \
-            description = COALESCE($8, description), \
-            linked_announcement_id = COALESCE($9, linked_announcement_id), \
-            linked_tour_slot_id = COALESCE($10, linked_tour_slot_id), \
-            status = COALESCE($11::content_status, status) \
-         WHERE id = $1 \
-         RETURNING id, category::text AS category, title, starts_at, ends_at, \
-                   linked_announcement_id, linked_tour_slot_id, status::text AS status, updated_at",
-    )
-    .bind(id)
-    .bind(body.category.as_deref())
-    .bind(body.title.as_deref())
-    .bind(body.location.as_deref())
-    .bind(body.starts_at)
-    .bind(body.ends_at)
-    .bind(body.is_all_day)
-    .bind(body.description.as_deref())
-    .bind(body.linked_announcement_id)
-    .bind(body.linked_tour_slot_id)
-    .bind(body.status.as_deref())
-    .fetch_optional(&state.pool)
-    .await
-    .map_err(|e| error_with_req(&req_id.0, e.into()))?
-    .ok_or_else(|| error_with_req(&req_id.0, AppError::not_found("NOT_FOUND", "查無此行事曆事件")))?;
+    if let Some(cat) = body.category.as_deref() {
+        if !matches!(
+            cat,
+            "school_event" | "festival" | "holiday" | "workshop" | "tour"
+        ) {
+            return Err(error_with_req(&req_id.0, AppError::bad_request("INVALID_CATEGORY", "無效的活動類別")));
+        }
+    }
+    if let Some(s) = body.status.as_deref() {
+        if !validate_content_status(s) {
+            return Err(error_with_req(&req_id.0, AppError::bad_request("INVALID_STATUS", "無效的狀態")));
+        }
+    }
+
+    let mut qb = QueryBuilder::new("UPDATE calendar_events SET updated_at = NOW()");
+    if let Some(v) = body.category.as_deref() {
+        qb.push(", category = ").push_bind(v).push("::event_category");
+    }
+    if let Some(v) = body.title.as_deref() {
+        qb.push(", title = ").push_bind(v.trim().to_string());
+    }
+    if let Some(v) = body.location {
+        qb.push(", location = ").push_bind(v);
+    }
+    if let Some(v) = body.starts_at {
+        qb.push(", starts_at = ").push_bind(v);
+    }
+    if let Some(v) = body.ends_at {
+        qb.push(", ends_at = ").push_bind(v);
+    }
+    if let Some(v) = body.is_all_day {
+        qb.push(", is_all_day = ").push_bind(v);
+    }
+    if let Some(v) = body.description {
+        qb.push(", description = ").push_bind(v);
+    }
+    if let Some(v) = body.linked_announcement_id {
+        qb.push(", linked_announcement_id = ").push_bind(v);
+    }
+    if let Some(v) = body.linked_tour_slot_id {
+        qb.push(", linked_tour_slot_id = ").push_bind(v);
+    }
+    if let Some(v) = body.status.as_deref() {
+        qb.push(", status = ").push_bind(v).push("::content_status");
+    }
+    qb.push(" WHERE id = ")
+        .push_bind(id)
+        .push(
+            " RETURNING id, category::text AS category, title, location, starts_at, ends_at, \
+              is_all_day, description, linked_announcement_id, linked_tour_slot_id, \
+              status::text AS status, updated_at",
+        );
+
+    let row = qb
+        .build()
+        .fetch_optional(&state.pool)
+        .await
+        .map_err(|e| error_with_req(&req_id.0, e.into()))?
+        .ok_or_else(|| error_with_req(&req_id.0, AppError::not_found("NOT_FOUND", "查無此行事曆事件")))?;
 
     record_audit(
         &state.pool,
@@ -1121,7 +1533,11 @@ pub async fn update_calendar_event(
         "CALENDAR_EVENT_UPDATED",
         "calendar_events",
         Some(id),
-        None,
+        Some(json!({
+            "linked_announcement_id": row.get::<Option<Uuid>, _>("linked_announcement_id"),
+            "linked_tour_slot_id": row.get::<Option<Uuid>, _>("linked_tour_slot_id"),
+            "status": row.get::<String, _>("status"),
+        })),
         Some(&headers),
     )
     .await;
@@ -1132,14 +1548,47 @@ pub async fn update_calendar_event(
             "id": row.get::<Uuid, _>("id"),
             "category": row.get::<String, _>("category"),
             "title": row.get::<String, _>("title"),
+            "location": row.get::<Option<String>, _>("location"),
             "starts_at": row.get::<DateTime<Utc>, _>("starts_at"),
             "ends_at": row.get::<DateTime<Utc>, _>("ends_at"),
+            "is_all_day": row.get::<bool, _>("is_all_day"),
+            "description": row.get::<Option<String>, _>("description"),
             "linked_announcement_id": row.get::<Option<Uuid>, _>("linked_announcement_id"),
             "linked_tour_slot_id": row.get::<Option<Uuid>, _>("linked_tour_slot_id"),
             "status": row.get::<String, _>("status"),
             "updated_at": row.get::<DateTime<Utc>, _>("updated_at"),
         }),
     ))
+}
+
+pub async fn delete_calendar_event(
+    State(state): State<Arc<AppState>>,
+    Extension(req_id): Extension<RequestId>,
+    headers: HeaderMap,
+    user: AuthUser,
+    Path(id): Path<Uuid>,
+) -> ApiResult<impl IntoResponse> {
+    user.require_admin(&req_id.0)?;
+    let res = sqlx::query("DELETE FROM calendar_events WHERE id = $1")
+        .bind(id)
+        .execute(&state.pool)
+        .await
+        .map_err(|e| error_with_req(&req_id.0, e.into()))?;
+    if res.rows_affected() == 0 {
+        return Err(error_with_req(&req_id.0, AppError::not_found("NOT_FOUND", "查無此行事曆事件")));
+    }
+    record_audit(
+        &state.pool,
+        Some(user.id),
+        user.role.as_str(),
+        "CALENDAR_EVENT_DELETED",
+        "calendar_events",
+        Some(id),
+        None,
+        Some(&headers),
+    )
+    .await;
+    Ok(ok(&req_id, json!({ "deleted": true, "id": id })))
 }
 
 // ---------------------------------------------------------------------------
@@ -1689,14 +2138,38 @@ pub async fn list_classrooms(
     user: AuthUser,
 ) -> ApiResult<impl IntoResponse> {
     user.require_admin(&req_id.0)?;
+    let today_tpe = taipei_today();
     let rows = sqlx::query(
         "SELECT c.id, c.code, c.name, c.age_group, c.capacity, c.school_year, \
                 c.sort_order, c.is_active, \
                 (SELECT COUNT(*) FROM students s WHERE s.classroom_id = c.id AND s.is_active = TRUE) AS student_count, \
-                (SELECT COUNT(*) FROM classroom_teachers ct WHERE ct.classroom_id = c.id) AS teacher_count \
+                (SELECT COUNT(*) FROM classroom_teachers ct WHERE ct.classroom_id = c.id) AS teacher_count, \
+                COALESCE(( \
+                    SELECT json_agg(json_build_object( \
+                        'id', t.id, \
+                        'name', t.display_name, \
+                        'is_lead', ct2.is_lead \
+                    ) ORDER BY ct2.is_lead DESC, t.sort_order ASC, t.display_name ASC) \
+                    FROM classroom_teachers ct2 \
+                    JOIN teachers t ON t.id = ct2.teacher_id \
+                    WHERE ct2.classroom_id = c.id \
+                ), '[]'::json) AS teachers, \
+                ( \
+                    SELECT COUNT(*) \
+                    FROM contact_book_entries e \
+                    JOIN students s2 ON s2.id = e.student_id AND s2.is_active = TRUE \
+                    WHERE e.classroom_id = c.id AND e.entry_date = $1 AND e.status = 'published' \
+                ) AS published_today_count, \
+                ( \
+                    SELECT COUNT(*) \
+                    FROM contact_book_entries e \
+                    JOIN students s2 ON s2.id = e.student_id AND s2.is_active = TRUE \
+                    WHERE e.classroom_id = c.id AND e.entry_date = $1 AND e.ack_at IS NOT NULL \
+                ) AS acked_today_count \
          FROM classrooms c \
          ORDER BY c.sort_order ASC, c.name ASC",
     )
+    .bind(today_tpe)
     .fetch_all(&state.pool)
     .await
     .map_err(|e| error_with_req(&req_id.0, e.into()))?;
@@ -1715,6 +2188,9 @@ pub async fn list_classrooms(
                 "is_active": r.get::<bool, _>("is_active"),
                 "student_count": r.get::<i64, _>("student_count"),
                 "teacher_count": r.get::<i64, _>("teacher_count"),
+                "teachers": r.get::<Value, _>("teachers"),
+                "published_today_count": r.get::<i64, _>("published_today_count"),
+                "acked_today_count": r.get::<i64, _>("acked_today_count"),
             })
         })
         .collect();

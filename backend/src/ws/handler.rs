@@ -14,11 +14,17 @@ use crate::audit::record_audit;
 use crate::security::auth_extractor::{can_read_student, UserRole};
 use crate::services::contact_book::{mark_thread_read, send_contact_message, SendMessageError};
 use crate::ws::protocol::{
-    MessageAckData, MessageSendData, PresenceUpdateData, RawClientEnvelope, ReadMarkData,
-    ThreadSubscribeData, ThreadUnsubscribeData, TypingUpdateClientData, TypingUpdateServerData,
-    WsEnvelope, WsErrorData,
+    format_taipei_rfc3339, MessageAckData, MessageSendData, PresenceUpdateData, RawClientEnvelope,
+    ReadMarkData, ThreadSubscribeData, ThreadUnsubscribeData, TypingUpdateClientData,
+    TypingUpdateServerData, WsEnvelope, WsErrorData,
 };
 use crate::AppState;
+
+/// Returns `true` when a `typing.update` event should be subject to rate limiting.
+/// `is_typing: false` bypasses the limiter so stop-typing updates are never dropped.
+pub fn should_rate_limit_typing(is_typing: bool) -> bool {
+    is_typing
+}
 
 const PING_INTERVAL: Duration = Duration::from_secs(25);
 const PONG_TIMEOUT: Duration = Duration::from_secs(10);
@@ -315,7 +321,7 @@ async fn dispatch_text_frame(
                             message_id: msg.message_id,
                             thread_id: msg.thread_id,
                             seq_id: msg.seq_id,
-                            created_at: msg.created_at.to_rfc3339(),
+                            created_at: format_taipei_rfc3339(msg.created_at),
                         },
                     );
                     if let Ok(payload) = ack.to_json_string() {
@@ -338,16 +344,17 @@ async fn dispatch_text_frame(
             }
         }
         "typing.update" => {
-            if !state
-                .rate_limiter
-                .check(&format!("ws_typing:{conn_id}"), 1, Duration::from_millis(1800))
-            {
-                return;
-            }
             let Ok(data) = serde_json::from_value::<TypingUpdateClientData>(env.data) else {
                 send_ws_error(out_tx, "INVALID_PAYLOAD", "typing.update 欄位錯誤", ref_id);
                 return;
             };
+            if should_rate_limit_typing(data.is_typing)
+                && !state
+                    .rate_limiter
+                    .check(&format!("ws_typing:{conn_id}"), 1, Duration::from_millis(1800))
+            {
+                return;
+            }
             if role == UserRole::Admin || !state.ws_hub.is_subscribed(conn_id, data.student_id) {
                 return;
             }

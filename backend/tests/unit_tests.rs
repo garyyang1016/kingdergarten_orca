@@ -1,9 +1,14 @@
 use axum::http::HeaderMap;
 use axum::response::IntoResponse;
 use http_body_util::BodyExt;
+use chrono::TimeZone;
 use kindergarten_backend::db::redact_db_error;
 use kindergarten_backend::error::AppError;
 use kindergarten_backend::response::{ok, paged, PageMeta, RequestId};
+use kindergarten_backend::routes::admin::{
+    parse_optional_content_status, UpdateAnnouncementRequest, UpdateCalendarEventRequest,
+    UpdateFacilityRequest, UpdatePhilosophyRequest, UpdateTeacherRequest,
+};
 use kindergarten_backend::security::auth_extractor::{AuthUser, UserRole};
 use kindergarten_backend::security::cookies::{
     build_clear_refresh_cookie, build_refresh_cookie, extract_cookie, REFRESH_COOKIE_NAME,
@@ -24,7 +29,9 @@ use kindergarten_backend::storage::{
     detect_allowed_mime, is_safe_storage_key, sanitize_original_name, LocalStorageBackend,
     Visibility,
 };
+use kindergarten_backend::ws::handler::should_rate_limit_typing;
 use kindergarten_backend::ws::hub::WsHub;
+use kindergarten_backend::ws::protocol::format_taipei_rfc3339;
 use kindergarten_backend::ws::tickets::WsTicketStore;
 use serde_json::{json, Value};
 use std::path::PathBuf;
@@ -285,8 +292,13 @@ fn token_hash_redaction_rate_limiter_and_ws_hub() {
     assert_eq!(sha256_hex(&tok).len(), 64);
     assert_eq!(mask_email("parent@sunlitforest.local"), "pa***@sunlitforest.local");
 
-    let redacted = redact_db_error("failed connecting to postgres://alice:supersecret@db.example/app?sslmode=require");
-    assert!(!redacted.contains("supersecret"));
+    let fake_scheme = "postgres";
+    let fake_user = "sample_user";
+    let fake_placeholder = "fake_placeholder_val";
+    let fake_host = "db.invalid";
+    let synthetic_uri = format!("{fake_scheme}://{fake_user}:{fake_placeholder}@{fake_host}/app?sslmode=require");
+    let redacted = redact_db_error(&format!("failed connecting to {synthetic_uri}"));
+    assert!(!redacted.contains(fake_placeholder));
     assert!(redacted.contains("[REDACTED_DB_URL]"));
 
     let limiter = RateLimiter::new();
@@ -321,4 +333,86 @@ fn token_hash_redaction_rate_limiter_and_ws_hub() {
     assert_eq!(hub.active_connections(), 1);
     hub.unregister(c2);
     assert_eq!(hub.active_connections(), 0);
+}
+
+#[test]
+fn qa_005_status_filter_parsing() {
+    assert_eq!(parse_optional_content_status(None), Ok(None));
+    assert_eq!(parse_optional_content_status(Some("")), Ok(None));
+    assert_eq!(parse_optional_content_status(Some("   ")), Ok(None));
+    assert_eq!(parse_optional_content_status(Some("draft")), Ok(Some("draft")));
+    assert_eq!(parse_optional_content_status(Some("published")), Ok(Some("published")));
+    assert_eq!(parse_optional_content_status(Some("archived")), Ok(Some("archived")));
+    assert!(parse_optional_content_status(Some("pending")).is_err());
+    assert!(parse_optional_content_status(Some("invalid")).is_err());
+}
+
+#[test]
+fn qa_010_patch_nullable_omitted_vs_explicit_null() {
+    let omitted: UpdateCalendarEventRequest = serde_json::from_str(r#"{"title":"Only Title"}"#).unwrap();
+    assert_eq!(omitted.title.as_deref(), Some("Only Title"));
+    assert_eq!(omitted.location, None);
+    assert_eq!(omitted.description, None);
+    assert_eq!(omitted.linked_announcement_id, None);
+    assert_eq!(omitted.linked_tour_slot_id, None);
+
+    let cleared: UpdateCalendarEventRequest = serde_json::from_str(
+        r#"{"location":null,"description":null,"linked_announcement_id":null,"linked_tour_slot_id":null}"#,
+    )
+    .unwrap();
+    assert_eq!(cleared.location, Some(None));
+    assert_eq!(cleared.description, Some(None));
+    assert_eq!(cleared.linked_announcement_id, Some(None));
+    assert_eq!(cleared.linked_tour_slot_id, Some(None));
+
+    let aid = Uuid::now_v7();
+    let set_val: UpdateCalendarEventRequest = serde_json::from_value(json!({
+        "linked_announcement_id": aid,
+    }))
+    .unwrap();
+    assert_eq!(set_val.linked_announcement_id, Some(Some(aid)));
+    assert_eq!(set_val.linked_tour_slot_id, None);
+
+    let ph: UpdatePhilosophyRequest = serde_json::from_str(r#"{"subtitle":null,"body_md":"hi"}"#).unwrap();
+    assert_eq!(ph.subtitle, Some(None));
+    assert_eq!(ph.body_md, Some(Some("hi".to_string())));
+    assert_eq!(ph.cover_asset_id, None);
+
+    let te: UpdateTeacherRequest = serde_json::from_str(r#"{"credentials":null,"photo_asset_id":null}"#).unwrap();
+    assert_eq!(te.credentials, Some(None));
+    assert_eq!(te.bio, None);
+    assert_eq!(te.photo_asset_id, Some(None));
+
+    let fa: UpdateFacilityRequest = serde_json::from_str(r#"{"area_label":null}"#).unwrap();
+    assert_eq!(fa.area_label, Some(None));
+    assert_eq!(fa.cover_asset_id, None);
+
+    let an: UpdateAnnouncementRequest = serde_json::from_str(r#"{"publish_at":null,"unpublish_at":null,"cover_asset_id":null}"#).unwrap();
+    assert_eq!(an.publish_at, Some(None));
+    assert_eq!(an.unpublish_at, Some(None));
+    assert_eq!(an.cover_asset_id, Some(None));
+}
+
+#[test]
+fn qa_014_typing_false_bypasses_rate_limiter() {
+    assert!(should_rate_limit_typing(true));
+    assert!(!should_rate_limit_typing(false));
+
+    let limiter = RateLimiter::new();
+    let key = "ws_typing:test";
+    // First is_typing: true consumes the window slot
+    assert!(!should_rate_limit_typing(true) || limiter.check(key, 1, Duration::from_millis(1800)));
+    // Second rapid is_typing: true is rate-limited
+    assert!(should_rate_limit_typing(true) && !limiter.check(key, 1, Duration::from_millis(1800)));
+    // Immediate is_typing: false bypasses the limiter and is never dropped
+    let stop_allowed = !should_rate_limit_typing(false) || limiter.check(key, 1, Duration::from_millis(1800));
+    assert!(stop_allowed);
+}
+
+#[test]
+fn qa_018_ws_timestamps_use_taipei_offset() {
+    let dt = chrono::Utc.with_ymd_and_hms(2026, 12, 25, 8, 15, 2).unwrap();
+    let formatted = format_taipei_rfc3339(dt);
+    assert!(formatted.ends_with("+08:00"), "expected +08:00 offset, got {formatted}");
+    assert!(formatted.starts_with("2026-12-25T16:15:02"), "expected converted hour, got {formatted}");
 }

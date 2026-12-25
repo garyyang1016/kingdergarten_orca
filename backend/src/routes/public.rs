@@ -387,7 +387,7 @@ pub async fn get_announcement_detail(
          WHERE id = $1 AND status = 'published' \
            AND (publish_at IS NULL OR publish_at <= NOW()) \
            AND (unpublish_at IS NULL OR unpublish_at > NOW()) \
-         RETURNING id, category::text AS category, title, summary, body_md, is_pinned, \
+         RETURNING id, category::text AS category, title, summary, body_md, is_pinned, status::text AS status, \
                    publish_at, unpublish_at, view_count, cover_asset_id, created_at, updated_at",
     )
     .bind(id)
@@ -474,6 +474,7 @@ pub async fn get_announcement_detail(
             "summary": row.get::<String, _>("summary"),
             "body_md": row.get::<String, _>("body_md"),
             "is_pinned": row.get::<bool, _>("is_pinned"),
+            "status": row.get::<String, _>("status"),
             "publish_at": row.get::<Option<DateTime<Utc>>, _>("publish_at"),
             "unpublish_at": row.get::<Option<DateTime<Utc>>, _>("unpublish_at"),
             "view_count": row.get::<i32, _>("view_count"),
